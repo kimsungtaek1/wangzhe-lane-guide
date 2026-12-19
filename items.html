@@ -4,203 +4,299 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>아이템 도감 — 전체 115개 · 왕자영요 탱커 대항로</title>
-<meta name="description" content="왕자영요 중국판 전체 아이템 115개의 아이콘, 가격, 기본 능력치, 고유 효과를 한국어로 정리했습니다.">
+<title>아이템 도감·빌드 시뮬레이터 — 전체 115개 · 왕자영요 탱커 대항로</title>
+<meta name="description" content="왕자영요 중국판 전체 아이템 115개의 아이콘, 가격, 기본 능력치, 고유 효과를 한국어로 정리했습니다. 元流之子 아이템을 드래그해 1~15레벨 체력·생존률·공격력과 소환사 주문별 실효 체력을 시뮬레이션하고 최적 조합을 찾을 수 있습니다.">
 <link rel="stylesheet" href="assets/tank.css">
 </head>
 <body>
 <a class="skip" href="#content">본문으로 건너뛰기</a>
 <nav class="topbar" aria-label="페이지 내비게이션"><div class="topbar-in">
 <a class="brand" href="index.html">왕자영요 <span>탱커 대항로</span></a>
-<div class="nav"><a href="index.html">전체 영웅</a><a href="basics.html">탱커 기본</a><a href="index.html#lane-1">대항로</a><a href="items.html" aria-current="page">아이템</a></div>
+<div class="nav"><a href="index.html">전체 영웅</a><a href="yuanliuzi.html">元流之子</a><a href="basics.html">탱커 기본</a><a href="index.html#lane-1">대항로</a><a href="items.html" aria-current="page">아이템</a><a href="runes.html">룬</a><a href="setting.html">세팅</a><a href="formula.html">계산식</a><a href="glossary.html">용어</a></div>
 </div></nav>
 <header class="hero"><div class="hero-in">
 <p class="eyebrow">왕자영요 · 아이템 도감</p>
 <h1>모든 아이템</h1>
-<p class="hero-sub">중국판 공식 아이템 115개의 아이콘과 상세 효과를 한곳에 모았습니다. 위 탭으로 분류를 바꾸고, 아이템을 누르면 가격·기본 능력치·고유 효과를 확인할 수 있습니다.</p>
+<p class="hero-sub">중국판 공식 아이템 115개의 아이콘과 상세 효과를 한곳에 모았습니다. 탱커 대항로에 중요한 <strong>방어</strong> 분류를 먼저 보여 주며, 위 탭으로 다른 분류를 선택할 수 있습니다. 아이템을 누르면 상세 페이지로 이동하지 않고 이 페이지에서 가격·기본 능력치·고유 효과를 바로 확인할 수 있습니다. 바로 아래 시뮬레이터에서는 아이템 팔레트를 <strong>6칸 빌드로 드래그</strong>해 1~15레벨 체력·생존률·공격력과 <strong>소환사 주문별 실효 체력</strong>을 비교할 수 있습니다.</p>
 <div class="tags"><span class="tag main">아이템 115개</span><span class="tag">공식 아이콘</span><span class="tag">한국어 설명</span></div>
 </div></header>
 <main id="content" class="wrap">
+<section class="sim-panel" id="simulator" aria-labelledby="sim-title">
+<div class="sim-head">
+<div>
+<h2 id="sim-title">元流之子 빌드 시뮬레이터</h2>
+<p>바로 아래 <strong>아이템 팔레트</strong>에서 아이템을 6칸 슬롯으로 <strong>드래그</strong>하거나 클릭해 장착하세요. 6칸이 모두 장착된 상태를 가정해 1~15레벨의 총 체력·보호막·콤보 피해·생존률·공격 지수를 계산합니다. 페이지 아래의 전체 아이템 목록은 상세 확인용입니다.</p>
+</div>
+<a class="sim-btn" href="setting.html#item-setting">룬·세팅 탭에서 정밀 설정</a>
+</div>
+<div class="sim-layout">
+<div class="sim-left">
+<div class="sim-build-card">
+<div class="sim-build-head"><h3>6칸 빌드</h3><span id="sim-gold">0 골드</span></div>
+<ol class="sim-slots" id="build-slots" aria-label="장착 아이템 6칸"></ol>
+<div class="sim-actions">
+<button class="sim-btn primary" id="sim-optimize" type="button">최적 조합 찾기</button>
+<button class="sim-btn ghost" id="sim-clear" type="button">비우기</button>
+<label class="sim-check"><input type="checkbox" id="sim-boots" checked> 신발 1개 포함</label>
+</div>
+<div class="sim-validation" id="sim-validation" hidden></div>
+</div>
+<div class="sim-palette">
+<div class="sim-build-head"><h3>아이템 팔레트</h3><span>드래그 또는 클릭으로 장착·해제</span></div>
+<div class="sim-palette-controls">
+<input class="setting-search" id="sim-palette-search" type="search" placeholder="아이템 검색" aria-label="팔레트 아이템 검색">
+<div class="setting-cat-tabs" id="sim-palette-tabs" role="tablist" aria-label="팔레트 아이템 분류"></div>
+</div>
+<div class="item-picker-grid sim-palette-grid" id="sim-palette-grid" aria-label="빌드용 아이템 팔레트"></div>
+</div>
+</div>
+<div class="sim-side">
+<div class="sim-controls-area">
+<div class="sim-controls">
+<label class="sim-control">레벨
+<span class="sim-level"><input id="sim-level" type="range" min="1" max="15" step="1" value="15" aria-label="시뮬레이션 레벨"><b id="sim-level-out">15</b></span>
+</label>
+<label class="sim-control">유세 <select id="sim-flow" aria-label="유세 선택"></select></label>
+<label class="sim-control">룬 <select id="sim-rune" aria-label="룬 세팅 선택"></select></label>
+<label class="sim-control">소환사 <select id="sim-spell" aria-label="소환사 주문 선택"></select></label>
+</div>
+<div class="sim-weight-tabs" role="tablist" aria-label="최적 조합 기준">
+<button class="sim-weight-tab" type="button" role="tab" data-weight="balanced" aria-selected="true">균형</button>
+<button class="sim-weight-tab" type="button" role="tab" data-weight="survival" aria-selected="false">생존 우선</button>
+<button class="sim-weight-tab" type="button" role="tab" data-weight="attack" aria-selected="false">공격 우선</button>
+</div>
+<div class="sim-enemy-controls" aria-label="상대 피해 설정">
+<label class="sim-control">적 물리 관통
+<select id="sim-enemy-phys-pen" aria-label="적 물리 관통">
+<option value="0">0%</option><option value="10">10%</option><option value="15">15%</option><option value="20">20%</option><option value="30">30%</option><option value="40">40%</option><option value="50">50%</option>
+</select>
+</label>
+<label class="sim-control">적 마법 관통
+<select id="sim-enemy-magic-pen" aria-label="적 마법 관통">
+<option value="0">0%</option><option value="10">10%</option><option value="15">15%</option><option value="20">20%</option><option value="30">30%</option><option value="40">40%</option><option value="50">50%</option>
+</select>
+</label>
+<label class="sim-control">진실 피해
+<select id="sim-enemy-true" aria-label="진실 피해 비중">
+<option value="0">0%</option><option value="5">5%</option><option value="10">10%</option><option value="15">15%</option><option value="20">20%</option><option value="30">30%</option><option value="40">40%</option>
+</select>
+</label>
+</div>
+</div>
+<div class="sim-kpis" id="sim-kpis"></div>
+<p class="sim-defense-line" id="sim-defense"></p>
+<ul class="sim-effects" id="sim-effects" aria-label="시뮬레이션 반영 효과"></ul>
+<div class="optimal-results" id="optimal-results" hidden></div>
+</div>
+</div>
+<div class="sim-saves" id="sim-saves">
+<div class="sim-saves-head">
+<div><h3>저장된 빌드 <span id="sim-save-count">0/5</span></h3><p>현재 룬·유세·아이템 세팅을 최대 5개까지 저장하고 불러올 수 있습니다.</p></div>
+<div class="sim-save-form">
+<input id="sim-save-name" type="text" maxlength="40" placeholder="빌드 이름 (선택)" aria-label="저장할 빌드 이름">
+<button class="sim-btn primary" id="sim-save-btn" type="button">현재 세팅 저장</button>
+</div>
+</div>
+<div class="sim-save-grid" id="sim-save-grid"></div>
+</div>
+<div class="sim-table-wrap">
+<table class="sim-table">
+<caption>레벨별 체력과 효과 · 6칸 빌드 기준 · 행을 누르면 해당 레벨로 이동합니다</caption>
+<thead><tr><th scope="col">Lv</th><th scope="col">기본 HP</th><th scope="col">빌드 HP</th><th scope="col">공격력</th><th scope="col">유효 물방</th><th scope="col">유효 마방</th><th scope="col">2스킬 보호막</th><th scope="col">1스킬 회복</th><th scope="col">강화 평타</th><th scope="col">궁극기(중심)</th><th scope="col">생존률</th><th scope="col">공격 지수</th></tr></thead>
+<tbody id="sim-table-body"></tbody>
+</table>
+</div>
+<div class="sim-table-wrap">
+<table class="sim-table spell-table">
+<caption id="sim-spell-caption">소환사 주문별 비교 · 현재 룬·유세·6칸 빌드 기준</caption>
+<thead><tr><th scope="col">소환사 주문</th><th scope="col">효과</th><th scope="col">교전 효과</th><th scope="col">생존률</th><th scope="col">실효 체력</th><th scope="col">생존 시간</th><th scope="col">10초 콤보</th><th scope="col">공격 지수</th></tr></thead>
+<tbody id="sim-spell-table-body"></tbody>
+</table>
+</div>
+<p class="sim-note" id="sim-note">계산 기준: 10초 교전, 적 3인의 혼합 피해(물리 60%·마법 40%, 레벨 비례). 오른쪽의 <strong>적 물리/마법 관통·진실 피해</strong> 설정이 방어 계산에 반영되며, 진실 피해는 방어력/마법 방어를 무시하지만 피해 감소 효과는 적용됩니다. 기본값은 후반 3인 교전 기준 물리 관통 30%·마법 관통 15%·진실 피해 10%이며, 0%로 바꾸면 관통/진실 피해가 없는 계산이 됩니다. 소환사 주문은 중국판 12종을 모두 선택할 수 있으며, 교전에 직접 영향을 주는 효과(피해 감소·회복·피해 증가·진실 피해·이동/제어 유틸)만 단순화해 반영했습니다. 징벌·방해·순간이동처럼 영웅 교전 수치에 직접 영향이 없는 스펠은 표에 '—'로 표시됩니다. 실효 체력은 보호막·회복·스펠 피해 감소·피해 흡수를 반영한 비교용 값입니다. 6칸이 전 레벨에 장착된 것으로 가정하며, 실제 생존률·피해량은 상대 조합과 플레이에 따라 달라집니다. 1레벨 기본 3,650 HP·188 공격력·150/75 방어(국제판 인게임 표기)에 표준 탱커 성장 계수(HP +320/레벨, 방어 +20/+8.5, 공격 +11.5)를 적용한 참고용 모델이며, 아이템 고유 효과는 대표 수치로 단순화했습니다. 방어력·관통·진실 피해의 계산 배경은 <a href="formula.html">계산식 탭</a>에서 확인할 수 있습니다.</p>
+</section>
 <div class="stats"><div class="stat"><span>공격</span><strong>35개</strong><small>아이템</small></div><div class="stat"><span>마법</span><strong>26개</strong><small>아이템</small></div><div class="stat"><span>방어</span><strong>29개</strong><small>아이템</small></div><div class="stat"><span>이동</span><strong>7개</strong><small>아이템</small></div><div class="stat"><span>정글</span><strong>7개</strong><small>아이템</small></div><div class="stat"><span>서포터</span><strong>11개</strong><small>아이템</small></div></div>
-<p class="note"><strong>탱커 대항로 기준:</strong> 방어·체력·쿨다운 아이템을 우선 비교할 수 있도록 전체 아이템을 분류별로 제공합니다. 수치와 효과는 패치에 따라 달라질 수 있으므로 게임 내 최신 설명을 우선하세요.</p>
-<div class="item-tabs" role="tablist" aria-label="아이템 분류"><button class="item-tab" type="button" role="tab" data-cat="all" aria-selected="true">전체 <span>115</span></button><button class="item-tab" type="button" role="tab" data-cat="1" aria-selected="false">공격 <span>35</span></button><button class="item-tab" type="button" role="tab" data-cat="2" aria-selected="false">마법 <span>26</span></button><button class="item-tab" type="button" role="tab" data-cat="3" aria-selected="false">방어 <span>29</span></button><button class="item-tab" type="button" role="tab" data-cat="4" aria-selected="false">이동 <span>7</span></button><button class="item-tab" type="button" role="tab" data-cat="5" aria-selected="false">정글 <span>7</span></button><button class="item-tab" type="button" role="tab" data-cat="7" aria-selected="false">서포터 <span>11</span></button></div>
-<div class="item-grid" id="item-grid" role="tabpanel" aria-label="아이템 목록"><a class="item-tile" href="items/1111.html" data-cat="1" aria-label="철검 상세">
+<p class="note"><strong>탱커 대항로 기준:</strong> 방어·체력·쿨다운 아이템을 우선 비교할 수 있도록 전체 아이템을 분류별로 제공합니다. 2026-11-19 기준 공식 아이템 목록과 가격·기본 능력치·고유 효과를 대조했습니다. 수치와 효과는 패치에 따라 달라질 수 있으므로 게임 내 최신 설명을 우선하세요.</p>
+<p class="note"><strong>구매 순서:</strong> 홍마노/포갑/항마피풍 시작템부터 저항지화 → 수호자지개 → 홍련두봉 → 혈마지노 → 빙흔지악 → 영야수호 → 패자중장까지는 <a href="yuanliuzi.html#items">元流之子 추천 아이템</a>에서 확인하세요. 홍련두봉은 초반 코어이지만 6칸 완성 후 상대 회복이 없으면 교체할 수 있습니다. 룬까지 함께 맞추려면 <a href="setting.html">元流之子 세팅 탭</a>을 사용하세요.</p>
+<div class="item-tabs" role="tablist" aria-label="아이템 분류"><button class="item-tab" type="button" role="tab" data-cat="all" aria-selected="false">전체 <span>115</span></button><button class="item-tab" type="button" role="tab" data-cat="1" aria-selected="false">공격 <span>35</span></button><button class="item-tab" type="button" role="tab" data-cat="2" aria-selected="false">마법 <span>26</span></button><button class="item-tab" type="button" role="tab" data-cat="3" aria-selected="true">방어 <span>29</span></button><button class="item-tab" type="button" role="tab" data-cat="4" aria-selected="false">이동 <span>7</span></button><button class="item-tab" type="button" role="tab" data-cat="5" aria-selected="false">정글 <span>7</span></button><button class="item-tab" type="button" role="tab" data-cat="7" aria-selected="false">서포터 <span>11</span></button></div>
+<div class="item-browser">
+<div class="item-grid" id="item-grid" role="tabpanel" aria-label="아이템 목록"><a class="item-tile" href="items/1111.html" data-cat="1" hidden aria-label="철검 상세">
 <img src="images/items/1111.png" alt="철검 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">철검</span>
 <span class="item-price">총 275 골드</span>
-</a><a class="item-tile" href="items/1112.html" data-cat="1" aria-label="비수 상세">
+</a><a class="item-tile" href="items/1112.html" data-cat="1" hidden aria-label="비수 상세">
 <img src="images/items/1112.png" alt="비수 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">비수</span>
 <span class="item-price">총 300 골드</span>
-</a><a class="item-tile" href="items/1113.html" data-cat="1" aria-label="격투 건틀릿 상세">
+</a><a class="item-tile" href="items/1113.html" data-cat="1" hidden aria-label="격투 건틀릿 상세">
 <img src="images/items/1113.png" alt="격투 건틀릿 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">격투 건틀릿</span>
 <span class="item-price">총 300 골드</span>
-</a><a class="item-tile" href="items/1114.html" data-cat="1" aria-label="흡혈의 낫 상세">
+</a><a class="item-tile" href="items/1114.html" data-cat="1" hidden aria-label="흡혈의 낫 상세">
 <img src="images/items/1114.png" alt="흡혈의 낫 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">흡혈의 낫</span>
 <span class="item-price">총 300 골드</span>
-</a><a class="item-tile" href="items/1116.html" data-cat="1" aria-label="뇌명인 상세">
+</a><a class="item-tile" href="items/1116.html" data-cat="1" hidden aria-label="뇌명인 상세">
 <img src="images/items/1116.png" alt="뇌명인 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">뇌명인</span>
 <span class="item-price">총 820 골드</span>
-</a><a class="item-tile" href="items/1121.html" data-cat="1" aria-label="폭풍 대검 상세">
+</a><a class="item-tile" href="items/1121.html" data-cat="1" hidden aria-label="폭풍 대검 상세">
 <img src="images/items/1121.png" alt="폭풍 대검 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">폭풍 대검</span>
 <span class="item-price">총 850 골드</span>
-</a><a class="item-tile" href="items/1122.html" data-cat="1" aria-label="태양관 상세">
+</a><a class="item-tile" href="items/1122.html" data-cat="1" hidden aria-label="태양관 상세">
 <img src="images/items/1122.png" alt="태양관 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">태양관</span>
 <span class="item-price">총 760 골드</span>
-</a><a class="item-tile" href="items/1123.html" data-cat="1" aria-label="광폭 쌍날 상세">
+</a><a class="item-tile" href="items/1123.html" data-cat="1" hidden aria-label="광폭 쌍날 상세">
 <img src="images/items/1123.png" alt="광폭 쌍날 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">광폭 쌍날</span>
 <span class="item-price">총 760 골드</span>
-</a><a class="item-tile" href="items/1124.html" data-cat="1" aria-label="운석 상세">
+</a><a class="item-tile" href="items/1124.html" data-cat="1" hidden aria-label="운석 상세">
 <img src="images/items/1124.png" alt="운석 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">운석</span>
 <span class="item-price">총 760 골드</span>
-</a><a class="item-tile" href="items/1131.html" data-cat="1" aria-label="성쇄추 상세">
+</a><a class="item-tile" href="items/1131.html" data-cat="1" hidden aria-label="성쇄추 상세">
 <img src="images/items/1131.png" alt="성쇄추 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">성쇄추</span>
 <span class="item-price">총 2080 골드</span>
-</a><a class="item-tile" href="items/1126.html" data-cat="1" aria-label="말세 상세">
+</a><a class="item-tile" href="items/1126.html" data-cat="1" hidden aria-label="말세 상세">
 <img src="images/items/1126.png" alt="말세 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">말세</span>
 <span class="item-price">총 2100 골드</span>
-</a><a class="item-tile" href="items/1127.html" data-cat="1" aria-label="명도·사명 상세">
+</a><a class="item-tile" href="items/1127.html" data-cat="1" hidden aria-label="명도·사명 상세">
 <img src="images/items/1127.png" alt="명도·사명 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">명도·사명</span>
 <span class="item-price">총 2060 골드</span>
-</a><a class="item-tile" href="items/1128.html" data-cat="1" aria-label="한상습침 상세">
+</a><a class="item-tile" href="items/1128.html" data-cat="1" hidden aria-label="한상습침 상세">
 <img src="images/items/1128.png" alt="한상습침 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">한상습침</span>
 <span class="item-price">총 2040 골드</span>
-</a><a class="item-tile" href="items/1129.html" data-cat="1" aria-label="속격지창 상세">
+</a><a class="item-tile" href="items/1129.html" data-cat="1" hidden aria-label="속격지창 상세">
 <img src="images/items/1129.png" alt="속격지창 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">속격지창</span>
 <span class="item-price">총 800 골드</span>
-</a><a class="item-tile" href="items/11210.html" data-cat="1" aria-label="제재의 칼날 상세">
+</a><a class="item-tile" href="items/11210.html" data-cat="1" hidden aria-label="제재의 칼날 상세">
 <img src="images/items/11210.png" alt="제재의 칼날 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">제재의 칼날</span>
 <span class="item-price">총 2080 골드</span>
-</a><a class="item-tile" href="items/1132.html" data-cat="1" aria-label="읍혈의 칼날 상세">
+</a><a class="item-tile" href="items/1132.html" data-cat="1" hidden aria-label="읍혈의 칼날 상세">
 <img src="images/items/1132.png" alt="읍혈의 칼날 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">읍혈의 칼날</span>
 <span class="item-price">총 2020 골드</span>
-</a><a class="item-tile" href="items/1133.html" data-cat="1" aria-label="무진전인 상세">
+</a><a class="item-tile" href="items/1133.html" data-cat="1" hidden aria-label="무진전인 상세">
 <img src="images/items/1133.png" alt="무진전인 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">무진전인</span>
 <span class="item-price">총 2060 골드</span>
-</a><a class="item-tile" href="items/1134.html" data-cat="1" aria-label="종사의 힘 상세">
+</a><a class="item-tile" href="items/1134.html" data-cat="1" hidden aria-label="종사의 힘 상세">
 <img src="images/items/1134.png" alt="종사의 힘 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">종사의 힘</span>
 <span class="item-price">총 2100 골드</span>
-</a><a class="item-tile" href="items/1135.html" data-cat="1" aria-label="번개 비수 상세">
+</a><a class="item-tile" href="items/1135.html" data-cat="1" hidden aria-label="번개 비수 상세">
 <img src="images/items/1135.png" alt="번개 비수 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">번개 비수</span>
 <span class="item-price">총 2040 골드</span>
-</a><a class="item-tile" href="items/1136.html" data-cat="1" aria-label="영인 상세">
+</a><a class="item-tile" href="items/1136.html" data-cat="1" hidden aria-label="영인 상세">
 <img src="images/items/1136.png" alt="영인 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">영인</span>
 <span class="item-price">총 2040 골드</span>
-</a><a class="item-tile" href="items/1137.html" data-cat="1" aria-label="암영전부 상세">
+</a><a class="item-tile" href="items/1137.html" data-cat="1" hidden aria-label="암영전부 상세">
 <img src="images/items/1137.png" alt="암영전부 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">암영전부</span>
 <span class="item-price">총 2090 골드</span>
-</a><a class="item-tile" href="items/1138.html" data-cat="1" aria-label="강자파군 상세">
+</a><a class="item-tile" href="items/1138.html" data-cat="1" hidden aria-label="강자파군 상세">
 <img src="images/items/1138.png" alt="강자파군 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">강자파군</span>
 <span class="item-price">총 2540 골드</span>
-</a><a class="item-tile" href="items/11311.html" data-cat="1" aria-label="순정창궁 상세">
+</a><a class="item-tile" href="items/11311.html" data-cat="1" hidden aria-label="순정창궁 상세">
 <img src="images/items/11311.png" alt="순정창궁 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">순정창궁</span>
 <span class="item-price">총 2140 골드</span>
-</a><a class="item-tile" href="items/1141.html" data-cat="1" aria-label="축일지궁 상세">
+</a><a class="item-tile" href="items/1141.html" data-cat="1" hidden aria-label="축일지궁 상세">
 <img src="images/items/1141.png" alt="축일지궁 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">축일지궁</span>
 <span class="item-price">총 2100 골드</span>
-</a><a class="item-tile" href="items/1125.html" data-cat="1" aria-label="파마도 상세">
+</a><a class="item-tile" href="items/1125.html" data-cat="1" hidden aria-label="파마도 상세">
 <img src="images/items/1125.png" alt="파마도 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">파마도</span>
 <span class="item-price">총 2060 골드</span>
-</a><a class="item-tile" href="items/1154.html" data-cat="1" aria-label="천운궁 상세">
+</a><a class="item-tile" href="items/1154.html" data-cat="1" hidden aria-label="천운궁 상세">
 <img src="images/items/1154.png" alt="천운궁 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">천운궁</span>
 <span class="item-price">총 800 골드</span>
-</a><a class="item-tile" href="items/1155.html" data-cat="1" aria-label="인자파효 상세">
+</a><a class="item-tile" href="items/1155.html" data-cat="1" hidden aria-label="인자파효 상세">
 <img src="images/items/1155.png" alt="인자파효 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">인자파효</span>
 <span class="item-price">총 2500 골드</span>
-</a><a class="item-tile" href="items/1211.html" data-cat="2" aria-label="주술전적 상세">
+</a><a class="item-tile" href="items/1211.html" data-cat="2" hidden aria-label="주술전적 상세">
 <img src="images/items/1211.png" alt="주술전적 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">주술전적</span>
 <span class="item-price">총 275 골드</span>
-</a><a class="item-tile" href="items/1212.html" data-cat="2" aria-label="남보석 상세">
+</a><a class="item-tile" href="items/1212.html" data-cat="2" hidden aria-label="남보석 상세">
 <img src="images/items/1212.png" alt="남보석 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">남보석</span>
 <span class="item-price">총 275 골드</span>
-</a><a class="item-tile" href="items/1214.html" data-cat="2" aria-label="성자법전 상세">
+</a><a class="item-tile" href="items/1214.html" data-cat="2" hidden aria-label="성자법전 상세">
 <img src="images/items/1214.png" alt="성자법전 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">성자법전</span>
 <span class="item-price">총 800 골드</span>
-</a><a class="item-tile" href="items/1221.html" data-cat="2" aria-label="대봉 상세">
+</a><a class="item-tile" href="items/1221.html" data-cat="2" hidden aria-label="대봉 상세">
 <img src="images/items/1221.png" alt="대봉 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">대봉</span>
 <span class="item-price">총 820 골드</span>
-</a><a class="item-tile" href="items/1222.html" data-cat="2" aria-label="혈족지서 상세">
+</a><a class="item-tile" href="items/1222.html" data-cat="2" hidden aria-label="혈족지서 상세">
 <img src="images/items/1222.png" alt="혈족지서 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">혈족지서</span>
 <span class="item-price">총 800 골드</span>
-</a><a class="item-tile" href="items/1227.html" data-cat="2" aria-label="치열지배 상세">
+</a><a class="item-tile" href="items/1227.html" data-cat="2" hidden aria-label="치열지배 상세">
 <img src="images/items/1227.png" alt="치열지배 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">치열지배</span>
 <span class="item-price">총 2040 골드</span>
-</a><a class="item-tile" href="items/12211.html" data-cat="2" aria-label="몽염지아 상세">
+</a><a class="item-tile" href="items/12211.html" data-cat="2" hidden aria-label="몽염지아 상세">
 <img src="images/items/12211.png" alt="몽염지아 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">몽염지아</span>
 <span class="item-price">총 2050 골드</span>
-</a><a class="item-tile" href="items/1231.html" data-cat="2" aria-label="허무법장 상세">
+</a><a class="item-tile" href="items/1231.html" data-cat="2" hidden aria-label="허무법장 상세">
 <img src="images/items/1231.png" alt="허무법장 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">허무법장</span>
 <span class="item-price">총 2040 골드</span>
-</a><a class="item-tile" href="items/1232.html" data-cat="2" aria-label="박학자지노 상세">
+</a><a class="item-tile" href="items/1232.html" data-cat="2" hidden aria-label="박학자지노 상세">
 <img src="images/items/1232.png" alt="박학자지노 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">박학자지노</span>
 <span class="item-price">총 2140 골드</span>
-</a><a class="item-tile" href="items/1239.html" data-cat="2" aria-label="휘월 상세">
+</a><a class="item-tile" href="items/1239.html" data-cat="2" hidden aria-label="휘월 상세">
 <img src="images/items/1239.png" alt="휘월 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">휘월</span>
 <span class="item-price">총 2080 골드</span>
-</a><a class="item-tile" href="items/1233.html" data-cat="2" aria-label="회향지장 상세">
+</a><a class="item-tile" href="items/1233.html" data-cat="2" hidden aria-label="회향지장 상세">
 <img src="images/items/1233.png" alt="회향지장 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">회향지장</span>
 <span class="item-price">총 2050 골드</span>
-</a><a class="item-tile" href="items/1234.html" data-cat="2" aria-label="응빙지식 상세">
+</a><a class="item-tile" href="items/1234.html" data-cat="2" hidden aria-label="응빙지식 상세">
 <img src="images/items/1234.png" alt="응빙지식 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">응빙지식</span>
 <span class="item-price">총 2100 골드</span>
-</a><a class="item-tile" href="items/1235.html" data-cat="2" aria-label="통고면구 상세">
+</a><a class="item-tile" href="items/1235.html" data-cat="2" hidden aria-label="통고면구 상세">
 <img src="images/items/1235.png" alt="통고면구 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">통고면구</span>
 <span class="item-price">총 2080 골드</span>
-</a><a class="item-tile" href="items/1236.html" data-cat="2" aria-label="무술법장 상세">
+</a><a class="item-tile" href="items/1236.html" data-cat="2" hidden aria-label="무술법장 상세">
 <img src="images/items/1236.png" alt="무술법장 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">무술법장</span>
 <span class="item-price">총 2080 골드</span>
-</a><a class="item-tile" href="items/1226.html" data-cat="2" aria-label="성배 상세">
+</a><a class="item-tile" href="items/1226.html" data-cat="2" hidden aria-label="성배 상세">
 <img src="images/items/1226.png" alt="성배 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">성배</span>
 <span class="item-price">총 2020 골드</span>
-</a><a class="item-tile" href="items/1237.html" data-cat="2" aria-label="시지예언 상세">
+</a><a class="item-tile" href="items/1237.html" data-cat="2" hidden aria-label="시지예언 상세">
 <img src="images/items/1237.png" alt="시지예언 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">시지예언</span>
 <span class="item-price">총 2150 골드</span>
-</a><a class="item-tile" href="items/1238.html" data-cat="2" aria-label="현자천서 상세">
+</a><a class="item-tile" href="items/1238.html" data-cat="2" hidden aria-label="현자천서 상세">
 <img src="images/items/1238.png" alt="현자천서 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">현자천서</span>
 <span class="item-price">총 2610 골드</span>
-</a><a class="item-tile" href="items/1240.html" data-cat="2" aria-label="서신지서 상세">
+</a><a class="item-tile" href="items/1240.html" data-cat="2" hidden aria-label="서신지서 상세">
 <img src="images/items/1240.png" alt="서신지서 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">서신지서</span>
 <span class="item-price">총 2060 골드</span>
@@ -280,67 +376,67 @@
 <img src="images/items/1338.png" alt="폭렬지갑 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">폭렬지갑</span>
 <span class="item-price">총 2050 골드</span>
-</a><a class="item-tile" href="items/1411.html" data-cat="4" aria-label="신속지화 상세">
+</a><a class="item-tile" href="items/1411.html" data-cat="4" hidden aria-label="신속지화 상세">
 <img src="images/items/1411.png" alt="신속지화 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">신속지화</span>
 <span class="item-price">총 250 골드</span>
-</a><a class="item-tile" href="items/1421.html" data-cat="4" aria-label="영인지족 상세">
+</a><a class="item-tile" href="items/1421.html" data-cat="4" hidden aria-label="영인지족 상세">
 <img src="images/items/1421.png" alt="영인지족 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">영인지족</span>
 <span class="item-price">총 700 골드</span>
-</a><a class="item-tile" href="items/1422.html" data-cat="4" aria-label="저항지화 상세">
+</a><a class="item-tile" href="items/1422.html" data-cat="4" hidden aria-label="저항지화 상세">
 <img src="images/items/1422.png" alt="저항지화 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">저항지화</span>
 <span class="item-price">총 700 골드</span>
-</a><a class="item-tile" href="items/1423.html" data-cat="4" aria-label="냉정지화 상세">
+</a><a class="item-tile" href="items/1423.html" data-cat="4" hidden aria-label="냉정지화 상세">
 <img src="images/items/1423.png" alt="냉정지화 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">냉정지화</span>
 <span class="item-price">총 700 골드</span>
-</a><a class="item-tile" href="items/1424.html" data-cat="4" aria-label="비법지화 상세">
+</a><a class="item-tile" href="items/1424.html" data-cat="4" hidden aria-label="비법지화 상세">
 <img src="images/items/1424.png" alt="비법지화 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">비법지화</span>
 <span class="item-price">총 700 골드</span>
-</a><a class="item-tile" href="items/1425.html" data-cat="4" aria-label="급속전화 상세">
+</a><a class="item-tile" href="items/1425.html" data-cat="4" hidden aria-label="급속전화 상세">
 <img src="images/items/1425.png" alt="급속전화 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">급속전화</span>
 <span class="item-price">총 700 골드</span>
-</a><a class="item-tile" href="items/1426.html" data-cat="4" aria-label="질보지화 상세">
+</a><a class="item-tile" href="items/1426.html" data-cat="4" hidden aria-label="질보지화 상세">
 <img src="images/items/1426.png" alt="질보지화 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">질보지화</span>
 <span class="item-price">총 700 골드</span>
-</a><a class="item-tile" href="items/1511.html" data-cat="5" aria-label="수렵관인 상세">
+</a><a class="item-tile" href="items/1511.html" data-cat="5" hidden aria-label="수렵관인 상세">
 <img src="images/items/1511.png" alt="수렵관인 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">수렵관인</span>
 <span class="item-price">총 250 골드</span>
-</a><a class="item-tile" href="items/1521.html" data-cat="5" aria-label="유격만도 상세">
+</a><a class="item-tile" href="items/1521.html" data-cat="5" hidden aria-label="유격만도 상세">
 <img src="images/items/1521.png" alt="유격만도 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">유격만도</span>
 <span class="item-price">총 700 골드</span>
-</a><a class="item-tile" href="items/1522.html" data-cat="5" aria-label="순수리부 상세">
+</a><a class="item-tile" href="items/1522.html" data-cat="5" hidden aria-label="순수리부 상세">
 <img src="images/items/1522.png" alt="순수리부 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">순수리부</span>
 <span class="item-price">총 700 골드</span>
-</a><a class="item-tile" href="items/1523.html" data-cat="5" aria-label="추격도봉 상세">
+</a><a class="item-tile" href="items/1523.html" data-cat="5" hidden aria-label="추격도봉 상세">
 <img src="images/items/1523.png" alt="추격도봉 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">추격도봉</span>
 <span class="item-price">총 700 골드</span>
-</a><a class="item-tile" href="items/1531.html" data-cat="5" aria-label="부문대검 상세">
+</a><a class="item-tile" href="items/1531.html" data-cat="5" hidden aria-label="부문대검 상세">
 <img src="images/items/1531.png" alt="부문대검 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">부문대검</span>
 <span class="item-price">총 2100 골드</span>
-</a><a class="item-tile" href="items/1532.html" data-cat="5" aria-label="거인지악 상세">
+</a><a class="item-tile" href="items/1532.html" data-cat="5" hidden aria-label="거인지악 상세">
 <img src="images/items/1532.png" alt="거인지악 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">거인지악</span>
 <span class="item-price">총 2100 골드</span>
-</a><a class="item-tile" href="items/1533.html" data-cat="5" aria-label="탐람지서 상세">
+</a><a class="item-tile" href="items/1533.html" data-cat="5" hidden aria-label="탐람지서 상세">
 <img src="images/items/1533.png" alt="탐람지서 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">탐람지서</span>
 <span class="item-price">총 2100 골드</span>
-</a><a class="item-tile" href="items/1727.html" data-cat="2" aria-label="일모지류 상세">
+</a><a class="item-tile" href="items/1727.html" data-cat="2" hidden aria-label="일모지류 상세">
 <img src="images/items/1727.png" alt="일모지류 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">일모지류</span>
 <span class="item-price">총 2040 골드</span>
-</a><a class="item-tile" href="items/1728.html" data-cat="2" aria-label="금색성검 상세">
+</a><a class="item-tile" href="items/1728.html" data-cat="2" hidden aria-label="금색성검 상세">
 <img src="images/items/1728.png" alt="금색성검 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">금색성검</span>
 <span class="item-price">총 2070 골드</span>
@@ -368,39 +464,39 @@
 <img src="images/items/1351.png" alt="서행·늠동 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">서행·늠동</span>
 <span class="item-price">총 3190 골드</span>
-</a><a class="item-tile" href="items/1156.html" data-cat="1" aria-label="신질·일연 상세">
+</a><a class="item-tile" href="items/1156.html" data-cat="1" hidden aria-label="신질·일연 상세">
 <img src="images/items/1156.png" alt="신질·일연 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">신질·일연</span>
 <span class="item-price">총 3320 골드</span>
-</a><a class="item-tile" href="items/1157.html" data-cat="1" aria-label="부동·천궁 상세">
+</a><a class="item-tile" href="items/1157.html" data-cat="1" hidden aria-label="부동·천궁 상세">
 <img src="images/items/1157.png" alt="부동·천궁 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">부동·천궁</span>
 <span class="item-price">총 3280 골드</span>
-</a><a class="item-tile" href="items/1242.html" data-cat="2" aria-label="난지·월신 상세">
+</a><a class="item-tile" href="items/1242.html" data-cat="2" hidden aria-label="난지·월신 상세">
 <img src="images/items/1242.png" alt="난지·월신 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">난지·월신</span>
 <span class="item-price">총 3340 골드</span>
-</a><a class="item-tile" href="items/1224.html" data-cat="2" aria-label="마도지석 상세">
+</a><a class="item-tile" href="items/1224.html" data-cat="2" hidden aria-label="마도지석 상세">
 <img src="images/items/1224.png" alt="마도지석 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">마도지석</span>
 <span class="item-price">총 800 골드</span>
-</a><a class="item-tile" href="items/1243.html" data-cat="2" aria-label="운령목 상세">
+</a><a class="item-tile" href="items/1243.html" data-cat="2" hidden aria-label="운령목 상세">
 <img src="images/items/1243.png" alt="운령목 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">운령목</span>
 <span class="item-price">총 840 골드</span>
-</a><a class="item-tile" href="items/1115.html" data-cat="1" aria-label="신첩장모 상세">
-<img src="images/items/1115.png" alt="신첩장모 아이콘" width="74" height="74" loading="lazy" decoding="async">
-<span class="item-name">신첩장모</span>
+</a><a class="item-tile" href="items/1115.html" data-cat="1" hidden aria-label="신속장모 상세">
+<img src="images/items/1115.png" alt="신속장모 아이콘" width="74" height="74" loading="lazy" decoding="async">
+<span class="item-name">신속장모</span>
 <span class="item-price">총 760 골드</span>
-</a><a class="item-tile" href="items/1244.html" data-cat="2" aria-label="파견지의 상세">
+</a><a class="item-tile" href="items/1244.html" data-cat="2" hidden aria-label="파견지의 상세">
 <img src="images/items/1244.png" alt="파견지의 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">파견지의</span>
 <span class="item-price">총 2120 골드</span>
-</a><a class="item-tile" href="items/1158.html" data-cat="1" aria-label="혈혼인 상세">
+</a><a class="item-tile" href="items/1158.html" data-cat="1" hidden aria-label="혈혼인 상세">
 <img src="images/items/1158.png" alt="혈혼인 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">혈혼인</span>
 <span class="item-price">총 800 골드</span>
-</a><a class="item-tile" href="items/1159.html" data-cat="1" aria-label="축풍 상세">
+</a><a class="item-tile" href="items/1159.html" data-cat="1" hidden aria-label="축풍 상세">
 <img src="images/items/1159.png" alt="축풍 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">축풍</span>
 <span class="item-price">총 2080 골드</span>
@@ -408,47 +504,47 @@
 <img src="images/items/1353.png" alt="욱일초광 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">욱일초광</span>
 <span class="item-price">총 2040 골드</span>
-</a><a class="item-tile" href="items/1701.html" data-cat="7" aria-label="학식보석 상세">
+</a><a class="item-tile" href="items/1701.html" data-cat="7" hidden aria-label="학식보석 상세">
 <img src="images/items/1701.png" alt="학식보석 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">학식보석</span>
 <span class="item-price">총 300 골드</span>
-</a><a class="item-tile" href="items/1711.html" data-cat="7" aria-label="극영 상세">
+</a><a class="item-tile" href="items/1711.html" data-cat="7" hidden aria-label="극영 상세">
 <img src="images/items/1711.png" alt="극영 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">극영</span>
 <span class="item-price">총 1900 골드</span>
-</a><a class="item-tile" href="items/1714.html" data-cat="7" aria-label="근위 상세">
+</a><a class="item-tile" href="items/1714.html" data-cat="7" hidden aria-label="근위 상세">
 <img src="images/items/1714.png" alt="근위 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">근위</span>
 <span class="item-price">총 850 골드</span>
-</a><a class="item-tile" href="items/1721.html" data-cat="7" aria-label="극영·구속 상세">
+</a><a class="item-tile" href="items/1721.html" data-cat="7" hidden aria-label="극영·구속 상세">
 <img src="images/items/1721.png" alt="극영·구속 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">극영·구속</span>
 <span class="item-price">총 2080 골드</span>
-</a><a class="item-tile" href="items/1747.html" data-cat="7" aria-label="극영·성천 상세">
+</a><a class="item-tile" href="items/1747.html" data-cat="7" hidden aria-label="극영·성천 상세">
 <img src="images/items/1747.png" alt="극영·성천 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">극영·성천</span>
 <span class="item-price">총 2080 골드</span>
-</a><a class="item-tile" href="items/1723.html" data-cat="7" aria-label="극영·분랑 상세">
+</a><a class="item-tile" href="items/1723.html" data-cat="7" hidden aria-label="극영·분랑 상세">
 <img src="images/items/1723.png" alt="극영·분랑 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">극영·분랑</span>
 <span class="item-price">총 2080 골드</span>
-</a><a class="item-tile" href="items/1737.html" data-cat="7" aria-label="극영·형소 상세">
+</a><a class="item-tile" href="items/1737.html" data-cat="7" hidden aria-label="극영·형소 상세">
 <img src="images/items/1737.png" alt="극영·형소 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">극영·형소</span>
 <span class="item-price">총 2080 골드</span>
-</a><a class="item-tile" href="items/1724.html" data-cat="7" aria-label="근위·구속 상세">
+</a><a class="item-tile" href="items/1724.html" data-cat="7" hidden aria-label="근위·구속 상세">
 <img src="images/items/1724.png" alt="근위·구속 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">근위·구속</span>
 <span class="item-price">총 2080 골드</span>
-</a><a class="item-tile" href="items/1725.html" data-cat="7" aria-label="근위·성천 상세">
+</a><a class="item-tile" href="items/1725.html" data-cat="7" hidden aria-label="근위·성천 상세">
 <img src="images/items/1725.png" alt="근위·성천 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">근위·성천</span>
 <span class="item-price">총 2080 골드</span>
-</a><a class="item-tile" href="items/1753.html" data-cat="7" aria-label="근위·분랑 상세">
+</a><a class="item-tile" href="items/1753.html" data-cat="7" hidden aria-label="근위·분랑 상세">
 <img src="images/items/1753.png" alt="근위·분랑 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">근위·분랑</span>
 <span class="item-price">총 2080 골드</span>
-</a><a class="item-tile" href="items/1754.html" data-cat="7" aria-label="근위·형소 상세">
+</a><a class="item-tile" href="items/1754.html" data-cat="7" hidden aria-label="근위·형소 상세">
 <img src="images/items/1754.png" alt="근위·형소 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">근위·형소</span>
 <span class="item-price">총 2080 골드</span>
@@ -456,15 +552,15 @@
 <img src="images/items/1317.png" alt="급속개갑 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">급속개갑</span>
 <span class="item-price">총 800 골드</span>
-</a><a class="item-tile" href="items/1217.html" data-cat="2" aria-label="비법잔엽 상세">
+</a><a class="item-tile" href="items/1217.html" data-cat="2" hidden aria-label="비법잔엽 상세">
 <img src="images/items/1217.png" alt="비법잔엽 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">비법잔엽</span>
 <span class="item-price">총 300 골드</span>
-</a><a class="item-tile" href="items/11110.html" data-cat="1" aria-label="부마지우 상세">
+</a><a class="item-tile" href="items/11110.html" data-cat="1" hidden aria-label="부마지우 상세">
 <img src="images/items/11110.png" alt="부마지우 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">부마지우</span>
 <span class="item-price">총 300 골드</span>
-</a><a class="item-tile" href="items/1218.html" data-cat="2" aria-label="원류결정 상세">
+</a><a class="item-tile" href="items/1218.html" data-cat="2" hidden aria-label="원류결정 상세">
 <img src="images/items/1218.png" alt="원류결정 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">원류결정</span>
 <span class="item-price">총 300 골드</span>
@@ -472,7 +568,7 @@
 <img src="images/items/13212.png" alt="천지석 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">천지석</span>
 <span class="item-price">총 800 골드</span>
-</a><a class="item-tile" href="items/11211.html" data-cat="1" aria-label="정강단도 상세">
+</a><a class="item-tile" href="items/11211.html" data-cat="1" hidden aria-label="정강단도 상세">
 <img src="images/items/11211.png" alt="정강단도 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">정강단도</span>
 <span class="item-price">총 850 골드</span>
@@ -480,26 +576,972 @@
 <img src="images/items/13211.png" alt="마노호심경 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">마노호심경</span>
 <span class="item-price">총 800 골드</span>
-</a><a class="item-tile" href="items/1161.html" data-cat="1" aria-label="유영수전 상세">
+</a><a class="item-tile" href="items/1161.html" data-cat="1" hidden aria-label="유영수전 상세">
 <img src="images/items/1161.png" alt="유영수전 아이콘" width="74" height="74" loading="lazy" decoding="async">
 <span class="item-name">유영수전</span>
 <span class="item-price">총 2040 골드</span>
 </a></div>
+<aside class="item-inspector" id="item-inspector" aria-label="아이템 상세" aria-live="polite">
+<div class="item-inspector-empty" id="item-inspector-empty">
+<p><strong>아이템 상세</strong></p>
+<p>아이템을 누르면 가격·기본 능력치·고유 효과가 여기에 표시됩니다. 위 시뮬레이터의 아이템 팔레트에서 바로 6칸 빌드에 넣을 수도 있습니다.</p>
+</div>
+<div class="item-inspector-body" id="item-inspector-body" hidden></div>
+</aside>
+</div>
+<div class="item-sheet-backdrop" id="item-sheet-backdrop" hidden></div>
 </main>
+<script src="assets/items-data.js"></script>
+<script src="assets/build-data.js"></script>
 <script>
 (function () {
+  const DEFAULT_CAT = '3'; // 탱커 대항로 기준: 방어 탭을 기본으로 선택
+  const DETAILS = window.ITEM_DETAILS || {};
   const tabs = Array.from(document.querySelectorAll('.item-tab'));
   const tiles = Array.from(document.querySelectorAll('.item-tile'));
-  function select(cat) {
-    tabs.forEach(t => t.setAttribute('aria-selected', String(t.dataset.cat === cat)));
-    tiles.forEach(t => { t.hidden = cat !== 'all' && t.dataset.cat !== cat; });
+  const inspector = document.getElementById('item-inspector');
+  const inspectorEmpty = document.getElementById('item-inspector-empty');
+  const inspectorBody = document.getElementById('item-inspector-body');
+  const backdrop = document.getElementById('item-sheet-backdrop');
+  const simLevel = document.getElementById('sim-level');
+  const simLevelOut = document.getElementById('sim-level-out');
+  const simFlow = document.getElementById('sim-flow');
+  const simRune = document.getElementById('sim-rune');
+  const simSpell = document.getElementById('sim-spell');
+  const simSpellCaption = document.getElementById('sim-spell-caption');
+  const simSpellTableBody = document.getElementById('sim-spell-table-body');
+  const simEnemyPhysPen = document.getElementById('sim-enemy-phys-pen');
+  const simEnemyMagicPen = document.getElementById('sim-enemy-magic-pen');
+  const simEnemyTrue = document.getElementById('sim-enemy-true');
+  const simDefense = document.getElementById('sim-defense');
+  const simBoots = document.getElementById('sim-boots');
+  const simGold = document.getElementById('sim-gold');
+  const simSlots = document.getElementById('build-slots');
+  const simPaletteSearch = document.getElementById('sim-palette-search');
+  const simPaletteTabs = document.getElementById('sim-palette-tabs');
+  const simPaletteGrid = document.getElementById('sim-palette-grid');
+  const simKpis = document.getElementById('sim-kpis');
+  const simEffects = document.getElementById('sim-effects');
+  const simValidation = document.getElementById('sim-validation');
+  const simTableBody = document.getElementById('sim-table-body');
+  const simSaves = document.getElementById('sim-saves');
+  const simSaveCount = document.getElementById('sim-save-count');
+  const simSaveName = document.getElementById('sim-save-name');
+  const simSaveBtn = document.getElementById('sim-save-btn');
+  const simSaveGrid = document.getElementById('sim-save-grid');
+  const simOptimize = document.getElementById('sim-optimize');
+  const simClear = document.getElementById('sim-clear');
+  const optimalResults = document.getElementById('optimal-results');
+  const weightTabs = Array.from(document.querySelectorAll('.sim-weight-tab'));
+  const mobileQuery = window.matchMedia('(max-width: 980px)');
+  const Y = window.YLZZ;
+  let state = Y ? Y.loadState() : null;
+  let lastOptimal = [];
+  let paletteCat = '방어';
+  let paletteSearch = '';
+  let selectedTile = null;
+  let lastFocusedTile = null;
+
+  function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, function (ch) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+    });
   }
-  tabs.forEach(t => t.addEventListener('click', () => select(t.dataset.cat)));
+
+  function formatGold(value) {
+    return String(value).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+
+  function itemIdFromTile(tile) {
+    const match = (tile.getAttribute('href') || '').match(/items\/(\d+)\.html/);
+    return match ? match[1] : null;
+  }
+
+  function renderDetail(id) {
+    const item = DETAILS[id];
+    if (!item) return false;
+
+    const stats = item.stats.length
+      ? item.stats.map(function (line) { return '<li>' + escapeHtml(line) + '</li>'; }).join('')
+      : '<li class="item-empty">표시할 기본 능력치가 없습니다.</li>';
+    const passives = item.passives.length
+      ? item.passives.map(function (line) { return '<li>' + escapeHtml(line) + '</li>'; }).join('')
+      : '<li class="item-empty">표시할 고유 효과가 없습니다.</li>';
+    const inBuild = state && state.build.indexOf(id) !== -1;
+
+    inspectorBody.innerHTML =
+      '<div class="item-inspector-head">' +
+        '<img src="images/items/' + id + '.png" alt="' + escapeHtml(item.name) + ' 아이콘" width="68" height="68" loading="lazy" decoding="async">' +
+        '<div class="item-inspector-title">' +
+          '<p class="eyebrow">아이템 상세</p>' +
+          '<h2>' + escapeHtml(item.name) + '</h2>' +
+          '<p class="item-inspector-meta"><span class="cat">' + escapeHtml(item.cat) + '</span><span>가격 ' + formatGold(item.price) + '</span><span>총 가격 ' + formatGold(item.total) + '</span></p>' +
+          '<button class="item-add-btn" type="button" data-build-action="' + (inBuild ? 'remove' : 'add') + '" data-build-id="' + id + '">' + (inBuild ? '빌드에서 빼기' : '+ 빌드에 추가') + '</button>' +
+        '</div>' +
+        '<button class="item-inspector-close" type="button" aria-label="아이템 상세 닫기">×</button>' +
+      '</div>' +
+      '<h3>기본 능력치</h3>' +
+      '<ul class="item-stat-list">' + stats + '</ul>' +
+      '<h3>고유 효과</h3>' +
+      '<ul class="item-passive-list">' + passives + '</ul>' +
+      '<p class="item-source">출처: <a href="https://pvp.qq.com/web201605/item.shtml" target="_blank" rel="noopener noreferrer">왕자영요 공식 아이템 목록</a></p>';
+
+    inspectorBody.hidden = false;
+    inspectorEmpty.hidden = true;
+    inspector.scrollTop = 0;
+    return true;
+  }
+
+  function selectItem(id, tile, options) {
+    if (!renderDetail(id)) return;
+    options = options || {};
+
+    if (selectedTile) {
+      selectedTile.classList.remove('is-selected');
+      selectedTile.removeAttribute('aria-current');
+    }
+    selectedTile = tile || null;
+    if (selectedTile) {
+      selectedTile.classList.add('is-selected');
+      selectedTile.setAttribute('aria-current', 'true');
+    }
+    lastFocusedTile = selectedTile || lastFocusedTile;
+
+    if (mobileQuery.matches) {
+      inspector.dataset.open = 'true';
+      backdrop.hidden = false;
+      document.body.classList.add('item-sheet-open');
+      requestAnimationFrame(function () {
+        const closeButton = inspectorBody.querySelector('.item-inspector-close');
+        if (closeButton) closeButton.focus({ preventScroll: true });
+      });
+    }
+
+    if (options.updateHash !== false) {
+      history.replaceState(null, '', '#item-' + id);
+    }
+  }
+
+  function closeInspector(focusBack) {
+    inspector.dataset.open = 'false';
+    backdrop.hidden = true;
+    document.body.classList.remove('item-sheet-open');
+    inspectorBody.hidden = true;
+    inspectorBody.innerHTML = '';
+    inspectorEmpty.hidden = false;
+
+    if (selectedTile) {
+      selectedTile.classList.remove('is-selected');
+      selectedTile.removeAttribute('aria-current');
+      selectedTile = null;
+    }
+    if (focusBack && lastFocusedTile) {
+      lastFocusedTile.focus({ preventScroll: true });
+    }
+    if (location.hash.indexOf('#item-') === 0) {
+      history.replaceState(null, '', location.pathname + location.search);
+    }
+  }
+
+  function selectCat(cat) {
+    tabs.forEach(function (tab) {
+      tab.setAttribute('aria-selected', String(tab.dataset.cat === cat));
+    });
+    tiles.forEach(function (tile) {
+      tile.hidden = cat !== 'all' && tile.dataset.cat !== cat;
+    });
+  }
+
+  function toast(message) {
+    let node = document.querySelector('.sim-toast');
+    if (!node) {
+      node = document.createElement('div');
+      node.className = 'sim-toast';
+      node.setAttribute('role', 'status');
+      document.body.appendChild(node);
+    }
+    node.textContent = message;
+    node.classList.add('show');
+    clearTimeout(node._timer);
+    node._timer = setTimeout(function () { node.classList.remove('show'); }, 2200);
+  }
+
+  function buildIds() {
+    return state && Array.isArray(state.build) ? state.build.filter(Boolean).slice(0, 6) : [];
+  }
+
+  function hideOptimal() {
+    lastOptimal = [];
+    if (optimalResults) {
+      optimalResults.hidden = true;
+      optimalResults.innerHTML = '';
+    }
+  }
+
+  function persist() {
+    if (Y && state) Y.saveState(state);
+  }
+
+  function addItemToBuild(id, slotIndex, replace) {
+    if (!state || !DETAILS[id]) return false;
+    const ids = buildIds();
+    const existing = ids.indexOf(id);
+    const wasExisting = existing !== -1;
+    if (existing !== -1) {
+      if (slotIndex == null) {
+        toast('이미 빌드에 들어 있는 아이템입니다.');
+        return false;
+      }
+      ids.splice(existing, 1);
+    }
+    if (DETAILS[id].cat === '이동') {
+      const otherBoot = ids.findIndex(function (other) { return DETAILS[other] && DETAILS[other].cat === '이동'; });
+      if (otherBoot !== -1) {
+        toast('신발은 1개만 장착할 수 있습니다.');
+        return false;
+      }
+    }
+    if (slotIndex == null || slotIndex >= ids.length) {
+      if (ids.length >= 6) {
+        toast('빌드가 가득 찼습니다. 슬롯의 ×로 하나를 비워 주세요.');
+        return false;
+      }
+      ids.push(id);
+    } else if (wasExisting) {
+      ids.splice(slotIndex, 0, id);
+    } else if (replace) {
+      ids[slotIndex] = id;
+    } else {
+      ids.splice(slotIndex, 0, id);
+    }
+    const nextBuild = ids.filter(Boolean).slice(0, 6);
+    const validation = Y ? Y.validateBuild(nextBuild) : { errors: [] };
+    if (validation.errors.length) {
+      toast(validation.errors[0]);
+      return false;
+    }
+    state.build = nextBuild;
+    persist();
+    hideOptimal();
+    renderSimulator();
+    renderSimPalette();
+    return true;
+  }
+
+  function removeItemFromBuild(id) {
+    if (!state) return;
+    state.build = buildIds().filter(function (itemId) { return itemId !== id; });
+    persist();
+    hideOptimal();
+    renderSimulator();
+    renderSimPalette();
+  }
+
+  function openItemFromBuild(index) {
+    const ids = buildIds();
+    const id = ids[index];
+    if (!id) return;
+    const tile = tiles.find(function (candidate) { return itemIdFromTile(candidate) === id; });
+    if (tile && tile.hidden) selectCat(tile.dataset.cat);
+    selectItem(id, tile || null);
+  }
+
+  function renderSimControls() {
+    if (!state) return;
+    if (simLevel) simLevel.value = String(state.level);
+    if (simLevelOut) simLevelOut.textContent = String(state.level);
+    if (simFlow) simFlow.value = state.flow;
+    if (simSpell && Y) {
+      simSpell.innerHTML = Y.SPELLS.map(function (spell) {
+        return '<option value="' + escapeHtml(spell.name) + '">' + escapeHtml(spell.name + ' · CD ' + spell.cooldown) + '</option>';
+      }).join('');
+      simSpell.value = Y.normalizeSummoner(state.summoner);
+    }
+    if (simEnemyPhysPen) simEnemyPhysPen.value = String(state.enemyPhysPen);
+    if (simEnemyMagicPen) simEnemyMagicPen.value = String(state.enemyMagicPen);
+    if (simEnemyTrue) simEnemyTrue.value = String(state.enemyTruePct);
+    if (simBoots) simBoots.checked = state.requireBoots !== false;
+    weightTabs.forEach(function (tab) {
+      tab.setAttribute('aria-selected', String(tab.dataset.weight === state.weights));
+    });
+    if (simRune && Y) {
+      const presetId = Y.runePresetId(state);
+      const options = Y.RUNE_PRESETS.map(function (preset) {
+        return '<option value="' + preset.id + '">' + escapeHtml(preset.name) + '</option>';
+      });
+      if (presetId === 'custom') options.push('<option value="custom">사용자 설정 (세팅 탭)</option>');
+      simRune.innerHTML = options.join('');
+      simRune.value = presetId;
+    }
+  }
+
+  function renderSimSlots() {
+    if (!simSlots || !state) return;
+    const ids = buildIds();
+    const html = [];
+    for (let i = 0; i < 6; i += 1) {
+      const id = ids[i];
+      if (id) {
+        const item = DETAILS[id];
+        html.push(
+          '<li class="sim-slot filled" data-slot="' + i + '" draggable="true" tabindex="0" role="button" aria-label="' + escapeHtml(item.name) + ' 빌드 슬롯 ' + (i + 1) + '">',
+          '<span class="slot-order">' + (i + 1) + '</span>',
+          '<button class="slot-remove" type="button" data-remove-slot="' + i + '" aria-label="' + escapeHtml(item.name) + ' 빼기">×</button>',
+          '<img src="images/items/' + id + '.png" alt="' + escapeHtml(item.name) + ' 아이콘" width="48" height="48" loading="lazy" decoding="async">',
+          '<span class="slot-name">' + escapeHtml(item.name) + '</span>',
+          '</li>'
+        );
+      } else {
+        html.push(
+          '<li class="sim-slot" data-slot="' + i + '">',
+          '<span class="slot-plus">+</span>',
+          '<span class="slot-plus-label">드래그<br>또는 담기</span>',
+          '</li>'
+        );
+      }
+    }
+    simSlots.innerHTML = html.join('');
+    if (simGold) {
+      const gold = ids.reduce(function (sum, id) { return sum + (DETAILS[id] ? DETAILS[id].total : 0); }, 0);
+      simGold.textContent = formatGold(gold) + ' 골드 · ' + ids.length + '/6칸';
+    }
+  }
+
+  function renderSimKpis(metrics, level) {
+    if (!simKpis || !state || !Y) return;
+    const baselineState = Object.assign({}, state, { build: [] });
+    const base = Y.computeLevel(baselineState, level);
+    const addHp = metrics.hp - base.hp;
+    const survivalWidth = Math.max(0, Math.min(100, metrics.survivalRate));
+    const attackWidth = Math.max(0, Math.min(100, metrics.attackIndex * 4));
+    simKpis.innerHTML =
+      '<div class="sim-kpi"><span>빌드 총 체력</span><strong>' + formatGold(Math.round(metrics.hp)) + '</strong><small>룬·유세 기본 대비 +' + formatGold(Math.round(addHp)) + '</small></div>' +
+      '<div class="sim-kpi"><span>2스킬 보호막</span><strong>' + formatGold(Math.round(metrics.shield2)) + '</strong><small>추가 체력 ' + formatGold(Math.round(metrics.bonusHp)) + ' 기준</small></div>' +
+      '<div class="sim-kpi"><span>10초 콤보 피해</span><strong>' + formatGold(Math.round(metrics.comboDamage)) + '</strong><small>총 공격력 ' + formatGold(Math.round(metrics.ad)) + ' · 공격 지수 ' + metrics.attackIndex.toFixed(1) + '</small></div>' +
+      '<div class="sim-kpi"><span>생존률</span><strong>' + metrics.survivalRate.toFixed(1) + '%</strong><small>' + metrics.survivalSeconds.toFixed(1) + '초 버팀 · ' + escapeHtml(metrics.spell) + ' 반영</small><div class="sim-meter"><span style="width:' + survivalWidth.toFixed(1) + '%"></span></div></div>' +
+      '<div class="sim-kpi"><span>공격 지수</span><strong>' + metrics.attackIndex.toFixed(1) + '</strong><small>콤보 피해 ÷ 1,000</small><div class="sim-meter attack"><span style="width:' + attackWidth.toFixed(1) + '%"></span></div></div>' +
+      '<div class="sim-kpi wide"><span>현재 세팅</span><strong style="font-size:13px">' + escapeHtml(metrics.spell) + ' · ' + escapeHtml(Y.flowById(state.flow).name) + ' · ' + escapeHtml(Y.RUNE_PRESETS.find(function (p) { return p.id === Y.runePresetId(state); }) ? Y.RUNE_PRESETS.find(function (p) { return p.id === Y.runePresetId(state); }).name : '사용자 룬') + ' · ' + buildIds().length + '/6칸</strong><small>소환사 주문 효과가 생존률·콤보에 반영됩니다.</small></div>';
+  }
+
+  function spellDefenseLabel(metrics) {
+    const parts = [];
+    if (metrics.spellDr > 0) parts.push('피해 -' + metrics.spellDr.toFixed(1) + '%');
+    if (metrics.spellHeal > 0) parts.push('회복 ' + formatGold(Math.round(metrics.spellHeal)));
+    if (metrics.spellAbsorb > 0) parts.push('흡수 ' + formatGold(Math.round(metrics.spellAbsorb)));
+    if (metrics.spellDamageAmpPct > 0) parts.push('피해 +' + metrics.spellDamageAmpPct.toFixed(0) + '%');
+    if (metrics.spellTrueDamage > 0) parts.push('진실 +' + formatGold(Math.round(metrics.spellTrueDamage)));
+    if (metrics.spellUtility > 0) parts.push('유틸 +' + (metrics.spellUtility / 2).toFixed(1) + '%');
+    return parts.length ? parts.join(' · ') : '—';
+  }
+
+  function renderSimSpellTable() {
+    if (!simSpellTableBody || !state || !Y) return;
+    const rows = Y.compareSpells(state, state.level);
+    if (simSpellCaption) {
+      simSpellCaption.textContent = '소환사 주문별 비교 · Lv ' + state.level + ' · 현재 룬·유세·6칸 빌드 기준';
+    }
+    simSpellTableBody.innerHTML = rows.map(function (entry) {
+      const spell = entry.spell;
+      const m = entry.metrics;
+      const current = spell.name === state.summoner;
+      const noDefense = !m.spellDr && !m.spellUtility && !m.spellHeal && !m.spellAbsorb && !m.spellDamageAmpPct && !m.spellTrueDamage;
+      return '<tr data-sim-spell="' + escapeHtml(spell.name) + '" class="' + (current ? 'is-current' : '') + '">' +
+        '<th scope="row"><span class="spell-name"><b>' + escapeHtml(spell.name) + '</b><small>' + escapeHtml(spell.zh + ' · CD ' + spell.cooldown) + '</small></span></th>' +
+        '<td class="effect-cell">' + escapeHtml(spell.effect) + '<small>' + escapeHtml(spell.note) + '</small></td>' +
+        '<td class="num defense-cell' + (noDefense ? ' none' : '') + '">' + spellDefenseLabel(m) + '</td>' +
+        '<td class="num">' + m.survivalRate.toFixed(1) + '%</td>' +
+        '<td class="num">' + formatGold(Math.round(m.effectiveHp)) + '<small class="cell-sub">최대 ' + formatGold(Math.round(m.hp)) + '</small></td>' +
+        '<td class="num">' + m.survivalSeconds.toFixed(1) + '초</td>' +
+        '<td class="num">' + formatGold(Math.round(m.comboDamage)) + '</td>' +
+        '<td class="num">' + m.attackIndex.toFixed(1) + '</td>' +
+        '</tr>';
+    }).join('');
+  }
+
+  function renderSimEffects(metrics) {
+    if (!simEffects) return;
+    const notes = metrics.itemNotes || [];
+    const parts = notes.map(function (entry) {
+      return '<li><strong>' + escapeHtml(entry.name) + '</strong> — ' + escapeHtml(entry.note) + '</li>';
+    });
+    if (!parts.length) {
+      parts.push('<li>선택한 아이템의 특수 효과가 없습니다. 기본 능력치만 반영됩니다.</li>');
+    }
+    simEffects.innerHTML = parts.join('');
+  }
+
+  function renderSimPalette() {
+    if (!simPaletteGrid) return;
+    const keepScroll = simPaletteGrid.scrollTop;
+    const cats = [
+      { id: '전체', label: '전체' },
+      { id: '방어', label: '방어' },
+      { id: '공격', label: '공격' },
+      { id: '이동', label: '이동' },
+      { id: '마법', label: '마법' },
+      { id: '정글', label: '정글' },
+      { id: '서포터', label: '서포터' }
+    ];
+    if (simPaletteTabs) {
+      simPaletteTabs.innerHTML = cats.map(function (cat) {
+        return '<button class="setting-cat-tab" type="button" role="tab" data-palette-cat="' + cat.id + '" aria-selected="' + String(paletteCat === cat.id) + '">' + cat.label + '</button>';
+      }).join('');
+    }
+    const ids = buildIds();
+    const query = paletteSearch.trim().toLowerCase();
+    const order = { '방어': 0, '이동': 1, '공격': 2, '마법': 3, '정글': 4, '서포터': 5 };
+    const filtered = Object.keys(DETAILS).filter(function (id) {
+      const item = DETAILS[id];
+      if (paletteCat !== '전체' && item.cat !== paletteCat) return false;
+      if (query && item.name.toLowerCase().indexOf(query) === -1) return false;
+      return true;
+    }).sort(function (a, b) {
+      const ca = order[DETAILS[a].cat] == null ? 9 : order[DETAILS[a].cat];
+      const cb = order[DETAILS[b].cat] == null ? 9 : order[DETAILS[b].cat];
+      if (ca !== cb) return ca - cb;
+      return (DETAILS[b].total || 0) - (DETAILS[a].total || 0);
+    });
+    simPaletteGrid.innerHTML = filtered.map(function (id) {
+      const item = DETAILS[id];
+      const inBuild = ids.indexOf(id) !== -1;
+      return '<a class="item-picker-tile' + (inBuild ? ' in-build' : '') + '" href="#" draggable="true" data-palette-item="' + id + '" title="' + escapeHtml(item.name + ' · ' + formatGold(item.total) + '골드 · ' + (item.stats || []).join(' / ')) + '">' +
+        '<img src="images/items/' + id + '.png" alt="" width="40" height="40" loading="lazy" decoding="async">' +
+        '<b>' + escapeHtml(item.name) + '</b><small>' + formatGold(item.total) + '</small>' +
+        '</a>';
+    }).join('');
+    if (!filtered.length) simPaletteGrid.innerHTML = '<p class="setting-footer-note" style="grid-column:1/-1">조건에 맞는 아이템이 없습니다.</p>';
+    simPaletteGrid.scrollTop = keepScroll;
+  }
+
+  function renderSimDefense(metrics) {
+    if (!simDefense) return;
+    simDefense.innerHTML =
+      '<strong>관통·진실 피해 반영</strong> · 실효 물방 ' + formatGold(Math.round(metrics.effectiveArmor)) + ' (' + (metrics.physReduction * 100).toFixed(1) + '% 감소)' +
+      ' · 실효 마방 ' + formatGold(Math.round(metrics.effectiveMr)) + ' (' + (metrics.magicReduction * 100).toFixed(1) + '% 감소)' +
+      ' · 진실 피해 ' + metrics.enemyTruePct + '%는 방어력 무시';
+  }
+
+  function renderSimValidation() {
+    if (!simValidation || !Y) return;
+    const result = Y.validateBuild(buildIds());
+    if (!result.errors.length && !result.warnings.length) {
+      simValidation.hidden = true;
+      simValidation.innerHTML = '';
+      return;
+    }
+    simValidation.hidden = false;
+    simValidation.innerHTML =
+      result.errors.map(function (message) {
+        return '<p class="sim-validation-item error"><strong>장착 불가</strong> · ' + escapeHtml(message) + '</p>';
+      }).join('') +
+      result.warnings.map(function (message) {
+        return '<p class="sim-validation-item warning"><strong>확인</strong> · ' + escapeHtml(message) + '</p>';
+      }).join('');
+  }
+
+  function formatSavedDate(value) {
+    const date = new Date(value);
+    if (isNaN(date.getTime())) return '';
+    return date.toLocaleString('ko-KR', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
+  }
+
+  function renderSavedBuilds() {
+    if (!simSaveGrid || !state || !Y) return;
+    const list = Array.isArray(state.savedBuilds) ? state.savedBuilds : [];
+    if (simSaveCount) simSaveCount.textContent = list.length + '/5';
+    if (!list.length) {
+      simSaveGrid.innerHTML = '<p class="sim-save-empty">저장된 빌드가 없습니다. 현재 세팅을 저장하면 여기에서 불러올 수 있습니다.</p>';
+      return;
+    }
+    simSaveGrid.innerHTML = list.map(function (saved) {
+      const items = saved.build.map(function (id) {
+        const item = DETAILS[id] || { name: id };
+        return '<span class="sim-save-item" title="' + escapeHtml(item.name) + '"><img src="images/items/' + id + '.png" alt="" width="26" height="26" loading="lazy" decoding="async"><b>' + escapeHtml(item.name) + '</b></span>';
+      }).join('');
+      const gold = saved.build.reduce(function (sum, id) { return sum + (DETAILS[id] ? DETAILS[id].total : 0); }, 0);
+      const rune = Y.RUNE_PRESETS.find(function (preset) { return preset.id === Y.runePresetId(saved); });
+      return '<article class="sim-save-card">' +
+        '<div class="sim-save-head"><b>' + escapeHtml(saved.name) + '</b><span>' + escapeHtml(formatSavedDate(saved.savedAt)) + '</span></div>' +
+        '<div class="sim-save-items">' + items + '</div>' +
+        '<p class="sim-save-meta">Lv ' + saved.level + ' · ' + escapeHtml(Y.normalizeSummoner(saved.summoner)) + ' · ' + escapeHtml(Y.flowById(saved.flow).name) + ' · ' + escapeHtml(rune ? rune.name : '사용자 룬') + ' · 관통 ' + saved.enemyPhysPen + '/' + saved.enemyMagicPen + '% · 진실 ' + saved.enemyTruePct + '% · ' + formatGold(gold) + '골드</p>' +
+        '<div class="sim-save-actions"><button class="sim-btn" type="button" data-load-save="' + escapeHtml(saved.id) + '">불러오기</button><button class="sim-btn ghost" type="button" data-delete-save="' + escapeHtml(saved.id) + '">삭제</button></div>' +
+        '</article>';
+    }).join('');
+  }
+
+  function saveCurrentBuild() {
+    if (!state || !Y) return;
+    if (buildIds().length === 0) {
+      toast('빈 빌드는 저장할 수 없습니다.');
+      return;
+    }
+    if (Y.validateBuild(buildIds()).errors.length) {
+      toast('장착 불가 조합이 있어 저장할 수 없습니다.');
+      return;
+    }
+    if (state.savedBuilds.length >= 5) {
+      toast('저장 슬롯이 가득 찼습니다. 하나를 삭제한 뒤 저장하세요.');
+      return;
+    }
+    const name = simSaveName && simSaveName.value.trim()
+      ? simSaveName.value.trim().slice(0, 40)
+      : '빌드 ' + (state.savedBuilds.length + 1);
+    state.savedBuilds.push({
+      id: 'saved-' + Date.now(),
+      name: name,
+      build: buildIds().slice(),
+      runes: JSON.parse(JSON.stringify(state.runes)),
+      flow: state.flow,
+      level: state.level,
+      weights: state.weights,
+      requireBoots: state.requireBoots !== false,
+      summoner: state.summoner,
+      enemyPhysPen: state.enemyPhysPen,
+      enemyMagicPen: state.enemyMagicPen,
+      enemyTruePct: state.enemyTruePct,
+      savedAt: new Date().toISOString()
+    });
+    persist();
+    if (simSaveName) simSaveName.value = '';
+    renderSavedBuilds();
+    toast('현재 세팅을 저장했습니다.');
+  }
+
+  function loadSavedBuild(id) {
+    const saved = (state.savedBuilds || []).find(function (entry) { return entry.id === id; });
+    if (!saved || !Y) return;
+    state.build = saved.build.slice(0, 6);
+    state.runes = JSON.parse(JSON.stringify(saved.runes));
+    state.flow = saved.flow;
+    state.level = saved.level;
+    state.weights = saved.weights;
+    state.requireBoots = saved.requireBoots !== false;
+    state.enemyPhysPen = saved.enemyPhysPen == null ? 30 : saved.enemyPhysPen;
+    state.enemyMagicPen = saved.enemyMagicPen == null ? 15 : saved.enemyMagicPen;
+    state.enemyTruePct = saved.enemyTruePct == null ? 10 : saved.enemyTruePct;
+    state.summoner = Y.normalizeSummoner(saved.summoner);
+    persist();
+    hideOptimal();
+    renderSimulator();
+    renderSimPalette();
+    toast('저장한 세팅을 불러왔습니다.');
+  }
+
+  function deleteSavedBuild(id) {
+    if (!state) return;
+    if (window.confirm && !window.confirm('이 저장 빌드를 삭제할까요?')) return;
+    state.savedBuilds = (state.savedBuilds || []).filter(function (entry) { return entry.id !== id; });
+    persist();
+    renderSavedBuilds();
+    toast('저장 빌드를 삭제했습니다.');
+  }
+
+  function renderSimTable() {
+    if (!simTableBody || !state || !Y) return;
+    const baselineState = Object.assign({}, state, { build: [] });
+    const rows = Y.LEVELS.map(function (level) {
+      const r = Y.computeLevel(state, level);
+      const b = Y.computeLevel(baselineState, level);
+      const current = level === state.level;
+      const survivalWidth = Math.max(0, Math.min(100, r.survivalRate));
+      const attackWidth = Math.max(0, Math.min(100, r.attackIndex * 4));
+      return '<tr data-level="' + level + '" class="' + (current ? 'is-current' : '') + '">' +
+        '<th scope="row">' + level + '</th>' +
+        '<td class="num">' + formatGold(Math.round(b.hp)) + '</td>' +
+        '<td class="num">' + formatGold(Math.round(r.hp)) + '</td>' +
+        '<td class="num">' + formatGold(Math.round(r.ad)) + '</td>' +
+        '<td class="num">' + formatGold(Math.round(r.effectiveArmor)) + '</td>' +
+        '<td class="num">' + formatGold(Math.round(r.effectiveMr)) + '</td>' +
+        '<td class="num">' + formatGold(Math.round(r.shield2)) + '</td>' +
+        '<td class="num">' + formatGold(Math.round(r.heal1)) + '</td>' +
+        '<td class="num">' + formatGold(Math.round(r.enhanced)) + '</td>' +
+        '<td class="num">' + (r.ult ? formatGold(Math.round(r.ult)) : '—') + '</td>' +
+        '<td class="num bar-cell">' + r.survivalRate.toFixed(1) + '%<span class="mini-bar"><span style="width:' + survivalWidth.toFixed(1) + '%"></span></span></td>' +
+        '<td class="num bar-cell">' + r.attackIndex.toFixed(1) + '<span class="mini-bar attack"><span style="width:' + attackWidth.toFixed(1) + '%"></span></span></td>' +
+        '</tr>';
+    });
+    simTableBody.innerHTML = rows.join('');
+  }
+
+  function renderSimulator() {
+    if (!Y || !state) return;
+    state.level = Math.max(1, Math.min(15, Number(state.level) || 15));
+    renderSimControls();
+    renderSimSlots();
+    const metrics = Y.computeLevel(state, state.level);
+    renderSimKpis(metrics, state.level);
+    renderSimSpellTable();
+    renderSimDefense(metrics);
+    renderSimEffects(metrics);
+    renderSimValidation();
+    renderSimTable();
+  }
+
+  function renderOptimal(results) {
+    if (!optimalResults) return;
+    lastOptimal = results || [];
+    if (!results || !results.length) {
+      optimalResults.hidden = false;
+      optimalResults.innerHTML = '<div class="optimal-head"><h4>최적 조합</h4><span>조건을 만족하는 조합을 찾지 못했습니다.</span></div>';
+      return;
+    }
+    const weightName = state.weights === 'survival' ? '생존 우선' : state.weights === 'attack' ? '공격 우선' : '균형';
+    const cards = results.map(function (entry, index) {
+      const items = entry.ids.map(function (id) {
+        const item = DETAILS[id] || { name: id };
+        return '<span class="optimal-item"><img src="images/items/' + id + '.png" alt="" width="22" height="22" loading="lazy" decoding="async">' + escapeHtml(item.name) + '</span>';
+      }).join('');
+      return '<article class="optimal-card">' +
+        '<div class="optimal-card-head"><b>' + (index + 1) + '위 · 점수 ' + entry.score.toFixed(1) + '</b><span>' + formatGold(entry.gold) + ' 골드</span></div>' +
+        '<div class="optimal-items">' + items + '</div>' +
+        '<div class="optimal-meta"><span>생존률 <b>' + entry.metrics.survivalRate.toFixed(1) + '%</b></span><span>콤보 <b>' + formatGold(Math.round(entry.metrics.comboDamage)) + '</b></span><span>공격 지수 <b>' + entry.metrics.attackIndex.toFixed(1) + '</b></span></div>' +
+        '<button class="optimal-apply" type="button" data-apply-optimal="' + index + '">이 빌드 적용</button>' +
+        '</article>';
+    }).join('');
+    optimalResults.hidden = false;
+    optimalResults.innerHTML = '<div class="optimal-head"><h4>최적 조합 · ' + weightName + ' 기준 · Lv ' + state.level + ' · ' + escapeHtml(Y.normalizeSummoner(state.summoner)) + '</h4><span>' + (state.requireBoots !== false ? '신발 1개 포함' : '신발 자유') + '</span></div><div class="optimal-grid">' + cards + '</div>';
+  }
+
+  function runOptimize() {
+    if (!Y || !state || !simOptimize) return;
+    const original = simOptimize.textContent;
+    simOptimize.disabled = true;
+    simOptimize.textContent = '계산 중…';
+    setTimeout(function () {
+      try {
+        const results = Y.optimize(state, state.level, state.weights, { requireBoots: state.requireBoots !== false });
+        renderOptimal(results);
+        if (!results.length) toast('조건을 만족하는 조합을 찾지 못했습니다.');
+      } catch (error) {
+        toast('최적 조합 계산에 실패했습니다.');
+      }
+      simOptimize.disabled = false;
+      simOptimize.textContent = original;
+    }, 30);
+  }
+
+  function initSimulator() {
+    if (!Y || !state || !simSlots) return;
+    simFlow.innerHTML = Y.FLOWS.map(function (flow) {
+      return '<option value="' + flow.id + '">' + escapeHtml(flow.name) + ' · ' + escapeHtml(flow.desc) + '</option>';
+    }).join('');
+
+    simLevel.addEventListener('input', function () {
+      state.level = Math.max(1, Math.min(15, Number(simLevel.value) || 1));
+      persist();
+      hideOptimal();
+      renderSimulator();
+    });
+    simFlow.addEventListener('change', function () {
+      state.flow = simFlow.value;
+      persist();
+      hideOptimal();
+      renderSimulator();
+    });
+    simRune.addEventListener('change', function () {
+      if (simRune.value === 'custom') return;
+      Y.applyRunePreset(state, simRune.value);
+      persist();
+      hideOptimal();
+      renderSimulator();
+    });
+    function selectSimSpell(name) {
+      state.summoner = Y.normalizeSummoner(name);
+      persist();
+      hideOptimal();
+      renderSimulator();
+    }
+    if (simSpell) {
+      simSpell.addEventListener('change', function () { selectSimSpell(simSpell.value); });
+    }
+    if (simSpellTableBody) {
+      simSpellTableBody.addEventListener('click', function (event) {
+        const row = event.target.closest('[data-sim-spell]');
+        if (!row) return;
+        selectSimSpell(row.dataset.simSpell);
+      });
+    }
+    [
+      { el: simEnemyPhysPen, key: 'enemyPhysPen' },
+      { el: simEnemyMagicPen, key: 'enemyMagicPen' },
+      { el: simEnemyTrue, key: 'enemyTruePct' }
+    ].forEach(function (entry) {
+      if (!entry.el) return;
+      entry.el.addEventListener('change', function () {
+        state[entry.key] = Number(entry.el.value) || 0;
+        persist();
+        hideOptimal();
+        renderSimulator();
+      });
+    });
+    if (simBoots) {
+      simBoots.addEventListener('change', function () {
+        state.requireBoots = simBoots.checked;
+        persist();
+        hideOptimal();
+      });
+    }
+    weightTabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        state.weights = tab.dataset.weight;
+        persist();
+        hideOptimal();
+        renderSimControls();
+      });
+    });
+    simClear.addEventListener('click', function () {
+      state.build = [];
+      persist();
+      hideOptimal();
+      renderSimulator();
+      renderSimPalette();
+      toast('빌드를 비웠습니다.');
+    });
+    simOptimize.addEventListener('click', runOptimize);
+
+    if (simPaletteTabs) {
+      simPaletteTabs.addEventListener('click', function (event) {
+        const tab = event.target.closest('[data-palette-cat]');
+        if (!tab) return;
+        paletteCat = tab.dataset.paletteCat;
+        simPaletteGrid.scrollTop = 0;
+        renderSimPalette();
+      });
+    }
+    if (simPaletteSearch) {
+      simPaletteSearch.addEventListener('input', function () {
+        paletteSearch = simPaletteSearch.value;
+        if (paletteSearch.trim() && paletteCat !== '전체') paletteCat = '전체';
+        simPaletteGrid.scrollTop = 0;
+        renderSimPalette();
+      });
+    }
+    if (simPaletteGrid) {
+      simPaletteGrid.addEventListener('click', function (event) {
+        const tile = event.target.closest('[data-palette-item]');
+        if (!tile) return;
+        event.preventDefault();
+        const id = tile.dataset.paletteItem;
+        if (buildIds().indexOf(id) !== -1) {
+          removeItemFromBuild(id);
+        } else if (buildIds().length >= 6) {
+          addItemToBuild(id, 5, true);
+          toast('가득 찬 빌드의 마지막 칸을 교체했습니다.');
+        } else {
+          addItemToBuild(id, null, false);
+        }
+      });
+      simPaletteGrid.addEventListener('dragstart', function (event) {
+        const tile = event.target.closest('[data-palette-item]');
+        if (!tile) return;
+        event.dataTransfer.setData('text/plain', tile.dataset.paletteItem);
+        event.dataTransfer.effectAllowed = 'copy';
+        tile.classList.add('is-dragging');
+      });
+      simPaletteGrid.addEventListener('dragend', function (event) {
+        const tile = event.target.closest('[data-palette-item]');
+        if (tile) tile.classList.remove('is-dragging');
+        document.querySelectorAll('.sim-slot.is-drag-over').forEach(function (node) { node.classList.remove('is-drag-over'); });
+      });
+    }
+
+    simSlots.addEventListener('click', function (event) {
+      const removeButton = event.target.closest('[data-remove-slot]');
+      if (removeButton) {
+        event.preventDefault();
+        event.stopPropagation();
+        const ids = buildIds();
+        const id = ids[Number(removeButton.dataset.removeSlot)];
+        if (id) removeItemFromBuild(id);
+        return;
+      }
+      const slot = event.target.closest('.sim-slot');
+      if (!slot) return;
+      if (slot.classList.contains('filled')) {
+        openItemFromBuild(Number(slot.dataset.slot));
+      } else {
+        toast('아래 아이템을 슬롯으로 드래그하거나, 아이템 상세의 “빌드에 추가”를 누르세요.');
+      }
+    });
+    simSlots.addEventListener('keydown', function (event) {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      const slot = event.target.closest('.sim-slot');
+      if (!slot || !slot.classList.contains('filled')) return;
+      event.preventDefault();
+      openItemFromBuild(Number(slot.dataset.slot));
+    });
+
+    simSlots.addEventListener('dragstart', function (event) {
+      const slot = event.target.closest('.sim-slot.filled');
+      if (!slot || event.target.closest('[data-remove-slot]')) return;
+      const id = buildIds()[Number(slot.dataset.slot)];
+      if (!id) return;
+      event.dataTransfer.setData('text/plain', id);
+      event.dataTransfer.effectAllowed = 'copyMove';
+      slot.classList.add('is-dragging');
+    });
+    simSlots.addEventListener('dragend', function (event) {
+      if (event.target.closest) {
+        const slot = event.target.closest('.sim-slot');
+        if (slot) slot.classList.remove('is-dragging');
+      }
+      simSlots.querySelectorAll('.is-drag-over').forEach(function (node) { node.classList.remove('is-drag-over'); });
+    });
+    simSlots.addEventListener('dragover', function (event) {
+      const slot = event.target.closest('.sim-slot');
+      if (!slot) return;
+      event.preventDefault();
+      event.dataTransfer.dropEffect = 'copy';
+      simSlots.querySelectorAll('.is-drag-over').forEach(function (node) {
+        if (node !== slot) node.classList.remove('is-drag-over');
+      });
+      slot.classList.add('is-drag-over');
+    });
+    simSlots.addEventListener('dragleave', function (event) {
+      const slot = event.target.closest('.sim-slot');
+      if (!slot) return;
+      if (event.relatedTarget && slot.contains(event.relatedTarget)) return;
+      slot.classList.remove('is-drag-over');
+    });
+    simSlots.addEventListener('drop', function (event) {
+      const slot = event.target.closest('.sim-slot');
+      if (!slot) return;
+      event.preventDefault();
+      slot.classList.remove('is-drag-over');
+      const id = event.dataTransfer.getData('text/plain');
+      if (!/^\d+$/.test(id)) return;
+      addItemToBuild(id, Number(slot.dataset.slot), true);
+    });
+
+    optimalResults.addEventListener('click', function (event) {
+      const button = event.target.closest('[data-apply-optimal]');
+      if (!button) return;
+      const entry = lastOptimal[Number(button.dataset.applyOptimal)];
+      if (!entry) return;
+      state.build = entry.ids.slice(0, 6);
+      persist();
+      renderSimulator();
+      renderSimPalette();
+      toast('최적 빌드를 적용했습니다.');
+    });
+
+    if (simSaveBtn) simSaveBtn.addEventListener('click', saveCurrentBuild);
+    if (simSaveName) {
+      simSaveName.addEventListener('keydown', function (event) {
+        if (event.key === 'Enter') {
+          event.preventDefault();
+          saveCurrentBuild();
+        }
+      });
+    }
+    if (simSaveGrid) {
+      simSaveGrid.addEventListener('click', function (event) {
+        const loadButton = event.target.closest('[data-load-save]');
+        if (loadButton) {
+          loadSavedBuild(loadButton.dataset.loadSave);
+          return;
+        }
+        const deleteButton = event.target.closest('[data-delete-save]');
+        if (deleteButton) deleteSavedBuild(deleteButton.dataset.deleteSave);
+      });
+    }
+
+    renderSimulator();
+    renderSimPalette();
+    renderSavedBuilds();
+  }
+
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      selectCat(tab.dataset.cat);
+      closeInspector(false);
+    });
+  });
+
+  tiles.forEach(function (tile) {
+    tile.setAttribute('aria-controls', 'item-inspector');
+    tile.draggable = true;
+    tile.addEventListener('dragstart', function (event) {
+      const id = itemIdFromTile(tile);
+      if (!id) return;
+      event.dataTransfer.setData('text/plain', id);
+      event.dataTransfer.effectAllowed = 'copy';
+      tile.classList.add('is-dragging');
+    });
+    tile.addEventListener('dragend', function () {
+      tile.classList.remove('is-dragging');
+      document.querySelectorAll('.sim-slot.is-drag-over').forEach(function (node) { node.classList.remove('is-drag-over'); });
+    });
+    tile.addEventListener('click', function (event) {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const id = itemIdFromTile(tile);
+      if (!id || !DETAILS[id]) return;
+      event.preventDefault();
+      selectItem(id, tile);
+    });
+  });
+
+  inspector.addEventListener('click', function (event) {
+    const buildButton = event.target.closest('[data-build-action]');
+    if (buildButton) {
+      const id = buildButton.dataset.buildId;
+      if (buildButton.dataset.buildAction === 'remove') {
+        removeItemFromBuild(id);
+      } else {
+        addItemToBuild(id, null, false);
+      }
+      renderDetail(id);
+      return;
+    }
+    if (event.target.closest('.item-inspector-close')) closeInspector(true);
+  });
+  backdrop.addEventListener('click', function () { closeInspector(true); });
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && inspector.dataset.open === 'true') closeInspector(true);
+  });
+
+  function syncViewport() {
+    if (!mobileQuery.matches) {
+      inspector.dataset.open = 'false';
+      backdrop.hidden = true;
+      document.body.classList.remove('item-sheet-open');
+    } else if (!inspectorBody.hidden) {
+      inspector.dataset.open = 'true';
+      backdrop.hidden = false;
+      document.body.classList.add('item-sheet-open');
+    }
+  }
+  if (mobileQuery.addEventListener) mobileQuery.addEventListener('change', syncViewport);
+  else mobileQuery.addListener(syncViewport);
+
+  function openFromHash() {
+    const match = location.hash.match(/^#item-(\d+)$/);
+    if (!match) return;
+    const tile = tiles.find(function (candidate) { return itemIdFromTile(candidate) === match[1]; });
+    if (!tile) return;
+    if (tile.hidden) selectCat(tile.dataset.cat);
+    selectItem(match[1], tile, { updateHash: false });
+  }
+
+  selectCat(DEFAULT_CAT);
+  initSimulator();
+  if (Y) {
+    window.addEventListener('storage', function (event) {
+      if (event.key !== Y.STORAGE_KEY) return;
+      state = Y.loadState();
+      hideOptimal();
+      renderSimulator();
+      renderSimPalette();
+      renderSavedBuilds();
+    });
+  }
+  openFromHash();
 })();
 </script>
 <footer><div class="footer-in">
 <p><strong>중국판 《왕자영요》 · 元流之子 탱커 · 대항로</strong></p>
-<p>전 영웅 133명 · 아이템 115개 · 공식 대항로 46명 · S45 월조장안 · 2026-11-08 확인</p>
+<p>전 영웅 134명 · 아이템 115개 · 공식 대항로 46명 · S45 월조장안 · 2026-11-23 확인</p>
 <p>영웅명은 중국판 간체 중국어 표기. 스킬·아이템 설명은 한국어로 번역했습니다. 수치·쿨다운은 패치에 따라 달라질 수 있습니다.</p>
 </div></footer>
 </body>

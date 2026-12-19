@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>元流之子 탱커 — 영웅 소개·공략·추천 아이템</title>
+<meta name="description" content="元流之子 탱커의 배경, 스킬, 유세 선택, 연계, 라인전·단체 싸움 공략과 추천 아이템 빌드, 룬·소환사 주문을 한 페이지에 정리했습니다.">
+<link rel="stylesheet" href="assets/tank.css">
+</head>
+<body>
+<a class="skip" href="#content">본문으로 건너뛰기</a>
+<nav class="topbar" aria-label="페이지 내비게이션"><div class="topbar-in">
+<a class="brand" href="index.html">왕자영요 <span>탱커 대항로</span></a>
+<div class="nav"><a href="index.html">전체 영웅</a><a href="yuanliuzi.html" aria-current="page">元流之子</a><a href="basics.html">탱커 기본</a><a href="index.html#lane-1">대항로</a><a href="items.html">아이템</a><a href="runes.html">룬</a><a href="setting.html">세팅</a><a href="formula.html">계산식</a><a href="glossary.html">용어</a></div>
+</div></nav>
+<header class="hero"><div class="hero-in hero-profile">
+<img class="hero-portrait" src="images/heroes/581.png" alt="元流之子 탱커 초상화" width="132" height="132">
+<div class="hero-copy">
+<p class="eyebrow">영웅 소개 · 탱커 대항로</p>
+<h1><span lang="zh-Hans">元流之子</span> <span class="h1-sub">탱커</span></h1>
+<p class="hero-sub">유세를 모아 자신을 강화하고, 2스킬의 연속 돌진과 궁극기의 광역 밀치기로 대형을 무너뜨리는 대항로 탱커입니다. 짧은 교환과 유세 관리가 핵심입니다.</p>
+<div class="tags"><span class="tag main">탱커 · 대항로</span><span class="tag">물리 피해</span><span class="tag">유세 자원</span><span class="tag">연속 방해 효과</span><span class="tag">S45 월조장안</span></div>
+</div>
+</div></header>
+<main id="content" class="wrap">
+<nav class="lane-nav" aria-label="페이지 목차"><a href="#intro">영웅 소개</a><a href="#skills">스킬</a><a href="#flow">유세 4종</a><a href="#guide">운영 공략</a><a href="#items">추천 아이템</a><a href="#rune">룬·소환사</a></nav>
+<div class="stats">
+<div class="stat"><span>직업</span><strong>탱커</strong><small>대항로 주력</small></div>
+<div class="stat"><span>추천 라인</span><strong>대항로</strong><small>정글·서포터 겸용</small></div>
+<div class="stat"><span>피해 유형</span><strong>물리</strong><small>방어력으로 감소</small></div>
+<div class="stat"><span>핵심 자원</span><strong>유세</strong><small>최대 9중첩</small></div>
+<div class="stat"><span>공식 난이도</span><strong>60%</strong><small>보통</small></div>
+</div>
+<p class="note"><strong>적용 시즌:</strong> S45 월조장안 · 2026-11-23 확인. 추천 빌드 2026-12-07 갱신. 스킬 수치·아이템은 패치에 따라 달라질 수 있으므로 게임 내 최신 설명을 우선하세요.</p>
+
+<section class="basics" id="intro" aria-labelledby="intro-title">
+<h2 id="intro-title" style="margin-top:0">영웅 소개</h2>
+<p>元流之子는 직하학원에서 유학을 마치고 돌아온 학생입니다. 몸속에서 솟는 마도의 힘, 손목의 팔찌에서 형체를 드러내는 무기, 한 번도 배운 적 없는데 몸이 먼저 반응하는 무예가 뒤섞여 있습니다. 자신에게 일어난 일의 원인을 찾기 위해 전장에 나섭니다.</p>
+<p>게임에서는 샘물에서 직업과 유세를 고르는 다직업 영웅입니다. 이 페이지는 <strong>탱커 직업 · 대항로</strong> 기준이며, 다른 직업(법사·사수·암살자·서포터)은 다루지 않습니다. 탱커 元流之子는 유세를 쌓아 강화된 기본 공격과 추가 시전을 만들고, 2스킬의 연속 방해 효과·보호막과 궁극기의 광역 밀치기로 싸우는 근접 탱커입니다.</p>
+<div class="basic-callout"><strong>한 줄 요약:</strong> 1스킬로 유세를 모으고, 2스킬로 진입해 띄우기·보호막을 만들며, 강화된 기본 공격과 재사용 2스킬로 마무리합니다. 유세 4개는 2스킬 재사용, 5개는 궁극기 재사용에 남겨 두세요.</div>
+<div class="detail-grid" style="margin-top:12px">
+<section class="detail-box trait"><h2>강점</h2>
+<ul class="dot-list">
+<li><strong>유세 순환의 폭발력:</strong> 1스킬 뒤 2스킬을 재사용 대기 시간 없이 한 번 더 쓰고, 궁극기도 유세 5개로 재사용할 수 있습니다.</li>
+<li><strong>회복·보호막·연속 방해 효과:</strong> 1스킬 회복, 2스킬 보호막과 띄우기, 궁극기 밀치기를 한 세트로 갖췄습니다.</li>
+<li><strong>유연한 진입·탈출:</strong> 궁극기로 대부분의 벽을 넘고, 2스킬은 미니언·야생에게도 써서 거리를 바꿀 수 있습니다.</li>
+<li><strong>탄탄한 라인 유지력:</strong> 추가 체력 계수 회복과 방어 아이템 효율이 좋아 라인전을 길게 끌어도 버팁니다.</li>
+</ul>
+</section>
+<section class="detail-box trap"><h2>약점</h2>
+<ul class="dot-list">
+<li><strong>유세가 없으면 위력이 급감:</strong> 강화된 기본 공격·추가 시전이 모두 유세에 묶여 있어, 유세를 비우면 탱커 역할만 남습니다.</li>
+<li><strong>장거리 견제에 약함:</strong> 2스킬 공격이 닿는 거리 밖에서 일방적으로 맞으면 붙을 수단이 궁극기뿐입니다.</li>
+<li><strong>순간적인 큰 피해는 평범함:</strong> 딜러를 혼자 마무리하기보다 아군과 함께 잡는 탱커입니다.</li>
+<li><strong>밀치기 방향 주의:</strong> 2스킬·궁극기의 밀치기가 아군 광역기나 추격을 방해할 수 있습니다.</li>
+</ul>
+</section>
+</div>
+</section>
+
+<section class="basics" id="skills" aria-labelledby="skills-title">
+<div class="skills-head"><h2 id="skills-title">상세 스킬</h2><span class="count">4개</span></div>
+<p class="skills-note">중국판 공식 스킬 설명을 한국어로 번역했습니다. 스킬명·재사용 대기 시간·수치는 패치에 따라 달라질 수 있으므로 게임 내 최신 설명을 우선하세요. 영웅 이름은 중국판 표기를 유지합니다.</p>
+<ol class="skill-list">
+<li class="skill-row">
+<div class="skill-key">기본 효과</div>
+<div class="skill-body">
+<div class="skill-title"><h3>만물위류</h3><span class="skill-meta">재사용 대기 시간 0 · 소모 0</span></div>
+<p class="skill-desc">샘물에서 유세를 몸에 들여 네 능력 중 하나를 강화합니다. 생기는 최대 체력 300~600·물리 방어력과 마법 방어력 50~100, 관통은 최대 체력 300~600·물리 공격력 30~60, 신속은 최대 체력 300~600·이동 속도 3.5~7%, 응신은 최대 체력 300~600·재사용 대기 시간 감소 5~10%를 줍니다. 유세 1개를 소모하면 강화된 기본 공격으로 200~400(+100% 물리 공격력)(+4% 추가 체력)의 물리 피해를 넣고 125~250(+2.5% 추가 체력)의 체력을 회복합니다.</p>
+<p class="skill-desc"><strong>팁:</strong> 강화된 기본 공격은 피해와 회복을 동시에 주지만, 싸움 직전에는 유세를 함부로 쓰지 말고 2스킬·궁극기 재사용분을 남겨 두는 것이 좋습니다.</p>
+<div class="skill-tags"><span>물리 피해</span><span>회복</span><span>체력 비례</span><span>중첩/강화</span></div>
+</div>
+</li>
+<li class="skill-row">
+<div class="skill-key">1스킬</div>
+<div class="skill-body">
+<div class="skill-title"><h3>회류위일</h3><span class="skill-meta">재사용 대기 시간 12.5/12/11.5/11/10.5/10 · 소모 45</span></div>
+<p class="skill-desc">주변의 유세를 모아 다른 스킬의 재사용 대기 시간을 50% 줄이고 유세 5개를 얻으며 150/180/210/240/270/300(+4% 추가 체력)의 체력을 회복합니다. 근처에 아군 영웅 1명 또는 미니언 2명이 추가될 때마다 유세 1개와 추가 회복이 붙어, 최대 9개·추가 회복 100%까지 가능합니다. 근처 적에게는 100/120/140/160/180/200(+2% 추가 체력)의 물리 피해와 밀치기를 넣습니다(방해 효과 없음).</p>
+<p class="skill-desc"><strong>팁:</strong> 싸움 전에 쓰면 다른 스킬 재사용 대기 시간이 크게 줄어듭니다. 미니언 한 무리가 클 때 쓰면 유세 9개를 노릴 수 있습니다.</p>
+<div class="skill-tags"><span>물리 피해</span><span>회복</span><span>재사용 대기 시간 감소</span><span>유세 생성</span></div>
+</div>
+</li>
+<li class="skill-row">
+<div class="skill-key">2스킬</div>
+<div class="skill-body">
+<div class="skill-title"><h3>이신위인</h3><span class="skill-meta">재사용 대기 시간 7.5/7.2/6.9/6.6/6.3/6 · 소모 25</span></div>
+<p class="skill-desc">지정 대상에게 돌진해 경로의 적을 밀치고 전방을 베어 580/696/812/928/1044/1160(+180% 추가 물리 공격력)의 물리 피해를 넣고 350/420/490/560/630/700(+7% 추가 체력)의 보호막을 3초간 얻습니다. 2초 안에 같은 대상에게 연속 사용하면 0.33초 띄우기, 0.66초 띄우기로 효과가 강화됩니다. 재사용 대기 시간 중이 아니면 유세 4개를 소모해 재사용 대기 시간 없이 한 번 더 사용할 수 있고, 비영웅 유닛에게도 같은 방해 효과를 넣습니다.</p>
+<p class="skill-desc"><strong>팁:</strong> 미니언·야생에게도 쓸 수 있어 도주·추격에 유용합니다. 다만 적을 아군 쪽으로 밀어내는지, 아군 광역기 밖으로 밀어내지는 않는지 방향을 확인하세요.</p>
+<div class="skill-tags"><span>물리 피해</span><span>보호막</span><span>기동</span><span>강제 방해 효과</span><span>광역</span></div>
+</div>
+</li>
+<li class="skill-row">
+<div class="skill-key">3스킬</div>
+<div class="skill-body">
+<div class="skill-title"><h3>경주일격</h3><span class="skill-meta">재사용 대기 시간 25/22.5/20 · 소모 60</span></div>
+<p class="skill-desc">지정 위치로 도약해 400/600/800(+70% 추가 물리 공격력)(+8% 추가 체력)의 물리 피해와 0.75초 밀치기를 넣습니다. 도약 중심부는 피해가 50% 증가합니다. 유세 5개를 소모하면 이번 시전은 재사용 대기 시간에 들어가지 않습니다.</p>
+<p class="skill-desc"><strong>팁:</strong> 중심부를 맞히는 것이 기본이고, 유세 5개를 남기면 궁극기를 한 번 더 쓸 수 있습니다. 벽을 넘어 뒤쪽 딜러에 진입하거나, 상대 핵심 스킬을 빼고 탈출할 때도 사용합니다.</p>
+<div class="skill-tags"><span>물리 피해</span><span>강제 방해 효과</span><span>기동</span><span>광역</span></div>
+</div>
+</li>
+</ol>
+<p class="skills-source">출처: <a href="https://pvp.qq.com/web201605/herodetail/yuanliuzhizi_tank.shtml" target="_blank" rel="noopener noreferrer">왕자영요 공식 영웅 소개 — 元流之子(탱커)</a></p>
+</section>
+
+<section class="basics" id="flow" aria-labelledby="flow-title">
+<h2 id="flow-title">유세 4종 선택</h2>
+<p>샘물에서 네 가지 유세 중 하나를 고릅니다. 어느 것을 골라도 최대 체력이 오르므로, 상대 조합과 내가 맡을 역할에 따라 고르면 됩니다.</p>
+<div class="skill-grid">
+<div class="skill"><h3>생기</h3><p><strong>최대 체력 300~600 · 물리/마법 방어력 50~100.</strong> 가장 무난한 탱커 선택. 상대가 물리·마법을 섞어 오거나 단체 싸움에서 오래 버텨야 할 때 좋습니다.</p></div>
+<div class="skill"><h3>관통</h3><p><strong>최대 체력 300~600 · 물리 공격력 30~60.</strong> 상대가 몸이 약한 영웅이고 라인 주도권을 잡고 싶을 때. 2스킬 피해와 강화된 기본 공격이 강해집니다.</p></div>
+<div class="skill"><h3>신속</h3><p><strong>최대 체력 300~600 · 이동 속도 3.5~7%.</strong> 상대가 원거리 견제·카이팅이 강할 때. 2스킬 공격이 닿는 거리 밖에서 얻어맞는 시간을 줄입니다.</p></div>
+<div class="skill"><h3>응신</h3><p><strong>최대 체력 300~600 · 재사용 대기 시간 감소 5~10%.</strong> 기본 추천. 1스킬 재사용 대기 시간과 2스킬 회전을 앞당겨 유세 순환을 빠르게 만듭니다.</p></div>
+</div>
+<p class="note"><strong>선택 기준:</strong> 처음에는 <strong>응신</strong> 또는 <strong>생기</strong>가 안정적입니다. 상대가 카이팅형 원거리면 신속, 라인전에서 잡을 수 있는 순간을 노리면 관통으로 바꿉니다.</p>
+</section>
+
+<section class="basics" id="guide" aria-labelledby="guide-title">
+<h2 id="guide-title">운영 공략</h2>
+<h3>기본 연계</h3>
+<div class="skill-grid">
+<div class="skill"><h3><span class="code">12A2A</span> 짧은 교환</h3><p>1스킬로 유세를 모은 뒤 2스킬로 붙고, 강화된 기본 공격을 넣은 다음 2스킬을 한 번 더 써서 띄우기와 보호막을 얻습니다. 가장 기본이 되는 교환 패턴입니다.</p></div>
+<div class="skill"><h3><span class="code">132AA3AA</span> 단체 싸움 진입</h3><p>1스킬로 유세를 확보한 뒤 3스킬로 뒤쪽 딜러에 도약하고, 2스킬과 강화된 기본 공격으로 이어갑니다. 유세가 남아 있으면 3스킬을 한 번 더 사용해 대형을 흔듭니다.</p></div>
+<div class="skill"><h3><span class="code">1 2 2 2</span> 유세 9개 압박</h3><p>유세가 가득 찼을 때 2스킬을 연속으로 사용하는 패턴입니다. 첫 2스킬 뒤 유세 4개를 소모한 재사용을 이어 붙여 띄우기를 계속 갱신합니다.</p></div>
+<div class="skill"><h3><span class="code">1322</span> 잡을 수 있는 순간</h3><p>궁극기로 상대 뒤를 잡고 2스킬로 아군 쪽·타워 쪽으로 밀어내는 잡을 수 있는 순간입니다. 상대가 이동 스킬로 빠지면 2스킬 재사용으로 따라갑니다.</p></div>
+</div>
+<h3>라인전</h3>
+<div class="lane-tips">
+<section class="lane-tip"><h3>1~3레벨 — 유세 5개부터</h3><p>첫 미니언 한 무리에서 1스킬을 써 유세 5개를 확보하고, 상대 핵심 스킬이 빠진 뒤 2스킬→강화된 기본 공격으로 짧게 교환합니다. 유세가 없을 때는 무리하게 들어가지 않습니다.</p></section>
+<section class="lane-tip"><h3>4~6레벨 — 첫 궁극기</h3><p>궁극기가 열리면 1스킬로 유세를 모으고 3스킬로 진입합니다. 상대가 이동 스킬로 빠지면 2스킬 재사용으로 따라가고, 포탑 아래 진입은 상대 방해 효과 기술이 빠진 것을 확인한 뒤에만 합니다.</p></section>
+<section class="lane-tip"><h3>미니언 한 무리·귀환</h3><p>라인을 밀어 둔 뒤 강가 적 위치를 먼저 잡습니다. 첫 귀환은 4레벨 전에 하고, 저항지화·수호자지개 같은 초반 아이템을 갖춘 뒤 라인전을 이어갑니다.</p></section>
+<section class="lane-tip"><h3>정글 지원·합류</h3><p>아군 정글러의 지원 타이밍에는 2스킬 또는 궁극기로 먼저 붙어 방해 효과를 넣습니다. 1스킬 재사용 대기 시간이 길기 때문에 정글 지원 직전에 함부로 쓰지 말고, 합류 전에 유세를 모아 둡니다.</p></section>
+</div>
+<h3>교전·단체전</h3>
+<ul class="plan">
+<li><strong>싸움 전 1스킬:</strong> 유세를 모으고 다른 스킬 재사용 대기 시간을 50% 줄인 뒤 들어갑니다. 유세 4개는 2스킬 재사용, 5개는 궁극기 재사용에 남깁니다.</li>
+<li><strong>궁극기는 옆에서:</strong> 정면보다 옆·후방에서 3스킬로 뒤쪽 딜러를 노리고, 중심부를 맞혀 피해를 극대화합니다.</li>
+<li><strong>2스킬은 보호에도 사용:</strong> 아군 딜러가 물리면 2스킬로 끊고, 띄우기·보호막으로 시간을 벌어 아군이 다시 피해할 공간을 만듭니다.</li>
+<li><strong>밀치기 방향 확인:</strong> 2스킬·궁극기는 적을 밀어냅니다. 아군 광역기 밖으로 밀거나 추격을 방해하지 않도록 방향을 확인합니다.</li>
+<li><strong>유세가 없으면 빠진다:</strong> 추가 시전이 없는 상태에서 오래 서로 때리며 싸우지 말고, 1스킬 재사용 대기 시간을 기다리며 후퇴합니다.</li>
+</ul>
+</section>
+
+<section class="basics" id="items" aria-labelledby="items-title">
+<h2 id="items-title">추천 아이템</h2>
+<p>S45 시즌 대항로 주류 빌드 두 가지를 기본으로, 상대 조합에 따라 신발·방어 아이템을 바꿉니다(2026-12-07 기준). 아이템을 누르면 이 빌드에서 왜 좋은지 아래에 펼쳐지고, 패널 안의 링크로 가격·기본 능력치·고유 효과를 확인할 수 있습니다.</p>
+<h3>추천 아이템 리스트</h3>
+<ul class="plan">
+<li><strong>코어 4종(거의 고정):</strong> <b>저항지화</b> · <b>혈마지노</b> · <b>빙흔지악</b> · <b>패자중장</b> — 방해 효과 저항 25%, 체력 계수·보호막, 쿨감, 후반 재생을 한 칸씩 담당합니다. 저항지화·혈마지노·빙흔지악은 초중반, 패자중장은 후반 체력 코어입니다.</li>
+<li><strong>초반 코어(후반 교체 후보):</strong> <b>홍련두봉</b> — 수호자지개 다음 첫 완성템. 물리 방어 240·체력 1,350·화상·치유 감소 35%로 라인 클리어와 교환을 모두 잡습니다.</li>
+<li><strong>나머지 한 칸(상황 선택):</strong> <b>영야수호</b>(기본·혼합 방어) · <b>극한풍폭</b>(쿨감 20%·평타 대응) · <b>마녀두봉</b>(마법 폭딜) · <b>불상징조</b>(평타 원딜) · <b>반상자갑</b>(물리 폭딜) · <b>순정창궁</b>(진실 피해·큰 피해).</li>
+<li><strong>신발 대안:</strong> <b>영인지족</b> — 상대가 평타형이고 방해 효과가 적을 때. 그 외에는 방해 효과 저항 25%의 <b>저항지화</b>가 기본입니다.</li>
+</ul>
+<h3>추천 6칸 예시</h3>
+<ul class="plan">
+<li><strong>기본 안정:</strong> 저항지화 · 홍련두봉 · 혈마지노 · 빙흔지악 · 영야수호 · 패자중장</li>
+<li><strong>쿨감·평타 대응:</strong> 저항지화 · 홍련두봉 · 혈마지노 · 빙흔지악 · 극한풍폭 · 패자중장</li>
+<li><strong>마법 폭딜:</strong> 저항지화 · 마녀두봉 · 영야수호 · 패자중장 · 홍련두봉 · 불사조지안</li>
+<li><strong>진실 피해·폭딜:</strong> 영인지족 · 혈마지노 · 반상자갑 · 순정창궁 · 패자중장 · 영야수호</li>
+<li><strong>홍련두봉 교체 후:</strong> 저항지화 · 혈마지노 · 빙흔지악 · 영야수호 · 패자중장 · 극한풍폭 또는 마녀두봉</li>
+</ul>
+<h3>홍련두봉, 언제까지 쓰고 언제 팔까?</h3>
+<ul class="plan">
+<li><strong>1~2코어에는 유지:</strong> 수호자지개 다음 첫 완성템으로 라인 클리어·물방 240·체력 1,350·치유 감소 35%를 제공합니다. 이 구간에서 팔면 라인 주도권이 크게 떨어집니다.</li>
+<li><strong>계속 쓸 때:</strong> 적에 회복형 영웅(<span lang="zh-Hans">程咬金</span>·<span lang="zh-Hans">蔡文姬</span>·<span lang="zh-Hans">扁鹊</span>·<span lang="zh-Hans">桑启</span>)이 있거나, 내가 사이드 라인을 계속 밀어야 할 때. 치유 감소 35%는 후반에도 대체하기 어렵습니다.</li>
+<li><strong>팔 때:</strong> 6칸이 완성되고 골드가 남을 때. 홍련두봉은 쿨감·마법 방어가 없고 화상이 마법 피해라, 적 마법 방어가 오르면 슬롯 효율이 떨어집니다.</li>
+<li><strong>교체 대상:</strong> 마법 폭딜이면 <b>마녀두봉</b>, 평타 원딜이면 <b>불상징조</b>, 쿨감이 필요하면 <b>극한풍폭</b>, 진실 피해·폭딜이면 <b>순정창궁</b>. 5코어가 갖춰지기 전에는 팔지 않습니다.</li>
+</ul>
+<div class="note" style="margin-top:12px"><strong>핵심 아이템 · 혈마지노:</strong> 체력 900은 2스킬 보호막(추가 체력 7%)·강화된 기본 공격(4%)·궁극기(8%)에, 공격력 75는 2스킬 피해(추가 공격력 180%)·강화된 기본 공격(100%)·궁극기(70%)에 직접 붙습니다. 액티브는 현재 체력 30%를 점차 소모하고 최대 체력 40% 보호막을 4초에 걸쳐 얻어 큰 피해를 흡수하며, 기본 효과는 기본 공격에 최대 체력 1.5% 피해를 더합니다(체력 50% 이하에서 25~50% 증폭). 탱커 빌드의 부족한 피해와 생존을 한 칸에서 해결하는 아이템입니다. 홍련두봉 다음 2~3핵심 아이템으로 올리고, 상대 큰 피해가 심하면 순서를 앞당깁니다.</div>
+<h3>시작 아이템 → 구매 순서</h3>
+<p class="note"><strong>핵심:</strong> 시작템은 '무조건 체력템'이 아니라 상대 라인 피해 유형에 맞춥니다. 다만 <a href="items.html#item-1311">홍마노</a>와 <a href="items.html#item-1312">포갑</a>은 둘 다 첫 핵심 아이템인 <a href="items.html#item-1325">수호자지개</a>(포갑+홍마노)의 재료라서 낭비가 없습니다.</p>
+<ol class="lane-timeline">
+<li class="lane-step"><span class="lane-lv">0:00 시작</span><div><h3>홍마노 / 포갑 / 항마피풍</h3><p><strong>홍마노</strong>(체력 300)는 체력 계수와 2스킬 보호막을 초반부터 올리는 무난한 선택. 상대가 물리 대항로면 <strong>포갑</strong>(물방 100), 마법 견제면 <strong>항마피풍</strong>(마방 100)이 라인 유지에 더 좋습니다. 홍마노·포갑은 수호자지개로, 항마피풍은 저항지화로 이어집니다.</p></div></li>
+<li class="lane-step"><span class="lane-lv">1차 귀환</span><div><h3>신속지화 → 저항지화</h3><p><strong>저항지화</strong>(총 700)는 <strong>신속지화 + 항마피풍</strong>입니다. 元流之子는 근접 탱커라 방해 효과 저항 25%가 중요합니다. 상대가 물리뿐이고 방해 효과가 적으면 <strong>영인지족</strong>(총 700, 신속지화 + 포갑)도 좋습니다.</p></div></li>
+<li class="lane-step"><span class="lane-lv">총 800골드</span><div><h3>수호자지개</h3><p><strong>포갑 + 홍마노</strong>로 만드는 첫 방어 핵심 아이템. 물방 150·체력 450에 피격 시 적 공격 속도를 낮추는 기본 효과가 있어, 홍련두봉 전까지 라인전을 버티는 핵심입니다.</p></div></li>
+<li class="lane-step"><span class="lane-lv">총 2,040골드</span><div><h3>홍련두봉</h3><p><strong>수호자지개 + 역량요대</strong>(850)로 완성하는 첫 완성템. 물방 240·체력 1,350에 화상과 치유 감소가 붙어 라인 정리와 교환을 모두 잡습니다.</p></div></li>
+<li class="lane-step"><span class="lane-lv">총 2,180골드</span><div><h3>혈마지노</h3><p><strong>폭풍 대검</strong>(850) + <strong>역량요대</strong>(850)로 완성. 체력 900과 액티브 보호막으로 단체 싸움 생존력을 크게 올립니다. 상대 마법이 강하면 이 순서를 미루고 <strong>신은두봉 → 영야수호</strong>를 먼저 가도 됩니다.</p></div></li>
+<li class="lane-step"><span class="lane-lv">총 2,060골드</span><div><h3>빙흔지악</h3><p><strong>형극호수</strong>(750) + <strong>설산원순</strong>(750)로 완성. 물방 300·재사용 대기 시간 감소 10%에 강화된 기본 공격 둔화가 붙어, 2스킬로 붙은 뒤 계속 따라붙기 좋습니다.</p></div></li>
+<li class="lane-step"><span class="lane-lv">총 2,020골드</span><div><h3>영야수호</h3><p><strong>신은두봉</strong>(800) + <strong>마노호심경</strong>(800)로 완성. 물방·마방·체력·이속을 고루 주고, 큰 피해를 받으면 회복하는 기본 효과로 마법 피해와 단체 싸움을 버팁니다.</p></div></li>
+<li class="lane-step"><span class="lane-lv">총 2,450골드</span><div><h3>패자중장 / 극한풍폭</h3><p><strong>역량요대 ×2</strong>(850×2)로 만드는 <strong>패자중장</strong>은 체력 1,800·양방어·재생으로 후반 유지력을 극대화합니다. 재사용 대기 시간 감소 20%가 필요하면 <strong>급속개갑 + 설산원순</strong>으로 <strong>극한풍폭</strong>(총 2,040)을 선택합니다.</p></div></li>
+</ol>
+<p class="build-note"><strong>순서 변형:</strong> 상대 마법이 강하면 1차 귀환 뒤 <strong>항마피풍 + 홍마노 → 신은두봉</strong>을 먼저 올리고 영야수호를 앞당깁니다. 상대 물리 피해가 강하면 홍련두봉 대신 <strong>수호자지개 → 반상자갑</strong>으로 먼저 버팁니다. 6번째 칸은 <strong>패자중장</strong>을 기본으로, 쿨감이 필요하면 극한풍폭, 마법 피해가 크면 마녀두봉, 평타형이면 불상징조로 교체합니다. 아래 '탱커 중장 빌드' 카드는 패자중장 + 영야수호를 기본으로 하고, 홍련두봉은 6칸 완성 후 교체할 수 있습니다.</p>
+<div class="build-grid">
+<article class="build-card">
+<div class="build-head"><h3>탱커 중장 빌드</h3><span class="build-badge">기본 추천</span></div>
+<p class="build-purpose">저항지화로 방해 효과를 줄이고, 홍련두봉·혈마지노·빙흔지악·패자중장으로 체력과 방어를 쌓습니다. 아군에 앞라인이 부족하거나 상대 물리 피해가 많을 때 기본으로 갑니다.</p>
+<ol class="build-items">
+<li><button class="build-item" type="button" data-why="1422" aria-expanded="false" aria-controls="why-panel-1"><img src="images/items/1422.png" alt="저항지화 아이콘" width="46" height="46" loading="lazy" decoding="async"><span><b>저항지화</b><small>물리 방어 50 · 마법 방어 100 · 방해 효과 저항 25%</small></span></button></li>
+<li><button class="build-item" type="button" data-why="1331" aria-expanded="false" aria-controls="why-panel-1"><img src="images/items/1331.png" alt="홍련두봉 아이콘" width="46" height="46" loading="lazy" decoding="async"><span><b>홍련두봉</b><small>물리 방어 240 · 체력 1350 · 화상·치유 감소</small></span></button></li>
+<li><button class="build-item" type="button" data-why="1328" aria-expanded="false" aria-controls="why-panel-1"><img src="images/items/1328.png" alt="혈마지노 아이콘" width="46" height="46" loading="lazy" decoding="async"><span><b>혈마지노</b><small>체력 900 · 액티브 보호막</small></span></button></li>
+<li><button class="build-item" type="button" data-why="13310" aria-expanded="false" aria-controls="why-panel-1"><img src="images/items/13310.png" alt="빙흔지악 아이콘" width="46" height="46" loading="lazy" decoding="async"><span><b>빙흔지악</b><small>물리 방어 300 · 재사용 대기 시간 감소 10% · 둔화</small></span></button></li>
+<li><button class="build-item" type="button" data-why="1347" aria-expanded="false" aria-controls="why-panel-1"><img src="images/items/1347.png" alt="영야수호 아이콘" width="46" height="46" loading="lazy" decoding="async"><span><b>영야수호</b><small>방어 90/180 · 체력 900 · 이동 속도</small></span></button></li>
+<li><button class="build-item" type="button" data-why="1332" aria-expanded="false" aria-controls="why-panel-1"><img src="images/items/1332.png" alt="패자중장 아이콘" width="46" height="46" loading="lazy" decoding="async"><span><b>패자중장</b><small>체력 1800 · 방어 180/90 · 재생</small></span></button></li>
+</ol>
+<div class="why-panel" id="why-panel-1" hidden></div>
+<p class="build-why-head">왜 이 빌드인가</p>
+<ul class="dot-list">
+<li><strong>저항지화·빙흔지악·패자중장:</strong> 방해 효과 저항 25%, 재사용 대기 시간 감소 10%(룬·유세 포함 15~25%), 패자중장의 체력 1,800·물리 방어 180·마법 방어 90을 확보합니다. 패자중장의 추가 체력 4%·재생이 2스킬 보호막(7%)·궁극기(8%) 계수까지 키웁니다.</li>
+<li><strong>홍련두봉·혈마지노·영야수호:</strong> 체력 3,150과 물리 방어 330, 마법 방어 180을 더합니다. 화상·치유 감소, 액티브 보호막, 피해 누적 회복으로 라인 클리어와 단체 싸움 생존을 동시에 잡습니다.</li>
+<li><strong>홍련두봉의 수명:</strong> 라인전·사이드 운영용 스파이크입니다. 6칸이 완성되고 적 회복이 없다면 마녀두봉·극한풍폭·불상징조·순정창궁으로 교체하는 것이 좋습니다.</li>
+</ul>
+<p class="build-note">상대 기본 공격형 대항로가 많으면 저항지화 대신 영인지족, 마법 피해가 크면 영야수호 대신 마녀두봉, 쿨감이 필요하면 영야수호 대신 극한풍폭을 넣습니다. 라인 클리어가 느리면 빙흔지악 대신 노룡검순도 좋습니다.</p>
+</article>
+<article class="build-card">
+<div class="build-head"><h3>반육 전사 빌드</h3><span class="build-badge">주도권</span></div>
+<p class="build-purpose">암영전부·욱일초광으로 관통과 재사용 대기 시간 감소을 챙겨 싸움 주도권을 잡습니다. 아군에 앞라인이 이미 있거나 상대가 몸이 약한 영웅일 때 좋습니다.</p>
+<ol class="build-items">
+<li><button class="build-item" type="button" data-why="1422" aria-expanded="false" aria-controls="why-panel-2"><img src="images/items/1422.png" alt="저항지화 아이콘" width="46" height="46" loading="lazy" decoding="async"><span><b>저항지화</b><small>물리 방어 50 · 마법 방어 100 · 방해 효과 저항 25%</small></span></button></li>
+<li><button class="build-item" type="button" data-why="1137" aria-expanded="false" aria-controls="why-panel-2"><img src="images/items/1137.png" alt="암영전부 아이콘" width="46" height="46" loading="lazy" decoding="async"><span><b>암영전부</b><small>공격력 80 · 관통 90~180 · 재사용 대기 시간 감소 10%</small></span></button></li>
+<li><button class="build-item" type="button" data-why="1353" aria-expanded="false" aria-controls="why-panel-2"><img src="images/items/1353.png" alt="욱일초광 아이콘" width="46" height="46" loading="lazy" decoding="async"><span><b>욱일초광</b><small>체력 900 · 방어 210 · 재사용 대기 시간 감소 10% · 보호막</small></span></button></li>
+<li><button class="build-item" type="button" data-why="13310" aria-expanded="false" aria-controls="why-panel-2"><img src="images/items/13310.png" alt="빙흔지악 아이콘" width="46" height="46" loading="lazy" decoding="async"><span><b>빙흔지악</b><small>물리 방어 300 · 재사용 대기 시간 감소 10% · 둔화</small></span></button></li>
+<li><button class="build-item" type="button" data-why="1328" aria-expanded="false" aria-controls="why-panel-2"><img src="images/items/1328.png" alt="혈마지노 아이콘" width="46" height="46" loading="lazy" decoding="async"><span><b>혈마지노</b><small>체력 900 · 액티브 보호막</small></span></button></li>
+<li><button class="build-item" type="button" data-why="1335" aria-expanded="false" aria-controls="why-panel-2"><img src="images/items/1335.png" alt="마녀두봉 아이콘" width="46" height="46" loading="lazy" decoding="async"><span><b>마녀두봉</b><small>마법 방어 300 · 체력 1100 · 마법 보호막</small></span></button></li>
+</ol>
+<div class="why-panel" id="why-panel-2" hidden></div>
+<p class="build-why-head">왜 이 빌드인가</p>
+<ul class="dot-list">
+<li><strong>암영전부·욱일초광·빙흔지악:</strong> 관통 90~180과 재사용 대기 시간 감소 30%, 방어 510을 함께 확보해 반육 빌드에서도 싸움 주도권을 잃지 않습니다.</li>
+<li><strong>혈마지노·마녀두봉:</strong> 체력 3400과 보호막 2종(액티브 40%, 마법 보호막)으로 몸이 약한 영웅이 되는 순간을 막습니다. 혈마지노 기본 효과의 최대 체력 1.5% 피해가 지속피해를 채웁니다.</li>
+<li><strong>저항지화:</strong> 이 빌드의 유일한 방해 효과 저항원입니다. 피해템으로 몸이 약해졌기 때문에 방해 효과에 끊기면 바로 죽습니다. 상대 방해 효과가 적으면 영인지족으로 바꿔 물리 피해를 줄입니다.</li>
+</ul>
+<p class="build-note">라인전 상대가 약하면 운석을 먼저 올려 압박하고, 상대 회복이 강하면 홍련두봉을 섞습니다. 몸이 약하므로 핵심 방해 기술이 빠진 뒤 들어갑니다.</p>
+</article>
+<article class="build-card">
+<div class="build-head"><h3>마법 대응 빌드</h3><span class="build-badge">상대 조정</span></div>
+<p class="build-purpose">상대 법사·마법 피해가 강할 때. 저항지화와 마녀두봉으로 마법 방어를 올리고, 영야수호·불사조지안으로 유지력을 보강합니다.</p>
+<ol class="build-items">
+<li><button class="build-item" type="button" data-why="1422" aria-expanded="false" aria-controls="why-panel-3"><img src="images/items/1422.png" alt="저항지화 아이콘" width="46" height="46" loading="lazy" decoding="async"><span><b>저항지화</b><small>물리 방어 50 · 마법 방어 100 · 방해 효과 저항 25%</small></span></button></li>
+<li><button class="build-item" type="button" data-why="1335" aria-expanded="false" aria-controls="why-panel-3"><img src="images/items/1335.png" alt="마녀두봉 아이콘" width="46" height="46" loading="lazy" decoding="async"><span><b>마녀두봉</b><small>마법 방어 300 · 체력 1100 · 마법 보호막</small></span></button></li>
+<li><button class="build-item" type="button" data-why="1347" aria-expanded="false" aria-controls="why-panel-3"><img src="images/items/1347.png" alt="영야수호 아이콘" width="46" height="46" loading="lazy" decoding="async"><span><b>영야수호</b><small>방어 90/180 · 체력 900 · 이동 속도</small></span></button></li>
+<li><button class="build-item" type="button" data-why="1332" aria-expanded="false" aria-controls="why-panel-3"><img src="images/items/1332.png" alt="패자중장 아이콘" width="46" height="46" loading="lazy" decoding="async"><span><b>패자중장</b><small>체력 1800 · 방어 180/90 · 재생</small></span></button></li>
+<li><button class="build-item" type="button" data-why="1331" aria-expanded="false" aria-controls="why-panel-3"><img src="images/items/1331.png" alt="홍련두봉 아이콘" width="46" height="46" loading="lazy" decoding="async"><span><b>홍련두봉</b><small>물리 방어 240 · 체력 1350 · 화상·치유 감소</small></span></button></li>
+<li><button class="build-item" type="button" data-why="1334" aria-expanded="false" aria-controls="why-panel-3"><img src="images/items/1334.png" alt="불사조지안 아이콘" width="46" height="46" loading="lazy" decoding="async"><span><b>불사조지안</b><small>마법 방어 180 · 방어 90 · 체력 1350 · 회복 증폭</small></span></button></li>
+</ol>
+<div class="why-panel" id="why-panel-3" hidden></div>
+<p class="build-why-head">왜 이 빌드인가</p>
+<ul class="dot-list">
+<li><strong>저항지화·마녀두봉·영야수호:</strong> 마법 방어 580과 체력 2000을 확보해 법사·마법 피해를 버팁니다. 방해 효과 저항 25%와 둔화 감소로 진입 후 이탈도 안정적입니다.</li>
+<li><strong>패자중장·불사조지안:</strong> 체력 3150과 잃은 체력 비례 회복 증폭·초당 재생이 겹쳐, 짧은 싸움보다 긴 단체 싸움에서 체력이 다시 차오릅니다.</li>
+<li><strong>홍련두봉:</strong> 마법 대응이면서도 물리 딜러·미니언 정리에 필요한 물리 방어 240과 화상·치유 감소를 제공합니다. 상대에 물리 딜러가 없으면 극한풍폭으로 교체해 재사용 대기 시간 감소을 보강합니다.</li>
+</ul>
+<p class="build-note">상대에 물리 딜러도 있으면 홍련두봉 대신 반상자갑, 마법 피해가 더 아프면 불사조지안 대신 파마도를 선택합니다.</p>
+</article>
+</div>
+<h3>상황별 교체 아이템</h3>
+<div class="build-items">
+<button class="build-item" type="button" data-why="1327" aria-expanded="false" aria-controls="why-panel-4"><img src="images/items/1327.png" alt="반상자갑 아이콘" width="46" height="46" loading="lazy" decoding="async"><span><b>반상자갑</b><small>상대 물리 피해·암살자. 받은 피해 35%를 고정 피해로 반격.</small></span></button>
+<button class="build-item" type="button" data-why="1333" aria-expanded="false" aria-controls="why-panel-4"><img src="images/items/1333.png" alt="불상징조 아이콘" width="46" height="46" loading="lazy" decoding="async"><span><b>불상징조</b><small>기본 공격형 원거리 딜러. 공격 속도·이동 속도 감소.</small></span></button>
+<button class="build-item" type="button" data-why="1341" aria-expanded="false" aria-controls="why-panel-4"><img src="images/items/1341.png" alt="빙상충격 아이콘" width="46" height="46" loading="lazy" decoding="async"><span><b>빙상충격</b><small>돌진 조합·방해 효과 대응. 액티브 동결과 방해 효과 저항, 재사용 대기 시간 감소.</small></span></button>
+<button class="build-item" type="button" data-why="11311" aria-expanded="false" aria-controls="why-panel-4"><img src="images/items/11311.png" alt="순정창궁 아이콘" width="46" height="46" loading="lazy" decoding="async"><span><b>순정창궁</b><small>큰 피해·진실 피해 대응. 3초간 피해 30% 감소 액티브.</small></span></button>
+<button class="build-item" type="button" data-why="1421" aria-expanded="false" aria-controls="why-panel-4"><img src="images/items/1421.png" alt="영인지족 아이콘" width="46" height="46" loading="lazy" decoding="async"><span><b>영인지족</b><small>상대 기본 공격형 대항로. 물리 피해 6~12% 감소, 마법 방어 50.</small></span></button>
+<button class="build-item" type="button" data-why="1125" aria-expanded="false" aria-controls="why-panel-4"><img src="images/items/1125.png" alt="파마도 아이콘" width="46" height="46" loading="lazy" decoding="async"><span><b>파마도</b><small>상대 마법 피해가 아플 때. 마법 방어 150과 공격력 90.</small></span></button>
+<button class="build-item" type="button" data-why="1325" aria-expanded="false" aria-controls="why-panel-4"><img src="images/items/1325.png" alt="수호자지개 아이콘" width="46" height="46" loading="lazy" decoding="async"><span><b>수호자지개</b><small>초반 물리 방어·체력. 첫 귀환 전후로 핵심 아이템템 전에 올립니다.</small></span></button>
+<button class="build-item" type="button" data-why="1338" aria-expanded="false" aria-controls="why-panel-4"><img src="images/items/1338.png" alt="폭렬지갑 아이콘" width="46" height="46" loading="lazy" decoding="async"><span><b>폭렬지갑</b><small>장기 싸움·물리 딜러 상대. 피격 시 공격력·이동 속도 중첩.</small></span></button>
+</div>
+<div class="why-panel" id="why-panel-4" hidden></div>
+<p class="note"><a href="items.html">아이템 탭에서 전체 115개 아이템을 비교하세요 →</a> · <a href="setting.html">세팅 탭에서 룬·아이템 6칸을 직접 맞추고 레벨별 생존률·공격력을 시뮬레이션하세요 →</a></p>
+</section>
+
+<section class="basics" id="rune" aria-labelledby="rune-title">
+<h2 id="rune-title">룬·소환사 주문·스킬 순서</h2>
+<div class="skill-grid">
+<div class="skill"><h3>조화 10</h3><p>최대 체력·5초당 회복·이동 속도. 라인 유지력과 합류 속도를 보강합니다.</p></div>
+<div class="skill"><h3>숙명 10</h3><p>공격 속도·최대 체력·물리 방어. 강화된 기본 공격과 초반 교환을 안정적으로 만듭니다.</p></div>
+<div class="skill"><h3>허공 10</h3><p>최대 체력·재사용 대기 시간 감소. 1스킬과 2스킬 회전을 앞당깁니다.</p></div>
+</div>
+<p class="note"><strong>5레벨 10개씩 기준:</strong> 최대 체력 +1,187 · 물리 방어 +23 · 공격 속도 +10% · 이동 속도 +5% · 5초당 회복 +50 · 재사용 대기 시간 감소 +5%. <a href="runes.html">룬 탭에서 30종 전체 수치와 조합 비교 →</a> · <a href="setting.html#rune-setting">세팅 탭에서 직접 조합 →</a></p>
+<h3>스킬 순서</h3>
+<p>공식 추천은 <strong>2스킬(이신위인) 선마, 1스킬(회류위일) 부마</strong>입니다. 2스킬의 피해·보호막이 커지고, 1스킬은 두 번째로 올려 유세 회복과 재사용 대기 시간 감소를 보강합니다. 궁극기는 4·8·12레벨에 찍습니다.</p>
+<h3>소환사 주문</h3>
+<ul class="plan">
+<li><strong>점멸:</strong> 기본. 궁극기 진입 후 탈출, 벽 넘기, 2스킬 공격이 닿는 거리 밖으로 빼는 용도로 씁니다.</li>
+<li><strong>약화:</strong> 상대 큰 피해·원거리 딜러가 강할 때. 들어오는 순간 피해를 줄여 교환을 버팁니다.</li>
+<li><strong>처형:</strong> 라인전 잡을 수 있는 순간을 노릴 때. 상대 회복·보호막으로 체력이 남는 상황을 마무리합니다.</li>
+</ul>
+<p class="note">공식 페이지 기준 추천은 점멸/약화이며, 처형은 라인전 주도권을 볼 때 선택합니다. <a href="setting.html#summoner-setting">세팅 탭에서 중국판 12종 전체를 비교 →</a></p>
+</section>
+
+<section aria-labelledby="sources-title" style="margin-top:28px">
+<h2 id="sources-title" style="font-size:clamp(20px,2.6vw,25px);line-height:1.35;margin:0 0 10px;display:flex;align-items:center;gap:8px">출처</h2>
+<ul class="source-list">
+<li><a href="https://pvp.qq.com/web201605/herodetail/yuanliuzhizi_tank.shtml" target="_blank" rel="noopener noreferrer">왕자영요 공식 영웅 소개 — 元流之子(탱커)</a></li>
+<li><a href="https://pvp.qq.com/v/detail.shtml?tid=873821" target="_blank" rel="noopener noreferrer">왕자영요 캠프 공식 가이드 — 元流之子(탱커) 운영 사고 및 아이템 교육</a></li>
+<li><a href="https://pvp.qq.com/v/detail.shtml?G_Biz=18&amp;tid=878964" target="_blank" rel="noopener noreferrer">왕자영요 캠프 — 元流之子 탱커 심화 운영</a></li>
+<li><a href="https://pvp.qq.com/web201605/item.shtml" target="_blank" rel="noopener noreferrer">왕자영요 공식 아이템 목록</a></li>
+<li><a href="https://www.souliu.net/news/gonglue/17048.html" target="_blank" rel="noopener noreferrer">SouLiu — 元流之子 대항로 빌드 가이드 (2026-10-18)</a></li>
+</ul>
+</section>
+<p class="note"><strong>다음:</strong> 상대별 대응은 <a href="index.html#lane-1">탱커 대항로 46명</a>, 스킬·연계 기본기는 <a href="basics.html">탱커 기본 운영</a>에서 이어서 확인하세요.</p>
+</main>
+<footer><div class="footer-in">
+<p><strong>중국판 《왕자영요》 · 元流之子 탱커 · 대항로</strong></p>
+<p>전 영웅 134명 · 아이템 115개 · 공식 대항로 46명 · S45 월조장안 · 2026-11-23 확인</p>
+<p>영웅명은 중국판 간체 중국어 표기. 스킬·아이템 설명은 한국어로 번역했습니다. 수치·재사용 대기 시간은 패치에 따라 달라질 수 있습니다.</p>
+</div></footer>
+<script src="assets/build-why.js" defer></script>
+</body>
+</html>

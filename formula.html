@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>피해 계산식 — 방어력 602·관통·진실 피해 | 元流之子 탱커</title>
+<meta name="description" content="왕자영요 피해 계산식을 자세히 정리했습니다. 방어력 602 공식, 피해 감소율, 실효 체력, 고정·퍼센트 관통 순서, 피해 감소 중첩, 진실 피해, 체력과 방어력의 균형, 元流之子 탱커 실전 예시와 계산기까지 확인하세요.">
+<link rel="stylesheet" href="assets/tank.css">
+<link rel="stylesheet" href="assets/formula.css">
+</head>
+<body>
+<a class="skip" href="#content">본문으로 건너뛰기</a>
+<nav class="topbar" aria-label="페이지 내비게이션"><div class="topbar-in">
+<a class="brand" href="index.html">왕자영요 <span>탱커 대항로</span></a>
+<div class="nav"><a href="index.html">전체 영웅</a><a href="yuanliuzi.html">元流之子</a><a href="basics.html">탱커 기본</a><a href="index.html#lane-1">대항로</a><a href="items.html">아이템</a><a href="runes.html">룬</a><a href="setting.html">세팅</a><a href="formula.html" aria-current="page">계산식</a><a href="glossary.html">용어</a></div>
+</div></nav>
+<header class="hero"><div class="hero-in">
+<p class="eyebrow">왕자영요 · 元流之子 탱커 · 계산식</p>
+<h1>피해 계산식</h1>
+<p class="hero-sub">방어력 602 공식부터 관통·피해 감소·진실 피해·실효 체력까지, 元流之子 탱커가 아이템과 룬을 고를 때 쓰는 계산을 한 페이지에 정리했습니다. 마지막의 계산기에 내 체력·방어력을 넣으면 실제 생존력이 바로 나옵니다.</p>
+<div class="tags"><span class="tag main">방어력 602</span><span class="tag">관통 계산</span><span class="tag">실효 체력</span><span class="tag">진실 피해</span><span class="tag">피해 감소</span><span class="tag">S45 월조장안</span></div>
+</div></header>
+<main id="content" class="wrap">
+<nav class="lane-nav" aria-label="페이지 목차"><a href="#order">계산 순서</a><a href="#armor">방어력 공식</a><a href="#ehp">실효 체력</a><a href="#pen">관통</a><a href="#dr">피해 감소</a><a href="#true">진실 피해</a><a href="#balance">체력 vs 방어</a><a href="#mixed">혼합 피해</a><a href="#ylzz">실전 예시</a><a href="#targets">목표 수치</a><a href="#calculator">계산기</a><a href="#faq">오해</a></nav>
+<div class="stats">
+<div class="stat"><span>50% 기준</span><strong>602</strong><small>방어력 = 피해 절반</small></div>
+<div class="stat"><span>방어력 1</span><strong>1/602</strong><small>최대 체력 대비 실효 체력</small></div>
+<div class="stat"><span>602마다</span><strong>×2</strong><small>물리 실효 체력 배로</small></div>
+<div class="stat"><span>진실 피해</span><strong>0%</strong><small>방어력이 줄여 주는 비율</small></div>
+</div>
+<p class="note"><strong>적용 기준:</strong> S45 월조장안 · 2026-12-07 정리. 방어력 공식과 602 상수는 Tencent 왕자영요 공식 데이터 분석 글을 기준으로 했습니다. 인게임 표기·반올림과 패치에 따라 600으로 보이거나 수치가 달라질 수 있으므로, 게임 내 최신 설명을 우선하세요.</p>
+
+<section class="basics" id="order" aria-labelledby="order-title">
+<h2 id="order-title" style="margin-top:0">피해가 들어오는 순서</h2>
+<p>왕자영요의 피해는 한 번에 깎이는 것이 아니라 <strong>5단계</strong>를 거칩니다. 어느 단계에서 막느냐에 따라 필요한 스탯이 완전히 달라집니다.</p>
+<div class="flow">
+<div class="flow-step"><span class="flow-num">1</span><div><h3>피해량 산출</h3><p>스킬 계수·공격력·추가 체력·레벨을 곱해 원래 피해량을 정합니다. 치명타·피해 증가 효과도 여기서 반영됩니다.</p></div></div>
+<div class="flow-step"><span class="flow-num">2</span><div><h3>방어력 감소</h3><p>물리 피해는 물리 방어력, 마법 피해는 마법 방어력으로 줄입니다. <strong>진실 피해는 이 단계를 통째로 건너뜁니다.</strong></p></div></div>
+<div class="flow-step"><span class="flow-num">3</span><div><h3>피해 감소</h3><p>약화, 순정창궁 액티브, 일부 스킬의 피해 감소가 최종 피해를 다시 줄입니다. <strong>진실 피해도 이 단계에서는 줄어듭니다.</strong></p></div></div>
+<div class="flow-step"><span class="flow-num">4</span><div><h3>보호막 흡수</h3><p>혈마지노·2스킬 보호막이 깎인 피해를 대신 흡수합니다. 보호막은 방어력 계산이 끝난 뒤에 소모됩니다.</p></div></div>
+<div class="flow-step special"><span class="flow-num">5</span><div><h3>체력 차감</h3><p>남은 피해가 실제 체력에서 빠집니다. 체력은 모든 피해 유형에 똑같이 쓰이는 마지막 방어선입니다.</p></div></div>
+</div>
+<div class="tip-box"><strong>핵심:</strong> 물리 피해는 2단계(방어력)에서 크게 줄고, 진실 피해는 3·4단계(피해 감소·보호막)에서만 줄어듭니다. 그래서 <strong>방어력은 물리 대응, 체력·보호막·피해 감소는 진실 피해 대응</strong>으로 나뉩니다.</div>
+<h3 class="mini-title">1단계 — 피해량은 이렇게 만들어진다</h3>
+<div class="formula-box"><span class="fx-label">공격측 계산</span><pre>스킬 피해 = 기본 피해 + 계수 × 공격력
+치명타 기대 피해 = 피해 × (1 + 치명타율 × (치명타 피해율 − 1))</pre></div>
+<p>계수는 스킬마다 다릅니다. 元流之子 탱커는 <strong>추가 물리 공격력</strong>과 <strong>추가 체력</strong>을 함께 씁니다. 2스킬은 추가 공격력 180%, 궁극기는 추가 공격력 70% + 추가 체력 8%, 강화된 기본 공격은 공격력 100% + 추가 체력 4%입니다. 이 단계에서는 아직 방어력이 적용되지 않습니다.</p>
+<h3 class="mini-title">전체 계산 예시 — 같은 3,000 피해, 다른 결과</h3>
+<div class="calc-table-wrap">
+<table class="calc-table">
+<caption>물리 방어력 602 · 피해 감소 30% · 보호막 2,000 · 체력 10,000 기준</caption>
+<thead><tr><th>단계</th><th>물리 피해 3,000</th><th>진실 피해 3,000</th></tr></thead>
+<tbody>
+<tr><th>원래 피해</th><td>3,000</td><td>3,000</td></tr>
+<tr><th>방어력 602</th><td>1,500 (50% 감소)</td><td>3,000 (방어력 무시)</td></tr>
+<tr><th>피해 감소 30%</th><td>1,050</td><td>2,100</td></tr>
+<tr><th>보호막 2,000</th><td>0 (보호막 950 남음)</td><td>100 (보호막 소진)</td></tr>
+<tr><th>체력 감소</th><td class="em">0</td><td class="em">100</td></tr>
+</tbody>
+</table>
+</div>
+<p>같은 3,000 피해인데 물리 피해는 보호막에서 전부 흡수되고, 진실 피해는 100이 체력에 들어갑니다. 방어력 602를 더 올려도 진실 피해 100은 줄지 않습니다. 대신 <strong>피해 감소를 40%로 올리면 2,100 → 1,800</strong>으로 줄어 보호막에서 전부 흡수됩니다.</p>
+</section>
+
+<section class="basics" id="armor" aria-labelledby="armor-title">
+<h2 id="armor-title">방어력 공식 — 602</h2>
+<p>물리 방어력과 마법 방어력은 같은 공식을 씁니다. 방어력이 높을수록 피해 감소율이 올라가지만, 100%에 도달하지는 않습니다.</p>
+<div class="formula-box"><span class="fx-label">기본 공식</span><pre>피해 감소율 = 방어력 ÷ (방어력 + 602) × 100%
+받는 피해   = 원래 피해 × 602 ÷ (602 + 방어력)</pre></div>
+<p><strong>602</strong>는 게임 데이터의 방어력 오버플로를 막기 위한 고정값입니다. Tencent 공식 데이터 분석 글에서도 <span class="formula-inline">物理减免 = 护甲 ÷ (602 + 护甲)</span>로 안내합니다. 방어력이 정확히 602일 때 감소율이 50%가 됩니다.</p>
+<div class="formula-box"><span class="fx-label">50% 지점</span><pre>602 ÷ (602 + 602) = 602 ÷ 1,204 = 0.5 → 50%</pre></div>
+<div class="calc-table-wrap">
+<table class="calc-table">
+<caption>방어력별 피해 감소율과 실효 체력 배율 (602 기준)</caption>
+<thead><tr><th>방어력</th><th>피해 감소</th><th>받는 피해</th><th>물리 실효 체력 배율</th></tr></thead>
+<tbody>
+<tr><th>0</th><td>0%</td><td>100%</td><td>×1.00</td></tr>
+<tr><th>150</th><td>19.9%</td><td>80.1%</td><td>×1.25</td></tr>
+<tr><th>300</th><td>33.3%</td><td>66.7%</td><td>×1.50</td></tr>
+<tr><th>450</th><td>42.8%</td><td>57.2%</td><td>×1.75</td></tr>
+<tr><th>602</th><td class="em">50.0%</td><td class="em">50.0%</td><td class="em">×2.00</td></tr>
+<tr><th>800</th><td>57.1%</td><td>42.9%</td><td>×2.33</td></tr>
+<tr><th>1,000</th><td>62.4%</td><td>37.6%</td><td>×2.66</td></tr>
+<tr><th>1,204</th><td>66.7%</td><td>33.3%</td><td>×3.00</td></tr>
+<tr><th>1,500</th><td>71.4%</td><td>28.6%</td><td>×3.49</td></tr>
+<tr><th>1,800</th><td>74.9%</td><td>25.1%</td><td>×3.99</td></tr>
+</tbody>
+</table>
+</div>
+<div class="example-box"><strong>예시:</strong> 물리 방어력 500이면 <span class="formula-inline">500 ÷ 1,102 = 45.4%</span> 감소합니다. Tencent 공식 글의 500 방어력 예시(45%)와 같은 값입니다. 체력 10,000이라면 물리 피해를 약 18,320까지 버티는 셈입니다.</div>
+<div class="warn-box"><strong>주의:</strong> 방어력이 0보다 낮아져도 감소율은 0% 아래로 내려가지 않습니다. 관통으로 방어력이 음수가 되면 0으로 처리됩니다.</div>
+</section>
+
+<section class="basics" id="ehp" aria-labelledby="ehp-title">
+<h2 id="ehp-title">실효 체력 — 방어력의 진짜 가치</h2>
+<p>방어력은 "체력이 몇 배로 버티는가"로 바꿔 읽는 것이 가장 정확합니다. 이를 <strong>실효 체력(Effective HP, EHP)</strong>이라고 합니다.</p>
+<div class="formula-box"><span class="fx-label">실효 체력</span><pre>물리 실효 체력 = 최대 체력 × (1 + 물리 방어력 ÷ 602)
+마법 실효 체력 = 최대 체력 × (1 + 마법 방어력 ÷ 602)
+보호막 포함    = (최대 체력 + 보호막) × (1 + 방어력 ÷ 602)</pre></div>
+<div class="calc-table-wrap">
+<table class="calc-table">
+<caption>체력 10,000일 때 방어력별 물리 실효 체력</caption>
+<thead><tr><th>물리 방어력</th><th>실효 체력</th><th>해석</th></tr></thead>
+<tbody>
+<tr><th>0</th><td>10,000</td><td>체력 그대로</td></tr>
+<tr><th>300</th><td>14,983</td><td>체력 1.5줄</td></tr>
+<tr><th>602</th><td class="em">20,000</td><td class="em">체력 2줄</td></tr>
+<tr><th>1,204</th><td>30,000</td><td>체력 3줄</td></tr>
+<tr><th>1,800</th><td>39,900</td><td>체력 4줄</td></tr>
+</tbody>
+</table>
+</div>
+<h3 class="mini-title">"방어력 600부터 효율이 떨어진다"는 말의 정확한 의미</h3>
+<p>실효 체력은 방어력에 대해 <strong>선형</strong>으로 늘어납니다. 방어력 602를 더할 때마다 최대 체력 한 줄이 통째로 붙습니다. 즉, 602 이후에도 방어력 1당 가치는 그대로입니다.</p>
+<p>줄어드는 것은 <strong>화면에 보이는 감소율 숫자</strong>입니다. 같은 100 방어력을 더해도 받는 피해가 얼마나 줄어드는지는 아래처럼 달라집니다.</p>
+<div class="calc-table-wrap">
+<table class="calc-table">
+<caption>방어력 100을 더할 때 실제 받는 피해 감소 (상대 관통 0% 가정)</caption>
+<thead><tr><th>구간</th><th>받는 피해 변화</th><th>상대적 피해 감소</th></tr></thead>
+<tbody>
+<tr><th>600 → 700</th><td>50.1% → 46.2%</td><td class="em">약 7.7%</td></tr>
+<tr><th>1,200 → 1,300</th><td>33.3% → 31.7%</td><td>약 5.3%</td></tr>
+</tbody>
+</table>
+</div>
+<p>그래서 <strong>방어력 600은 하드 캡이 아니라 실전 균형점</strong>입니다. 실효 체력은 계속 오르지만, 아래 요소 때문에 600~900 선에서 체력템을 섞는 것이 효율적입니다.</p>
+<ul class="plan">
+<li><strong>퍼센트 관통</strong>은 내 방어력이 높을수록 더 많이 깎습니다.</li>
+<li><strong>진실 피해</strong>는 방어력을 아예 무시합니다.</li>
+<li><strong>마법 피해</strong>가 섞이면 물리 방어력만으로는 못 막습니다.</li>
+<li><strong>元流之子 탱커</strong>는 추가 체력 계수(2스킬 보호막 7%, 궁극기 8%, 강화 평타 4%)가 있어 체력의 부가 가치가 큽니다.</li>
+</ul>
+</section>
+
+<section class="basics" id="pen" aria-labelledby="pen-title">
+<h2 id="pen-title">관통 — 방어력을 깎는 순서</h2>
+<p>상대의 관통은 <strong>고정 관통을 먼저 빼고, 남은 방어력에 퍼센트 관통을 곱하는</strong> 순서입니다. Tencent 공식 분석 글도 "고정 수치 관통을 먼저 계산한 뒤 퍼센트 관통을 계산한다"고 안내합니다.</p>
+<div class="formula-box"><span class="fx-label">관통 공식</span><pre>실효 방어력 = (방어력 − 고정 관통) × (1 − 퍼센트 관통 ÷ 100)
+최종 감소율 = 실효 방어력 ÷ (실효 방어력 + 602)</pre></div>
+<div class="example-box"><strong>예시:</strong> 물리 방어력 1,000, 상대가 고정 관통 100 + 퍼센트 관통 30%라면 <span class="formula-inline">(1,000 − 100) × 0.7 = 630</span>이 됩니다. 감소율은 62.4%에서 <strong>51.1%</strong>로 떨어집니다. 같은 방어력인데 체감이 크게 달라지는 이유입니다.</div>
+<div class="calc-table-wrap">
+<table class="calc-table">
+<caption>상대 퍼센트 관통별, 피해 50% 감소를 유지하는 데 필요한 방어력</caption>
+<thead><tr><th>상대 퍼센트 관통</th><th>필요 방어력</th><th>계산</th></tr></thead>
+<tbody>
+<tr><th>0%</th><td>602</td><td>602 ÷ 1.00</td></tr>
+<tr><th>10%</th><td>669</td><td>602 ÷ 0.90</td></tr>
+<tr><th>15%</th><td>708</td><td>602 ÷ 0.85</td></tr>
+<tr><th>20%</th><td>753</td><td>602 ÷ 0.80</td></tr>
+<tr><th>25%</th><td>803</td><td>602 ÷ 0.75</td></tr>
+<tr><th>30%</th><td class="em">860</td><td class="em">602 ÷ 0.70</td></tr>
+<tr><th>40%</th><td>1,003</td><td>602 ÷ 0.60</td></tr>
+<tr><th>50%</th><td>1,204</td><td>602 ÷ 0.50</td></tr>
+</tbody>
+</table>
+</div>
+<div class="tip-box"><strong>실전 해석:</strong> 상대에 퍼센트 관통이 많을수록 방어력만 쌓는 것은 손해입니다. 예를 들어 상대 관통이 30%라면 물리 방어력 860을 넘겨도 50% 감소를 유지하기 위한 추가 방어력의 체감이 급격히 떨어집니다. 이때는 <strong>체력·보호막</strong>을 함께 올리는 편이 낫습니다.</div>
+<h3 class="mini-title">방어력 감소 디버프와 관통은 다릅니다</h3>
+<p>방어력 감소 디버프(스킬·아이템으로 대상의 방어력 자체를 깎는 효과)는 대상의 방어력 패널을 먼저 낮춥니다. 관통이 <strong>내 피해에만</strong> 적용되는 개인 스탯이라면, 방어력 감소는 <strong>아군 전체 피해</strong>에 적용됩니다. 계산은 보통 <strong>방어력 감소 → 고정 관통 → 퍼센트 관통</strong> 순서로 이해하면 됩니다.</p>
+</section>
+
+<section class="basics" id="dr" aria-labelledby="dr-title">
+<h2 id="dr-title">피해 감소 — 진실 피해도 줄어드는 층</h2>
+<p>피해 감소(免伤)는 방어력 계산이 끝난 뒤에 적용되는 별도 단계입니다. <strong>진실 피해에도 적용되는 몇 안 되는 방어 효과</strong>라서, 진실 피해가 많은 조합에서는 방어력보다 중요합니다.</p>
+<div class="formula-box"><span class="fx-label">피해 감소 중첩</span><pre>최종 피해 = 피해 × (1 − d1) × (1 − d2) × (1 − d3) ...
+실효 체력 배율 = 1 ÷ (1 − 최종 피해 감소율)</pre></div>
+<p>서로 다른 계열의 피해 감소는 <strong>곱연산</strong>입니다. 그래서 20%와 30%를 함께 켜도 50%가 아니라 44%가 됩니다.</p>
+<div class="example-box"><strong>예시:</strong> 약화 20% + 순정창궁 액티브 30% → <span class="formula-inline">1 − (0.8 × 0.7) = 0.44</span> → <strong>44% 감소</strong>. 받는 피해는 56%이고, 실효 체력은 약 1.79배가 됩니다.</div>
+<div class="calc-table-wrap">
+<table class="calc-table">
+<caption>피해 감소율별 실효 체력 배율</caption>
+<thead><tr><th>피해 감소</th><th>받는 피해</th><th>실효 체력 배율</th></tr></thead>
+<tbody>
+<tr><th>20%</th><td>80%</td><td>×1.25</td></tr>
+<tr><th>30%</th><td>70%</td><td>×1.43</td></tr>
+<tr><th>44%</th><td>56%</td><td class="em">×1.79</td></tr>
+<tr><th>50%</th><td>50%</td><td>×2.00</td></tr>
+</tbody>
+</table>
+</div>
+<h3 class="mini-title">보호막은 어디에 들어가나</h3>
+<p>보호막은 방어력·피해 감소가 끝난 <strong>최종 피해</strong>를 흡수합니다. 그래서 체력과 보호막은 같은 방어력 배율을 공유합니다.</p>
+<div class="formula-box"><span class="fx-label">보호막 포함 실효 체력</span><pre>물리 실효 체력 = (체력 + 보호막) × (1 + 방어력 ÷ 602) ÷ (1 − 피해 감소)
+진실 실효 체력 = (체력 + 보호막) ÷ (1 − 피해 감소)</pre></div>
+<div class="example-box"><strong>예시:</strong> 체력 10,000 + 보호막 4,000, 물리 방어력 602, 피해 감소 30%라면 물리 실효 체력은 <span class="formula-inline">14,000 × 2 ÷ 0.7 = 40,000</span>입니다. 같은 상태에서 진실 피해 실효 체력은 <span class="formula-inline">14,000 ÷ 0.7 = 20,000</span>입니다.</div>
+<div class="tip-box"><strong>元流之子 탱커에게:</strong> 혈마지노 액티브(최대 체력 40% 보호막)와 2스킬 보호막은 피해 감소와 곱해져서 효과가 커집니다. 순정창궁 액티브를 먼저 켜고 혈마지노 보호막을 쓰면, 같은 체력으로 더 오래 버팁니다.</div>
+</section>
+
+<section class="basics" id="true" aria-labelledby="true-title">
+<h2 id="true-title">진실 피해 — 방어력이 통하지 않는 피해</h2>
+<p>진실 피해는 물리·마법 방어력을 <strong>완전히 무시</strong>합니다. 방어력 0이든 2,000이든 들어오는 피해는 같습니다. 대신 피해 감소와 보호막은 정상적으로 적용됩니다.</p>
+<div class="formula-box"><span class="fx-label">진실 피해 공식</span><pre>진실 피해 = 피해량 × (1 − 피해 감소)
+진실 실효 체력 = (체력 + 보호막) ÷ (1 − 피해 감소)</pre></div>
+<div class="calc-table-wrap">
+<table class="calc-table">
+<caption>같은 진실 피해 3,000을 버티는 데 필요한 타격 수 (체력 10,000, 보호막 0)</caption>
+<thead><tr><th>피해 감소</th><th>1회 피해</th><th>필요 타격 수</th></tr></thead>
+<tbody>
+<tr><th>0%</th><td>3,000</td><td>3.3회</td></tr>
+<tr><th>20%</th><td>2,400</td><td>4.2회</td></tr>
+<tr><th>30%</th><td>2,100</td><td>4.8회</td></tr>
+<tr><th>44%</th><td>1,680</td><td class="em">6.0회</td></tr>
+</tbody>
+</table>
+</div>
+<h3 class="mini-title">누가 진실 피해를 넣나</h3>
+<ul class="plan">
+<li><strong>吕布</strong> — 1스킬 참격이 영웅에게 적중하면 8초간 무기에 마법이 부여되고, 그동안 1스킬이 같은 양의 진실 피해를 넣습니다. <strong>마법이 켜진 8초에는 정면 교환을 피합니다.</strong></li>
+<li><strong>夏侯惇</strong> — 2스킬 사용 후 다음 기본 공격 3대가 진실 피해입니다. 보호막이 꺼져도 강화 평타는 약 8초 남으므로, 3대를 미니언에 소모시킨 뒤 들어갑니다.</li>
+<li><strong>马可波罗</strong> — 기본 공격 중첩이 쌓이면 진실 피해가 터집니다. 방어력 위주 빌드일수록 불리하므로 체력을 섞습니다.</li>
+<li><strong>貂蝉</strong> — 패시브 중첩 폭발이 진실 피해입니다. 궁극기 범위 안에서 길게 싸우지 않습니다.</li>
+<li><strong>澜</strong> — 표식과 진실 피해로 탱커의 방어력 이점을 줄입니다. 진입이 끝난 뒤 붙잡습니다.</li>
+</ul>
+<div class="warn-box"><strong>핵심:</strong> 진실 피해 비중이 20%를 넘으면 물리 방어력 1,000보다 <strong>체력 12,000 + 보호막 + 피해 감소</strong>가 더 안정적입니다. 방어력은 물리 피해 비중이 높은 나머지 80%를 위해 최소 600~900만 유지합니다.</div>
+</section>
+
+<section class="basics" id="balance" aria-labelledby="balance-title">
+<h2 id="balance-title">체력 vs 방어력 — 황금비</h2>
+<p>실효 체력 공식을 미분하면 두 스탯의 한계 가치가 보입니다.</p>
+<div class="formula-box"><span class="fx-label">한계 가치</span><pre>방어력 1 → 최대 체력 ÷ 602 만큼 물리 실효 체력 증가
+체력 1   → (1 + 방어력 ÷ 602) 만큼 물리 실효 체력 증가</pre></div>
+<p>즉, <strong>체력이 높을수록 방어력이 더 값어치 있고, 방어력이 높을수록 체력이 더 값어치 있습니다.</strong> 한쪽만 5칸 쌓으면 효율이 떨어지는 이유입니다.</p>
+<div class="example-box"><strong>예시:</strong> 체력 10,000 · 물리 방어력 600일 때 방어력 1은 약 <strong>16.6</strong>의 물리 실효 체력을, 체력 1은 약 <strong>2.0</strong>의 물리 실효 체력을 더합니다. 체력이 5,000으로 낮아지면 방어력 1의 가치는 <strong>8.3</strong>으로 줄어듭니다.</div>
+<h3 class="mini-title">아이템 비교 — 반상자갑 vs 패자중장</h3>
+<p>체력 10,000 · 물리 방어력 600 기준으로 두 아이템을 비교하면 다음과 같습니다.</p>
+<div class="calc-table-wrap">
+<table class="calc-table">
+<caption>물리 실효 체력 증가량 비교 (기본 19,967)</caption>
+<thead><tr><th>아이템</th><th>추가 스탯</th><th>물리 실효 체력</th><th>증가량</th></tr></thead>
+<tbody>
+<tr><th>반상자갑</th><td>물방 +300, 체력 +700</td><td>26,697</td><td>+6,730</td></tr>
+<tr><th>패자중장</th><td>체력 +1,872(패시브 포함), 물방 +180</td><td>27,254</td><td class="em">+7,288</td></tr>
+</tbody>
+</table>
+</div>
+<p>물리 실효 체력만 보면 패자중장이 조금 앞서고, 진실·마법 피해까지 생각하면 차이는 더 벌어집니다. 반면 반상자갑은 받은 피해 35%를 고정 피해로 되돌리는 반격이 있어, 상대가 평타·물리 폭딜일 때 가치가 올라갑니다.</p>
+<div class="tip-box"><strong>실전 목표:</strong> 완성 빌드 기준 <strong>물리 방어력 600~900, 마법 방어력 300~500, 최대 체력 10,000~14,000</strong>을 기본으로 잡습니다. 상대 관통이 30%면 물리 방어력 860을 50% 기준으로 삼고, 진실 피해 비중이 높으면 체력을 더합니다.</div>
+<h3 class="mini-title">元流之子 탱커가 체력을 특히 좋아하는 이유</h3>
+<ul class="plan">
+<li><strong>2스킬 보호막</strong>이 추가 체력의 7% 계수입니다.</li>
+<li><strong>궁극기</strong>가 추가 체력의 8% 계수입니다.</li>
+<li><strong>강화된 기본 공격</strong>이 추가 체력의 4% 피해·2.5% 회복 계수입니다.</li>
+<li><strong>1스킬 회복</strong>이 추가 체력의 4% 계수입니다.</li>
+</ul>
+<p>같은 골드라면 체력이 방어력보다 피해·회복·보호막에 더 많이 환산됩니다. 방어력은 물리 피해를 버티는 용도로 600~900 선을 맞추고, 나머지는 체력·피해 감소·보호막으로 채우는 것이 元流之子 탱커의 기본입니다.</p>
+</section>
+
+<section class="basics" id="mixed" aria-labelledby="mixed-title">
+<h2 id="mixed-title">혼합 피해 계산</h2>
+<p>실전에서는 물리·마법·진실 피해가 섞여 들어옵니다. 이때는 각 피해 비중에 각 방어력의 "받는 비율"을 곱합니다.</p>
+<div class="formula-box"><span class="fx-label">혼합 피해</span><pre>받는 비율 = 물리비중 × 602/(602+물방)
+          + 마법비중 × 602/(602+마방)
+          + 진실비중
+
+실효 체력 = (체력 + 보호막) ÷ 받는 비율 ÷ (1 − 피해 감소)</pre></div>
+<div class="calc-table-wrap">
+<table class="calc-table">
+<caption>체력 10,000 · 물방 600 · 마방 300 기준 혼합 실효 체력</caption>
+<thead><tr><th>피해 구성 (물리/마법/진실)</th><th>받는 비율</th><th>실효 체력</th></tr></thead>
+<tbody>
+<tr><th>60% / 30% / 10%</th><td>60.1%</td><td class="em">16,647</td></tr>
+<tr><th>60% / 20% / 20%</th><td>63.4%</td><td>15,773</td></tr>
+<tr><th>60% / 30% / 10% + 관통 30%/15%</th><td>66.4%</td><td>15,060</td></tr>
+</tbody>
+</table>
+</div>
+<p>진실 피해 비중이 10%에서 20%로 오르면 실효 체력이 약 5% 줄고, 여기에 관통까지 더해지면 약 10% 줄어듭니다. <strong>방어력 1,000을 추가해도 진실 피해 20% 앞에서는 체력 1,000만 못한 경우가 생깁니다.</strong></p>
+</section>
+
+<section class="basics" id="ylzz" aria-labelledby="ylzz-title">
+<h2 id="ylzz-title">元流之子 탱커 실전 예시</h2>
+<p>15레벨 기본 능력치는 대략 <strong>체력 8,130 · 물리 방어력 430 · 마법 방어력 194</strong>입니다. 아이템과 룬이 없을 때 물리 감소율은 41.7%, 마법 감소율은 24.4%입니다. 여기에 6칸 아이템이 붙으면 어떻게 달라지는지 비교합니다.</p>
+<div class="calc-table-wrap">
+<table class="calc-table">
+<caption>사이트 시뮬레이터 기준 — 15레벨, 적 물리 관통 30%·마법 관통 15%, 10초 교전</caption>
+<thead><tr><th>빌드</th><th>체력</th><th>물방</th><th>마방</th><th>관통 후 물방</th><th>물리 감소</th><th>생존률<br>진실 10%</th><th>생존률<br>진실 30%</th></tr></thead>
+<tbody>
+<tr><th>기본 탱커 빌드</th><td class="em">15,136</td><td>1,313</td><td>564</td><td>919</td><td>60.4%</td><td class="em">61.8%</td><td class="em">51.1%</td></tr>
+<tr><th>물리·진실 대응 빌드</th><td class="em">14,460</td><td>1,293</td><td>514</td><td>905</td><td>60.1%</td><td class="em">70.4%</td><td class="em">58.6%</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>기본 탱커 빌드:</strong> 저항지화 · 홍련두봉 · 혈마지노 · 빙흔지악 · 영야수호 · 패자중장<br>
+<strong>물리·진실 대응 빌드:</strong> 영인지족 · 혈마지노 · 반상자갑 · 순정창궁 · 패자중장 · 영야수호</p>
+<p>두 빌드의 물리 감소율은 60.4%와 60.1%로 거의 같습니다. 그런데 진실 피해 10% 상황의 생존률은 61.8%에서 70.4%로, 진실 30%에서는 51.1%에서 58.6%로 오릅니다. 차이를 만든 것은 방어력이 아니라 <strong>순정창궁의 피해 감소(액티브 30%·패시브 20%)</strong>입니다. 여기에 반상자갑의 반격과 영인지족의 물리 피해 감소가 실전 가치를 더합니다. 진실 피해가 많은 조합에서 방어력만 바꾸면 답이 없는 이유입니다.</p>
+<div class="warn-box"><strong>시뮬레이터 수치 안내:</strong> 위 생존률은 사이트의 10초 교전 모델(적 3인, 물리 60%·마법 40% 혼합, 레벨 비례 피해)로 계산한 참고값입니다. 실제 생존률은 상대 조합·플레이·스킬 적중에 따라 달라집니다. 직접 값을 바꿔 보려면 <a href="setting.html#summary">세팅 탭</a>과 <a href="items.html#simulator">아이템 탭 시뮬레이터</a>를 사용하세요.</div>
+</section>
+
+<section class="basics" id="targets" aria-labelledby="targets-title">
+<h2 id="targets-title">목표 수치 치트시트</h2>
+<div class="calc-table-wrap">
+<table class="calc-table">
+<caption>상황별 방어력·체력 목표 (완성 빌드 기준)</caption>
+<thead><tr><th>상황</th><th>목표</th><th>이유</th></tr></thead>
+<tbody>
+<tr><th>초반 라인전 (1~6레벨)</th><td>물방 250~450<br>체력 4,000~7,000</td><td>수호자지개·신발·홍마노로 버티는 구간</td></tr>
+<tr><th>상대 관통 0%</th><td>물방 602</td><td>물리 피해 50% 감소</td></tr>
+<tr><th>상대 관통 15%</th><td>물방 708</td><td>50% 감소 유지</td></tr>
+<tr><th>상대 관통 30%</th><td>물방 860</td><td>50% 감소 유지</td></tr>
+<tr><th>상대 관통 40%</th><td>물방 1,003</td><td>50% 감소 유지</td></tr>
+<tr><th>진실 피해 10~15%</th><td>체력 10,000+<br>보호막 1개</td><td>방어력이 무효인 몫을 체력으로 흡수</td></tr>
+<tr><th>진실 피해 20%+</th><td>체력 12,000+<br>피해 감소 30%+</td><td>순정창궁·약화·혈마지노 우선</td></tr>
+<tr><th>물리·마법 혼합</th><td>물방 600~900<br>마방 300~500<br>체력 10,000+</td><td>한쪽 방어력만 쌓지 않기</td></tr>
+</tbody>
+</table>
+</div>
+<div class="tip-box"><strong>아이템 선택 순서:</strong> ① 신발(영인지족 또는 저항지화) → ② 체력·보호막(혈마지노) → ③ 물리 대응(반상자갑·불상징조) → ④ 피해 감소(순정창궁) → ⑤ 체력(패자중장) → ⑥ 혼합 방어(영야수호). 상대가 평타형이면 반상자갑 대신 불상징조, 쿨감이 부족하면 영야수호 대신 극한풍폭을 넣습니다.</div>
+</section>
+
+<section class="basics" id="calculator" aria-labelledby="calculator-title">
+<h2 id="calculator-title">계산기 — 내 세팅으로 확인</h2>
+<p>체력·방어력·관통·진실 피해 비중을 넣으면 물리/마법 감소율과 실효 체력을 바로 계산합니다. 값은 입력 즉시 갱신됩니다.</p>
+<div class="calc-panel">
+<form id="dmg-calc" autocomplete="off">
+<div class="calc-fields">
+<label class="calc-field">최대 체력
+<input id="c-hp" type="number" min="0" max="30000" step="1" value="15136" inputmode="numeric">
+</label>
+<label class="calc-field">물리 방어력
+<input id="c-armor" type="number" min="0" max="5000" step="1" value="1313" inputmode="numeric">
+</label>
+<label class="calc-field">마법 방어력
+<input id="c-mr" type="number" min="0" max="5000" step="1" value="564" inputmode="numeric">
+</label>
+<label class="calc-field">적 물리 관통 (%)
+<input id="c-pp" type="number" min="0" max="80" step="1" value="30" inputmode="numeric">
+</label>
+<label class="calc-field">적 마법 관통 (%)
+<input id="c-mp" type="number" min="0" max="80" step="1" value="15" inputmode="numeric">
+</label>
+<label class="calc-field">진실 피해 비중 (%)
+<input id="c-true" type="number" min="0" max="100" step="1" value="10" inputmode="numeric">
+</label>
+<label class="calc-field">피해 감소 (%)
+<input id="c-dr" type="number" min="0" max="90" step="1" value="0" inputmode="numeric">
+</label>
+<label class="calc-field">보호막
+<input id="c-shield" type="number" min="0" max="20000" step="100" value="0" inputmode="numeric">
+</label>
+</div>
+<div class="calc-actions">
+<button class="calc-btn" type="button" id="c-run">계산하기</button>
+<button class="calc-btn ghost" type="reset" id="c-reset">기본값으로</button>
+<span class="calc-note" style="margin:0">일반 피해는 물리 60% · 마법 40%로 가정합니다.</span>
+</div>
+</form>
+<div class="calc-results" aria-live="polite">
+<div class="calc-result"><span>물리 피해 감소</span><strong id="o-phys-red">—</strong><small id="o-phys-sub">관통 반영</small></div>
+<div class="calc-result"><span>마법 피해 감소</span><strong id="o-magic-red">—</strong><small id="o-magic-sub">관통 반영</small></div>
+<div class="calc-result"><span>실효 물리 방어력</span><strong id="o-eff-armor">—</strong><small>관통 적용 후</small></div>
+<div class="calc-result"><span>실효 마법 방어력</span><strong id="o-eff-mr">—</strong><small>관통 적용 후</small></div>
+<div class="calc-result key"><span>물리 실효 체력</span><strong id="o-phys-ehp">—</strong><small>물리 피해만 받을 때</small></div>
+<div class="calc-result key"><span>혼합 실효 체력</span><strong id="o-mixed-ehp">—</strong><small>물리 60 · 마법 40 · 진실 비중</small></div>
+<div class="calc-result"><span>혼합 받는 피해</span><strong id="o-taken">—</strong><small>방어·감소 반영 후</small></div>
+<div class="calc-result"><span>진실 실효 체력</span><strong id="o-true-ehp">—</strong><small>방어력 무시</small></div>
+</div>
+<p class="calc-note">계산식: 실효 방어력 = 방어력 × (1 − 관통). 받는 비율 = (1 − 진실 비중) × (물리 비중 × 602/(602+실효 물방) + 마법 비중 × 602/(602+실효 마방)) + 진실 비중. 실효 체력 = (체력 + 보호막) ÷ 받는 비율 ÷ (1 − 피해 감소). 정적 1회 기준이며, 회복·보호막 재사용·제어 시간은 반영하지 않습니다.</p>
+</div>
+</section>
+
+<section class="basics" id="faq" aria-labelledby="faq-title">
+<h2 id="faq-title">자주 하는 오해</h2>
+<dl class="faq">
+<dt>Q. 방어력 600을 넘으면 효율이 0이 되나요?</dt>
+<dd>아니요. 실효 체력은 방어력에 비례해 계속 늘어납니다. 602마다 최대 체력 한 줄이 추가됩니다. 다만 화면의 감소율 숫자가 천천히 오르고, 상대 관통·진실 피해 때문에 실전 체감이 떨어질 뿐입니다.</dd>
+<dt>Q. 방어력 1,000이면 피해가 62% 줄어드는데, 600보다 두 배 좋은 건가요?</dt>
+<dd>감소율은 50%에서 62.4%로 12.4%p만 오르지만, 실효 체력은 2.00배에서 2.66배로 33% 더 늘어납니다. 퍼센트 숫자와 실제 생존력은 다릅니다.</dd>
+<dt>Q. 진실 피해는 약화나 순정창궁도 무시하나요?</dt>
+<dd>아니요. 진실 피해가 무시하는 것은 방어력·마법 방어력뿐입니다. 피해 감소는 정상 적용되고, 보호막도 정상적으로 흡수합니다. 그래서 진실 피해 대응의 핵심이 피해 감소와 보호막입니다.</dd>
+<dt>Q. 보호막은 방어력보다 먼저 깎이나요?</dt>
+<dd>아니요. 방어력과 피해 감소가 적용된 최종 피해가 보호막에서 먼저 빠지고, 보호막이 다 소모된 뒤 체력이 깎입니다. 보호막은 사실상 임시 체력입니다.</dd>
+<dt>Q. 관통은 퍼센트를 먼저 계산하나요?</dt>
+<dd>아니요. 고정 관통을 먼저 빼고, 남은 방어력에 퍼센트 관통을 곱합니다. 그래서 고정 관통이 퍼센트 관통의 효율을 떨어뜨립니다.</dd>
+<dt>Q. 방어력 감소 디버프와 관통은 같은 건가요?</dt>
+<dd>다릅니다. 방어력 감소는 대상의 방어력 패널을 낮춰 아군 전체 피해를 늘립니다. 관통은 내 공격에만 적용되는 개인 스탯입니다.</dd>
+<dt>Q. 실효 체력이 높으면 안 죽나요?</dt>
+<dd>아니요. 진실 피해, 최대 체력 비례 피해, 처형·잃은 체력 비례 피해, 회복 감소는 실효 체력 계산 밖에서 작동합니다. 실효 체력은 물리·마법 피해를 기준으로 한 비교 지표입니다.</dd>
+</dl>
+</section>
+
+<section aria-labelledby="sources-title" style="margin-top:28px">
+<h2 id="sources-title">출처</h2>
+<ul class="source-list">
+<li><a href="https://pvp.qq.com/web201605/newsDetail.shtml?G_Biz=18&amp;tid=260880" target="_blank" rel="noopener noreferrer">Tencent 왕자영요 — 护甲和穿透的计算方法 (방어력 602 공식)</a></li>
+<li><a href="https://pvp.qq.com/web201605/newsDetail.shtml?G_Biz=18&amp;tid=417766" target="_blank" rel="noopener noreferrer">Tencent 왕자영요 — 固定穿透和百分比穿透属性可叠加 (관통 순서)</a></li>
+<li><a href="https://pvp.qq.com/web201605/newsDetail.shtml?G_Biz=18&amp;tid=415834" target="_blank" rel="noopener noreferrer">Tencent 왕자영요 — 物理穿透的详细讲解 (관통 계산 예시)</a></li>
+<li><a href="https://pvp.qq.com/web201605/newsDetail.shtml?tid=595446" target="_blank" rel="noopener noreferrer">Tencent 왕자영요 — 弱化的降伤与免伤 (피해 감소)</a></li>
+<li><a href="https://pvp.qq.com/web201706/newsdetail.shtml?tid=540567" target="_blank" rel="noopener noreferrer">Tencent 왕자영요 — 纯净苍穹的适配性 (피해 감소 중첩)</a></li>
+<li><a href="https://zhuanlan.zhihu.com/p/68485973" target="_blank" rel="noopener noreferrer">Zhihu — 王者荣耀伤害计算详解 (602 상수 보조 자료)</a></li>
+<li><a href="setting.html">사이트 세팅 탭 — 레벨별 생존률·실효 체력 시뮬레이션</a></li>
+</ul>
+</section>
+<p class="note"><a href="index.html">← 전체 영웅 목록</a> · <a href="basics.html">탱커 기본 운영</a> · <a href="items.html">아이템 도감</a> · <a href="setting.html">세팅 시뮬레이터</a> · <a href="glossary.html">용어</a></p>
+</main>
+<footer><div class="footer-in">
+<p><strong>중국판 《왕자영요》 · 元流之子 탱커 · 대항로</strong></p>
+<p>피해 계산식 · 방어력 602 · 관통 · 피해 감소 · 진실 피해 · S45 월조장안 · 2026-12-07 정리</p>
+<p>영웅명은 중국판 간체 중국어 표기. 아이템·스킬 설명은 한국어로 번역했습니다. 수치는 패치와 인게임 반올림에 따라 달라질 수 있습니다.</p>
+</div></footer>
+<script>
+(function () {
+  'use strict';
+
+  var form = document.getElementById('dmg-calc');
+  if (!form) return;
+
+  var CONSTANT = 602;
+  var fmt = new Intl.NumberFormat('ko-KR', { maximumFractionDigits: 0 });
+  var $ = function (id) { return document.getElementById(id); };
+
+  function number(id, fallback, min, max) {
+    var el = $(id);
+    var value = el ? parseFloat(el.value) : NaN;
+    if (!isFinite(value)) value = fallback;
+    if (value < min) value = min;
+    if (value > max) value = max;
+    return value;
+  }
+
+  function pct(value) {
+    return (value * 100).toFixed(1) + '%';
+  }
+
+  function calc() {
+    var hp = number('c-hp', 15136, 0, 30000);
+    var armor = number('c-armor', 1313, 0, 5000);
+    var mr = number('c-mr', 564, 0, 5000);
+    var physPen = number('c-pp', 30, 0, 80) / 100;
+    var magicPen = number('c-mp', 15, 0, 80) / 100;
+    var trueShare = number('c-true', 10, 0, 100) / 100;
+    var dr = number('c-dr', 0, 0, 90) / 100;
+    var shield = number('c-shield', 0, 0, 20000);
+
+    var effArmor = Math.max(0, armor * (1 - physPen));
+    var effMr = Math.max(0, mr * (1 - magicPen));
+    var physRed = effArmor / (effArmor + CONSTANT);
+    var magicRed = effMr / (effMr + CONSTANT);
+    var normalShare = 1 - trueShare;
+    var taken = normalShare * (0.6 * (1 - physRed) + 0.4 * (1 - magicRed)) + trueShare;
+    var drMult = 1 - dr;
+    var pool = hp + shield;
+
+    var physEhp = physRed >= 1 ? Infinity : pool / ((1 - physRed) * drMult);
+    var mixedEhp = taken <= 0 ? Infinity : pool / (taken * drMult);
+    var trueEhp = drMult <= 0 ? pool : pool / drMult;
+
+    $('o-phys-red').textContent = pct(physRed);
+    $('o-magic-red').textContent = pct(magicRed);
+    $('o-eff-armor').textContent = fmt.format(Math.round(effArmor));
+    $('o-eff-mr').textContent = fmt.format(Math.round(effMr));
+    $('o-taken').textContent = pct(taken * drMult);
+    $('o-phys-ehp').textContent = isFinite(physEhp) ? fmt.format(Math.round(physEhp)) : '∞';
+    $('o-mixed-ehp').textContent = isFinite(mixedEhp) ? fmt.format(Math.round(mixedEhp)) : '∞';
+    $('o-true-ehp').textContent = isFinite(trueEhp) ? fmt.format(Math.round(trueEhp)) : '∞';
+    $('o-phys-sub').textContent = '관통 ' + (physPen * 100).toFixed(0) + '% 반영';
+    $('o-magic-sub').textContent = '관통 ' + (magicPen * 100).toFixed(0) + '% 반영';
+  }
+
+  form.addEventListener('input', calc);
+  form.addEventListener('change', calc);
+  form.addEventListener('submit', function (event) { event.preventDefault(); calc(); });
+  form.addEventListener('reset', function () {
+    window.setTimeout(calc, 0);
+  });
+  var run = document.getElementById('c-run');
+  if (run) run.addEventListener('click', calc);
+  calc();
+})();
+</script>
+</body>
+</html>

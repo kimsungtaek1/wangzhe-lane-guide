@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>元流之子 세팅 — 룬·아이템·레벨별 시뮬레이션</title>
+<meta name="description" content="元流之子 탱커 대항로의 룬 30칸과 아이템 6칸을 직접 세팅하고, 1~15레벨 총 체력·보호막·생존률·공격 지수와 소환사 주문별 실효 체력을 시뮬레이션합니다.">
+<link rel="stylesheet" href="assets/tank.css">
+</head>
+<body>
+<a class="skip" href="#content">본문으로 건너뛰기</a>
+<nav class="topbar" aria-label="페이지 내비게이션"><div class="topbar-in">
+<a class="brand" href="index.html">왕자영요 <span>탱커 대항로</span></a>
+<div class="nav"><a href="index.html">전체 영웅</a><a href="yuanliuzi.html">元流之子</a><a href="basics.html">탱커 기본</a><a href="index.html#lane-1">대항로</a><a href="items.html">아이템</a><a href="runes.html">룬</a><a href="setting.html" aria-current="page">세팅</a><a href="formula.html">계산식</a><a href="glossary.html">용어</a></div>
+</div></nav>
+<header class="hero setting-hero"><div class="hero-in hero-profile">
+<img class="hero-portrait" src="images/heroes/581.png" alt="元流之子 탱커 초상화" width="132" height="132">
+<div class="hero-copy">
+<p class="eyebrow">元流之子 · 룬·아이템 세팅</p>
+<h1><span lang="zh-Hans">元流之子</span> <span class="h1-sub">탱커 세팅</span></h1>
+<p class="hero-sub">룬 30칸과 아이템 6칸을 직접 맞추고, 1~15레벨의 <strong>총 체력·2스킬 보호막·생존률·공격 지수</strong>와 <strong>소환사 주문별 생존률·실효 체력</strong>을 바로 확인합니다. 여기서 저장한 룬·유세·빌드는 <a href="items.html#simulator" style="color:#f3d99f">아이템 탭 시뮬레이터</a>와 자동으로 공유됩니다.</p>
+<div class="tags"><span class="tag main">탱커 · 대항로</span><span class="tag">룬 30칸</span><span class="tag">아이템 6칸</span><span class="tag">레벨별 시뮬레이션</span><span class="tag">S45 월조장안</span></div>
+</div>
+</div></header>
+<main id="content" class="wrap">
+<nav class="lane-nav" aria-label="페이지 목차"><a href="#rune-setting">룬 세팅</a><a href="#item-setting">아이템 세팅</a><a href="#flow-setting">유세·소환사</a><a href="#summary">레벨별 시뮬레이션</a></nav>
+<div class="stats">
+<div class="stat"><span>룬</span><strong>30칸</strong><small>빨강·파랑·초록 10칸</small></div>
+<div class="stat"><span>아이템</span><strong>6칸</strong><small>신발 1개 포함</small></div>
+<div class="stat"><span>레벨</span><strong>1~15</strong><small>체력·생존·공격</small></div>
+<div class="stat"><span>공유</span><strong>자동 저장</strong><small>아이템 탭과 연동</small></div>
+</div>
+<p class="note"><strong>사용법:</strong> 룬은 색별 10칸입니다. 아래에서 룬을 고른 뒤 <strong>빈 칸 채우기</strong>를 누르면 해당 색의 빈 칸이 채워지고, 채워진 칸을 누르면 빠집니다. 5개+5개 혼합도 가능합니다. 아이템은 목록에서 누르거나 6칸 슬롯으로 드래그하세요. 모든 설정은 이 브라우저에 자동 저장되며 <a href="items.html#simulator">아이템 탭</a>의 빌드 시뮬레이터와 같은 값을 사용합니다.</p>
+
+<section class="setting-panel" id="rune-setting" aria-labelledby="rune-setting-title">
+<h2 id="rune-setting-title">룬 세팅</h2>
+<p>5레벨 룬 1개 기준 수치입니다. 같은 룬을 10개 장착하면 수치도 10배가 됩니다. 표준 탱커는 <strong>숙명 10 · 조화 10 · 허공 10</strong>입니다. 룬의 추가 체력은 강화 평타(4%)·2스킬 보호막(7%)·궁극기(8%) 계수에도 반영됩니다.</p>
+<div class="rune-preset-row" id="rune-presets" aria-label="룬 프리셋"></div>
+<div class="rune-color-grid" id="rune-colors"></div>
+<div class="setting-total" id="rune-total" aria-live="polite"></div>
+</section>
+
+<section class="setting-panel" id="item-setting" aria-labelledby="item-setting-title">
+<h2 id="item-setting-title">아이템 세팅</h2>
+<p>6칸 빌드입니다. 신발은 1개만 장착할 수 있습니다. 아래 추천 빌드를 누르면 한 번에 채워지고, 목록에서 아이템을 눌러 추가·제거할 수 있습니다.</p>
+<div class="build-preset-row" id="build-presets" aria-label="아이템 빌드 프리셋"></div>
+<div class="build-slots" id="setting-build-slots" aria-label="장착 아이템 6칸"></div>
+<div class="sim-actions">
+<button class="sim-btn ghost" id="setting-clear" type="button">빌드 비우기</button>
+<a class="sim-btn" href="items.html#simulator">아이템 탭에서 최적 조합 찾기</a>
+</div>
+<div class="sim-validation" id="setting-validation" hidden></div>
+<div class="setting-picker-controls">
+<input class="setting-search" id="setting-search" type="search" placeholder="아이템 이름 검색" aria-label="아이템 이름 검색">
+<div class="setting-cat-tabs" id="setting-cat-tabs" role="tablist" aria-label="아이템 분류"></div>
+</div>
+<div class="item-picker-grid" id="setting-item-grid" aria-label="아이템 목록"></div>
+<p class="setting-footer-note">아이템을 누르면 빌드에 추가되고, 이미 들어 있는 아이템을 다시 누르면 빠집니다. 슬롯으로 직접 드래그해도 됩니다. 저장·불러오기는 <a href="items.html#sim-saves">아이템 탭 시뮬레이터의 ‘저장된 빌드’</a>에서 최대 5개까지 가능합니다.</p>
+</section>
+
+<section class="setting-panel" id="flow-setting" aria-labelledby="flow-setting-title">
+<h2 id="flow-setting-title">유세·소환사 주문</h2>
+<p>유세는 게임 시작 전에 고르는 패시브 강화입니다. 탱커 기본은 <strong>응신</strong>이며, 상대 조합에 따라 생기·신속으로 바꿉니다.</p>
+<div class="flow-grid" id="flow-grid" aria-label="유세 선택"></div>
+<div class="setting-info-grid">
+<div class="setting-info">
+<h4 id="summoner-setting">소환사 주문</h4>
+<p>기본은 점멸. 상대 큰 피해가 강하면 약화, 라인전 킬각을 노리면 처형을 선택합니다. 스펠을 바꾸면 아래 요약의 <strong>생존률·실효 체력·콤보 피해</strong>가 함께 갱신됩니다.</p>
+<div class="spell-row" id="spell-row"></div>
+</div>
+<div class="setting-info">
+<h4>스킬 순서</h4>
+<p><strong>2스킬(이신위인) 선마 → 1스킬(회류위일) 부마</strong>입니다. 궁극기는 4·8·12레벨에 찍습니다. 2스킬 피해·보호막이 커지고, 1스킬은 유세 회복과 쿨다운을 보강합니다.</p>
+</div>
+</div>
+</section>
+
+<section class="setting-panel" id="summary" aria-labelledby="summary-title">
+<div class="sim-head" style="border-bottom:0;padding-bottom:0">
+<div>
+<h2 id="summary-title">레벨별 시뮬레이션</h2>
+<p>현재 룬·유세·6칸 빌드 기준입니다. 6칸이 전 레벨에 장착된 것으로 가정하며, 행을 누르면 해당 레벨의 요약이 바뀝니다.</p>
+</div>
+<label class="sim-control">선택 레벨
+<span class="sim-level"><input id="setting-level" type="range" min="1" max="15" step="1" value="15" aria-label="선택 레벨"><b id="setting-level-out">15</b></span>
+</label>
+</div>
+<div class="sim-enemy-controls" aria-label="상대 피해 설정">
+<label class="sim-control">적 물리 관통
+<select id="setting-enemy-phys-pen" aria-label="적 물리 관통">
+<option value="0">0%</option><option value="10">10%</option><option value="15">15%</option><option value="20">20%</option><option value="30">30%</option><option value="40">40%</option><option value="50">50%</option>
+</select>
+</label>
+<label class="sim-control">적 마법 관통
+<select id="setting-enemy-magic-pen" aria-label="적 마법 관통">
+<option value="0">0%</option><option value="10">10%</option><option value="15">15%</option><option value="20">20%</option><option value="30">30%</option><option value="40">40%</option><option value="50">50%</option>
+</select>
+</label>
+<label class="sim-control">진실 피해
+<select id="setting-enemy-true" aria-label="진실 피해 비중">
+<option value="0">0%</option><option value="5">5%</option><option value="10">10%</option><option value="15">15%</option><option value="20">20%</option><option value="30">30%</option><option value="40">40%</option>
+</select>
+</label>
+</div>
+<div class="sim-kpis" id="setting-kpis" style="margin-top:12px"></div>
+<p class="sim-defense-line" id="setting-defense"></p>
+<div class="sim-table-wrap">
+<table class="sim-table spell-table">
+<caption id="setting-spell-caption">소환사 주문별 비교 · 현재 룬·유세·빌드 기준</caption>
+<thead><tr><th scope="col">소환사 주문</th><th scope="col">효과</th><th scope="col">교전 효과</th><th scope="col">생존률</th><th scope="col">실효 체력</th><th scope="col">생존 시간</th><th scope="col">10초 콤보</th><th scope="col">공격 지수</th></tr></thead>
+<tbody id="setting-spell-table-body"></tbody>
+</table>
+</div>
+<div class="sim-table-wrap">
+<table class="sim-table setting-summary-table">
+<caption>기본 HP는 룬·유세만 포함하고 아이템은 제외한 값입니다.</caption>
+<thead><tr><th scope="col">Lv</th><th scope="col">기본 HP</th><th scope="col">빌드 HP</th><th scope="col">공격력</th><th scope="col">유효 물방</th><th scope="col">유효 마방</th><th scope="col">2스킬 보호막</th><th scope="col">생존률</th><th scope="col">공격 지수</th></tr></thead>
+<tbody id="setting-table-body"></tbody>
+</table>
+</div>
+<p class="sim-note">계산 기준: 10초 교전, 적 3인의 혼합 피해(물리 60%·마법 40%, 레벨 비례). 위의 <strong>적 물리/마법 관통·진실 피해</strong> 설정이 방어 계산에 반영되며, 진실 피해는 방어력/마법 방어를 무시하지만 피해 감소 효과는 적용됩니다. 기본값은 물리 관통 30%·마법 관통 15%·진실 피해 10%이며, 0%로 바꾸면 관통/진실 피해가 없는 계산이 됩니다. 소환사 주문은 중국판 12종을 모두 선택할 수 있으며, 교전에 직접 영향을 주는 효과(피해 감소·회복·피해 증가·진실 피해·이동/제어 유틸)만 단순화해 반영했습니다. 징벌·방해·순간이동처럼 영웅 교전 수치에 직접 영향이 없는 스펠은 표에 '—'로 표시됩니다. 실효 체력은 보호막·회복·스펠 피해 감소·피해 흡수를 반영한 비교용 값입니다. 6칸이 전 레벨에 장착된 것으로 가정합니다. 1레벨 기본 3,650 HP·188 공격력·150/75 방어(국제판 인게임 표기)에 표준 탱커 성장 계수(HP +320/레벨, 방어 +20/+8.5, 공격 +11.5)를 적용한 참고용 모델이며, 아이템 고유 효과는 대표 수치로 단순화했습니다. 실제 생존률·피해량은 상대 조합과 플레이에 따라 달라집니다. 게임 내 최신 패치를 우선하세요. 방어력·관통·진실 피해의 계산 배경은 <a href="formula.html">계산식 탭</a>에서 확인할 수 있습니다.</p>
+<div class="sim-actions">
+<button class="sim-btn ghost" id="setting-reset" type="button">모든 세팅 초기화</button>
+<a class="sim-btn primary" href="items.html#simulator">아이템 탭 시뮬레이터로</a>
+</div>
+</section>
+
+<section aria-labelledby="sources-title" style="margin-top:28px">
+<h2 id="sources-title" style="font-size:clamp(20px,2.6vw,25px);line-height:1.35;margin:0 0 10px;display:flex;align-items:center;gap:8px">출처·기준</h2>
+<ul class="source-list">
+<li><a href="https://pvp.qq.com/web201605/herodetail/yuanliuzhizi_tank.shtml" target="_blank" rel="noopener noreferrer">왕자영요 공식 영웅 소개 — 元流之子(탱커)</a></li>
+<li><a href="https://pvp.qq.com/web201605/item.shtml" target="_blank" rel="noopener noreferrer">왕자영요 공식 아이템 목록</a></li>
+<li><a href="runes.html">룬 30종 수치 — 이 사이트 룬 탭</a></li>
+</ul>
+</section>
+<p class="note"><strong>다음:</strong> 아이템별 드래그 시뮬레이션과 최적 조합 탐색은 <a href="items.html#simulator">아이템 탭</a>, 상대별 대응은 <a href="index.html#lane-1">탱커 대항로 46명</a>에서 이어서 확인하세요.</p>
+</main>
+<footer><div class="footer-in">
+<p><strong>중국판 《왕자영요》 · 元流之子 탱커 · 대항로</strong></p>
+<p>전 영웅 134명 · 아이템 115개 · 룬 30종 · 공식 대항로 46명 · S45 월조장안 · 2026-11-23 확인</p>
+<p>영웅명은 중국판 간체 중국어 표기. 스킬·아이템 설명은 한국어로 번역했습니다. 수치·쿨다운은 패치에 따라 달라질 수 있습니다.</p>
+</div></footer>
+<script src="assets/items-data.js"></script>
+<script src="assets/build-data.js"></script>
+<script>
+(function () {
+  const Y = window.YLZZ;
+  const DETAILS = window.ITEM_DETAILS || {};
+  if (!Y) return;
+
+  let state = Y.loadState();
+  let pickerCat = 'all';
+  let pickerSearch = '';
+  let selectedSlot = null;
+  const selectedRune = { red: 'red-suming', blue: 'blue-tiaohe', green: 'green-xukong' };
+
+  const runePresets = document.getElementById('rune-presets');
+  const runeColors = document.getElementById('rune-colors');
+  const runeTotal = document.getElementById('rune-total');
+  const buildPresets = document.getElementById('build-presets');
+  const buildSlots = document.getElementById('setting-build-slots');
+  const settingClear = document.getElementById('setting-clear');
+  const searchInput = document.getElementById('setting-search');
+  const catTabs = document.getElementById('setting-cat-tabs');
+  const itemGrid = document.getElementById('setting-item-grid');
+  const flowGrid = document.getElementById('flow-grid');
+  const spellRow = document.getElementById('spell-row');
+  const settingLevel = document.getElementById('setting-level');
+  const settingLevelOut = document.getElementById('setting-level-out');
+  const settingKpis = document.getElementById('setting-kpis');
+  const settingDefense = document.getElementById('setting-defense');
+  const settingEnemyPhysPen = document.getElementById('setting-enemy-phys-pen');
+  const settingEnemyMagicPen = document.getElementById('setting-enemy-magic-pen');
+  const settingEnemyTrue = document.getElementById('setting-enemy-true');
+  const settingValidation = document.getElementById('setting-validation');
+  const settingTableBody = document.getElementById('setting-table-body');
+  const settingSpellCaption = document.getElementById('setting-spell-caption');
+  const settingSpellTableBody = document.getElementById('setting-spell-table-body');
+  const settingReset = document.getElementById('setting-reset');
+
+  function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, function (ch) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+    });
+  }
+
+  function formatNumber(value) {
+    return String(Math.round(value)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+
+  function toast(message) {
+    let node = document.querySelector('.sim-toast');
+    if (!node) {
+      node = document.createElement('div');
+      node.className = 'sim-toast';
+      node.setAttribute('role', 'status');
+      document.body.appendChild(node);
+    }
+    node.textContent = message;
+    node.classList.add('show');
+    clearTimeout(node._timer);
+    node._timer = setTimeout(function () { node.classList.remove('show'); }, 2200);
+  }
+
+  function persist() {
+    Y.saveState(state);
+  }
+
+  function buildIds() {
+    return state.build.filter(Boolean).slice(0, 6);
+  }
+
+  function runeStatText(rune) {
+    const labels = {
+      hp: 'HP', ad: '공격', ap: '마법', armor: '물방', mr: '마방', cdr: '쿨감',
+      aspd: '공속', ms: '이속', crit: '치명', critDmg: '치명피해', lifesteal: '물흡',
+      hpRegen5: '회복/5초', armorPenFlat: '물관', armorPenPct: '물관%',
+      magicPen: '마관', magicLifesteal: '마흡'
+    };
+    return Object.keys(rune.stats).map(function (key) {
+      const value = rune.stats[key];
+      const percent = ['cdr', 'aspd', 'ms', 'crit', 'critDmg', 'lifesteal', 'armorPenPct', 'magicLifesteal'].indexOf(key) !== -1;
+      return (labels[key] || key) + ' ' + (percent ? value + '%' : value);
+    }).join(' · ');
+  }
+
+  function runeTotalsHtml(stats) {
+    const rows = [
+      ['hp', '최대 체력', ''], ['armor', '물리 방어', ''], ['mr', '마법 방어', ''],
+      ['ad', '물리 공격', ''], ['cdr', '쿨다운 감소', '%'], ['aspd', '공격 속도', '%'],
+      ['ms', '이동 속도', '%'], ['hpRegen5', '5초당 회복', ''], ['crit', '치명타율', '%'],
+      ['lifesteal', '물리 흡혈', '%'], ['armorPenFlat', '물리 관통', ''], ['armorPenPct', '물리 관통', '%']
+    ];
+    return rows.filter(function (row) { return stats[row[0]]; }).map(function (row) {
+      return '<div><span>' + row[1] + '</span><b>+' + (Math.round(stats[row[0]] * 10) / 10) + row[2] + '</b></div>';
+    }).join('');
+  }
+
+  function renderRunePresets() {
+    const current = Y.runePresetId(state);
+    runePresets.innerHTML = Y.RUNE_PRESETS.map(function (preset) {
+      return '<button class="rune-preset-btn" type="button" data-rune-preset="' + preset.id + '" aria-pressed="' + String(current === preset.id) + '">' + escapeHtml(preset.name) + ' <span style="opacity:.65">' + escapeHtml(preset.badge) + '</span></button>';
+    }).join('') + '<button class="rune-preset-btn" type="button" id="rune-reset" aria-pressed="false">기본값</button>';
+  }
+
+  function colorRuneStats(color) {
+    const runes = { red: [], blue: [], green: [] };
+    runes[color] = state.runes[color];
+    return Y.runeStats({ runes: runes });
+  }
+
+  function syncSelectedRunes() {
+    ['red', 'blue', 'green'].forEach(function (color) {
+      const counts = {};
+      (state.runes[color] || []).forEach(function (id) {
+        if (id) counts[id] = (counts[id] || 0) + 1;
+      });
+      const best = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; })[0];
+      if (best) selectedRune[color] = best;
+    });
+  }
+
+  function renderRuneColors() {
+    const colors = [
+      { id: 'red', name: '빨강', zh: '红', core: '숙명' },
+      { id: 'blue', name: '파랑', zh: '蓝', core: '조화' },
+      { id: 'green', name: '초록', zh: '绿', core: '허공' }
+    ];
+    runeColors.innerHTML = colors.map(function (color) {
+      const runes = Y.RUNES.filter(function (rune) { return rune.color === color.id; });
+      const selected = selectedRune[color.id];
+      const selectedRuneData = Y.RUNE_BY_ID[selected];
+      const slots = state.runes[color.id].map(function (id, index) {
+        const rune = id ? Y.RUNE_BY_ID[id] : null;
+        if (rune) {
+          return '<button class="rune-slot filled" type="button" data-rune-color="' + color.id + '" data-rune-index="' + index + '" title="' + escapeHtml(rune.name + ' · ' + runeStatText(rune) + ' (눌러서 빼기)') + '">' + escapeHtml(rune.zh) + '</button>';
+        }
+        return '<button class="rune-slot" type="button" data-rune-color="' + color.id + '" data-rune-index="' + index + '" title="빈 칸 · 선택한 룬으로 채우기">+</button>';
+      }).join('');
+      const options = runes.map(function (rune) {
+        return '<option value="' + rune.id + '"' + (rune.id === selected ? ' selected' : '') + '>' + escapeHtml(rune.name) + ' · ' + escapeHtml(runeStatText(rune)) + '</option>';
+      }).join('');
+      const summary = runeTotalsHtml(colorRuneStats(color.id)) || '<li>아직 선택한 룬이 없습니다.</li>';
+      return '<article class="rune-color-card ' + color.id + '">' +
+        '<div class="rune-color-head"><h3><span class="color-dot"></span>' + color.name + ' <small style="font-size:10px;color:var(--muted)">' + color.zh + '</small></h3><span>' + state.runes[color.id].filter(Boolean).length + '/10칸</span></div>' +
+        '<div class="rune-slot-row">' + slots + '</div>' +
+        '<div class="rune-picker-row"><select data-rune-select="' + color.id + '" aria-label="' + color.name + ' 룬 선택">' + options + '</select><button type="button" data-rune-fill="' + color.id + '">빈 칸 채우기</button><button type="button" data-rune-replace="' + color.id + '">전체 교체</button><button type="button" data-rune-clear="' + color.id + '">비우기</button></div>' +
+        '<ul class="rune-summary-list">' + summary + '</ul>' +
+        '</article>';
+    }).join('');
+  }
+
+  function renderRuneTotal() {
+    const stats = Y.runeStats(state);
+    const preset = Y.RUNE_PRESETS.find(function (item) { return item.id === Y.runePresetId(state); });
+    runeTotal.innerHTML = '<h3>룬 합계 · ' + escapeHtml(preset ? preset.name : '사용자 설정') + '</h3><div class="setting-total-grid">' + (runeTotalsHtml(stats) || '<div><span>합계</span><b>없음</b></div>') + '</div>';
+  }
+
+  function renderBuildPresets() {
+    const current = buildIds().slice().sort().join('-');
+    buildPresets.innerHTML = Y.BUILD_PRESETS.map(function (preset) {
+      const active = preset.ids.slice().sort().join('-') === current;
+      return '<button class="build-preset-btn" type="button" data-build-preset="' + preset.id + '" aria-pressed="' + String(active) + '">' + escapeHtml(preset.name) + ' <span style="opacity:.65">' + escapeHtml(preset.badge) + '</span></button>';
+    }).join('');
+  }
+
+  function renderBuildSlots() {
+    const ids = buildIds();
+    const html = [];
+    for (let i = 0; i < 6; i += 1) {
+      const id = ids[i];
+      if (id) {
+        const item = DETAILS[id] || { name: id };
+        html.push(
+          '<li class="sim-slot filled' + (selectedSlot === i ? ' is-selected' : '') + '" data-set-slot="' + i + '" draggable="true" title="' + escapeHtml(item.name) + '">',
+          '<span class="slot-order">' + (i + 1) + '</span>',
+          '<button class="slot-remove" type="button" data-set-remove="' + i + '" aria-label="' + escapeHtml(item.name) + ' 빼기">×</button>',
+          '<img src="images/items/' + id + '.png" alt="' + escapeHtml(item.name) + ' 아이콘" width="48" height="48" loading="lazy" decoding="async">',
+          '<span class="slot-name">' + escapeHtml(item.name) + '</span>',
+          '</li>'
+        );
+      } else {
+        html.push('<li class="sim-slot' + (selectedSlot === i ? ' is-selected' : '') + '" data-set-slot="' + i + '"><span class="slot-plus">+</span><span class="slot-plus-label">아이템을<br>담으세요</span></li>');
+      }
+    }
+    buildSlots.innerHTML = html.join('');
+  }
+
+  function renderItemPicker() {
+    const keepScroll = itemGrid.scrollTop;
+    const cats = ['all', '공격', '방어', '이동', '마법', '정글', '서포터'];
+    catTabs.innerHTML = cats.map(function (cat) {
+      const label = cat === 'all' ? '전체' : cat;
+      return '<button class="setting-cat-tab" type="button" role="tab" data-picker-cat="' + cat + '" aria-selected="' + String(pickerCat === cat) + '">' + label + '</button>';
+    }).join('');
+    const ids = buildIds();
+    const query = pickerSearch.trim().toLowerCase();
+    const filtered = Object.keys(DETAILS).filter(function (id) {
+      const item = DETAILS[id];
+      if (pickerCat !== 'all' && item.cat !== pickerCat) return false;
+      if (query && item.name.toLowerCase().indexOf(query) === -1) return false;
+      return true;
+    }).sort(function (a, b) {
+      const ca = DETAILS[a].cat === '방어' ? 0 : DETAILS[a].cat === '이동' ? 1 : DETAILS[a].cat === '공격' ? 2 : 3;
+      const cb = DETAILS[b].cat === '방어' ? 0 : DETAILS[b].cat === '이동' ? 1 : DETAILS[b].cat === '공격' ? 2 : 3;
+      if (ca !== cb) return ca - cb;
+      return (DETAILS[b].total || 0) - (DETAILS[a].total || 0);
+    });
+    itemGrid.innerHTML = filtered.map(function (id) {
+      const item = DETAILS[id];
+      const inBuild = ids.indexOf(id) !== -1;
+      return '<a class="item-picker-tile' + (inBuild ? ' in-build' : '') + '" href="#" draggable="true" data-picker-item="' + id + '" title="' + escapeHtml(item.name + ' · ' + formatNumber(item.total) + '골드 · ' + (item.stats || []).join(' / ')) + '">' +
+        '<img src="images/items/' + id + '.png" alt="" width="40" height="40" loading="lazy" decoding="async">' +
+        '<b>' + escapeHtml(item.name) + '</b><small>' + formatNumber(item.total) + '</small>' +
+        '</a>';
+    }).join('');
+    if (!filtered.length) itemGrid.innerHTML = '<p class="setting-footer-note">조건에 맞는 아이템이 없습니다.</p>';
+    itemGrid.scrollTop = keepScroll;
+  }
+
+  function addItem(id, index, replace) {
+    if (!DETAILS[id]) return;
+    const ids = buildIds();
+    const existing = ids.indexOf(id);
+    const wasExisting = existing !== -1;
+    if (existing !== -1) {
+      if (index == null) {
+        toast('이미 빌드에 들어 있는 아이템입니다.');
+        return;
+      }
+      ids.splice(existing, 1);
+    }
+    if (DETAILS[id].cat === '이동') {
+      const otherBoot = ids.findIndex(function (other) { return DETAILS[other] && DETAILS[other].cat === '이동'; });
+      if (otherBoot !== -1) {
+        toast('신발은 1개만 장착할 수 있습니다.');
+        return;
+      }
+    }
+    if (index == null || index >= ids.length) {
+      if (ids.length >= 6) {
+        toast('빌드가 가득 찼습니다. 슬롯의 ×로 하나를 비워 주세요.');
+        return;
+      }
+      ids.push(id);
+    } else if (wasExisting) {
+      ids.splice(index, 0, id);
+    } else if (replace) {
+      ids[index] = id;
+    } else {
+      ids.splice(index, 0, id);
+    }
+    const nextBuild = ids.filter(Boolean).slice(0, 6);
+    const validation = Y.validateBuild(nextBuild);
+    if (validation.errors.length) {
+      toast(validation.errors[0]);
+      return;
+    }
+    state.build = nextBuild;
+    selectedSlot = null;
+    persist();
+    renderAll();
+  }
+
+  function removeItem(id) {
+    state.build = buildIds().filter(function (itemId) { return itemId !== id; });
+    selectedSlot = null;
+    persist();
+    renderAll();
+  }
+
+  function renderFlow() {
+    flowGrid.innerHTML = Y.FLOWS.map(function (flow) {
+      return '<button class="flow-card' + (state.flow === flow.id ? ' active' : '') + '" type="button" data-flow="' + flow.id + '" aria-pressed="' + String(state.flow === flow.id) + '"><b>' + escapeHtml(flow.name) + ' <small style="font-weight:700;color:var(--muted)">' + escapeHtml(flow.zh) + '</small></b><small>' + escapeHtml(flow.desc) + '</small><span class="flow-tag">' + escapeHtml(flow.note) + '</span></button>';
+    }).join('');
+  }
+
+  function spellDefenseLabel(metrics) {
+    const parts = [];
+    if (metrics.spellDr > 0) parts.push('피해 -' + metrics.spellDr.toFixed(1) + '%');
+    if (metrics.spellHeal > 0) parts.push('회복 ' + formatNumber(metrics.spellHeal));
+    if (metrics.spellAbsorb > 0) parts.push('흡수 ' + formatNumber(metrics.spellAbsorb));
+    if (metrics.spellDamageAmpPct > 0) parts.push('피해 +' + metrics.spellDamageAmpPct.toFixed(0) + '%');
+    if (metrics.spellTrueDamage > 0) parts.push('진실 +' + formatNumber(metrics.spellTrueDamage));
+    if (metrics.spellUtility > 0) parts.push('유틸 +' + (metrics.spellUtility / 2).toFixed(1) + '%');
+    return parts.length ? parts.join(' · ') : '—';
+  }
+
+  function renderSpells() {
+    spellRow.innerHTML = Y.SPELLS.map(function (spell) {
+      return '<button class="spell-btn" type="button" data-spell="' + escapeHtml(spell.name) + '" aria-pressed="' + String(state.summoner === spell.name) + '" title="' + escapeHtml(spell.effect + ' · ' + spell.note) + '">' + escapeHtml(spell.name) + '</button>';
+    }).join('');
+  }
+
+  function renderSpellTable() {
+    if (!settingSpellTableBody) return;
+    const rows = Y.compareSpells(state, state.level);
+    if (settingSpellCaption) {
+      settingSpellCaption.textContent = '소환사 주문별 비교 · Lv ' + state.level + ' · 현재 룬·유세·빌드 기준';
+    }
+    settingSpellTableBody.innerHTML = rows.map(function (entry) {
+      const spell = entry.spell;
+      const m = entry.metrics;
+      const current = spell.name === state.summoner;
+      const noDefense = !m.spellDr && !m.spellUtility && !m.spellHeal && !m.spellAbsorb && !m.spellDamageAmpPct && !m.spellTrueDamage;
+      return '<tr data-setting-spell="' + escapeHtml(spell.name) + '" class="' + (current ? 'is-current' : '') + '">' +
+        '<th scope="row"><span class="spell-name"><b>' + escapeHtml(spell.name) + '</b><small>' + escapeHtml(spell.zh + ' · CD ' + spell.cooldown) + '</small></span></th>' +
+        '<td class="effect-cell">' + escapeHtml(spell.effect) + '<small>' + escapeHtml(spell.note) + '</small></td>' +
+        '<td class="num defense-cell' + (noDefense ? ' none' : '') + '">' + spellDefenseLabel(m) + '</td>' +
+        '<td class="num">' + m.survivalRate.toFixed(1) + '%</td>' +
+        '<td class="num">' + formatNumber(m.effectiveHp) + '<small class="cell-sub">최대 ' + formatNumber(m.hp) + '</small></td>' +
+        '<td class="num">' + m.survivalSeconds.toFixed(1) + '초</td>' +
+        '<td class="num">' + formatNumber(m.comboDamage) + '</td>' +
+        '<td class="num">' + m.attackIndex.toFixed(1) + '</td>' +
+        '</tr>';
+    }).join('');
+  }
+
+  function renderSummary() {
+    if (settingLevel) settingLevel.value = String(state.level);
+    if (settingLevelOut) settingLevelOut.textContent = String(state.level);
+    if (settingEnemyPhysPen) settingEnemyPhysPen.value = String(state.enemyPhysPen);
+    if (settingEnemyMagicPen) settingEnemyMagicPen.value = String(state.enemyMagicPen);
+    if (settingEnemyTrue) settingEnemyTrue.value = String(state.enemyTruePct);
+    const metrics = Y.computeLevel(state, state.level);
+    if (settingDefense) {
+      settingDefense.innerHTML =
+        '<strong>관통·진실 피해 반영</strong> · 실효 물방 ' + formatNumber(metrics.effectiveArmor) + ' (' + (metrics.physReduction * 100).toFixed(1) + '% 감소)' +
+        ' · 실효 마방 ' + formatNumber(metrics.effectiveMr) + ' (' + (metrics.magicReduction * 100).toFixed(1) + '% 감소)' +
+        ' · 진실 피해 ' + metrics.enemyTruePct + '%는 방어력 무시';
+    }
+    settingKpis.innerHTML =
+      '<div class="sim-kpi"><span>빌드 총 체력</span><strong>' + formatNumber(metrics.hp) + '</strong><small>추가 체력 ' + formatNumber(metrics.bonusHp) + '</small></div>' +
+      '<div class="sim-kpi"><span>2스킬 보호막</span><strong>' + formatNumber(metrics.shield2) + '</strong><small>3초 지속 · 2회 갱신</small></div>' +
+      '<div class="sim-kpi"><span>생존률</span><strong>' + metrics.survivalRate.toFixed(1) + '%</strong><small>' + metrics.survivalSeconds.toFixed(1) + '초 버팀</small><div class="sim-meter"><span style="width:' + Math.min(100, metrics.survivalRate).toFixed(1) + '%"></span></div></div>' +
+      '<div class="sim-kpi"><span>10초 콤보 피해</span><strong>' + formatNumber(metrics.comboDamage) + '</strong><small>총 공격력 ' + formatNumber(metrics.ad) + ' · 공격 지수 ' + metrics.attackIndex.toFixed(1) + '</small></div>' +
+      '<div class="sim-kpi wide spell-kpi"><span>소환사 주문 · ' + escapeHtml(metrics.spell) + '</span><strong>' + escapeHtml(Y.spellById(metrics.spell).effect) + '</strong><small>생존률 ' + metrics.survivalRate.toFixed(1) + '% · 실효 체력 ' + formatNumber(metrics.effectiveHp) + ' · 10초 콤보 ' + formatNumber(metrics.comboDamage) + '</small></div>';
+
+    renderSpellTable();
+    const baseline = Object.assign({}, state, { build: [] });
+    settingTableBody.innerHTML = Y.LEVELS.map(function (level) {
+      const r = Y.computeLevel(state, level);
+      const b = Y.computeLevel(baseline, level);
+      const current = level === state.level;
+      return '<tr data-setting-level="' + level + '" class="' + (current ? 'is-current' : '') + '">' +
+        '<th scope="row">' + level + '</th>' +
+        '<td class="num">' + formatNumber(b.hp) + '</td>' +
+        '<td class="num">' + formatNumber(r.hp) + '</td>' +
+        '<td class="num">' + formatNumber(r.ad) + '</td>' +
+        '<td class="num">' + formatNumber(r.effectiveArmor) + '</td>' +
+        '<td class="num">' + formatNumber(r.effectiveMr) + '</td>' +
+        '<td class="num">' + formatNumber(r.shield2) + '</td>' +
+        '<td class="num">' + r.survivalRate.toFixed(1) + '%</td>' +
+        '<td class="num">' + r.attackIndex.toFixed(1) + '</td>' +
+        '</tr>';
+    }).join('');
+  }
+
+  function renderBuildValidation() {
+    if (!settingValidation) return;
+    const result = Y.validateBuild(buildIds());
+    if (!result.errors.length && !result.warnings.length) {
+      settingValidation.hidden = true;
+      settingValidation.innerHTML = '';
+      return;
+    }
+    settingValidation.hidden = false;
+    settingValidation.innerHTML =
+      result.errors.map(function (message) {
+        return '<p class="sim-validation-item error"><strong>장착 불가</strong> · ' + escapeHtml(message) + '</p>';
+      }).join('') +
+      result.warnings.map(function (message) {
+        return '<p class="sim-validation-item warning"><strong>확인</strong> · ' + escapeHtml(message) + '</p>';
+      }).join('');
+  }
+
+  function renderAll() {
+    renderRunePresets();
+    renderRuneColors();
+    renderRuneTotal();
+    renderBuildPresets();
+    renderBuildSlots();
+    renderBuildValidation();
+    renderItemPicker();
+    renderFlow();
+    renderSpells();
+    renderSummary();
+  }
+
+  runePresets.addEventListener('click', function (event) {
+    const presetButton = event.target.closest('[data-rune-preset]');
+    if (presetButton) {
+      Y.applyRunePreset(state, presetButton.dataset.runePreset);
+      const preset = Y.RUNE_PRESETS.find(function (item) { return item.id === presetButton.dataset.runePreset; });
+      if (preset) {
+        selectedRune.red = preset.red;
+        selectedRune.blue = preset.blue;
+        selectedRune.green = preset.green;
+      }
+      persist();
+      renderAll();
+      toast('룬 프리셋을 적용했습니다.');
+      return;
+    }
+    if (event.target.closest('#rune-reset')) {
+      Y.applyRunePreset(state, 'standard');
+      selectedRune.red = 'red-suming';
+      selectedRune.blue = 'blue-tiaohe';
+      selectedRune.green = 'green-xukong';
+      persist();
+      renderAll();
+      toast('표준 탱커 룬으로 되돌렸습니다.');
+    }
+  });
+
+  runeColors.addEventListener('click', function (event) {
+    const slot = event.target.closest('[data-rune-index]');
+    if (slot) {
+      const color = slot.dataset.runeColor;
+      const index = Number(slot.dataset.runeIndex);
+      if (state.runes[color][index]) {
+        state.runes[color][index] = null;
+      } else {
+        state.runes[color][index] = selectedRune[color];
+      }
+      persist();
+      renderAll();
+      return;
+    }
+    const fill = event.target.closest('[data-rune-fill]');
+    if (fill) {
+      const color = fill.dataset.runeFill;
+      state.runes[color] = state.runes[color].map(function (id) { return id || selectedRune[color]; });
+      persist();
+      renderAll();
+      return;
+    }
+    const replace = event.target.closest('[data-rune-replace]');
+    if (replace) {
+      const color = replace.dataset.runeReplace;
+      state.runes[color] = Array(10).fill(selectedRune[color]);
+      persist();
+      renderAll();
+      return;
+    }
+    const clear = event.target.closest('[data-rune-clear]');
+    if (clear) {
+      const color = clear.dataset.runeClear;
+      state.runes[color] = Array(10).fill(null);
+      persist();
+      renderAll();
+    }
+  });
+
+  runeColors.addEventListener('change', function (event) {
+    const select = event.target.closest('[data-rune-select]');
+    if (!select) return;
+    selectedRune[select.dataset.runeSelect] = select.value;
+  });
+
+  buildPresets.addEventListener('click', function (event) {
+    const button = event.target.closest('[data-build-preset]');
+    if (!button) return;
+    const preset = Y.BUILD_PRESETS.find(function (item) { return item.id === button.dataset.buildPreset; });
+    if (!preset) return;
+    state.build = preset.ids.slice();
+    selectedSlot = null;
+    persist();
+    renderAll();
+    toast(preset.name + ' 빌드를 적용했습니다.');
+  });
+
+  buildSlots.addEventListener('click', function (event) {
+    const remove = event.target.closest('[data-set-remove]');
+    if (remove) {
+      const ids = buildIds();
+      const id = ids[Number(remove.dataset.setRemove)];
+      if (id) removeItem(id);
+      return;
+    }
+    const slot = event.target.closest('.sim-slot');
+    if (slot) {
+      const index = Number(slot.dataset.setSlot);
+      const insertIndex = Math.min(index, buildIds().length);
+      selectedSlot = slot.classList.contains('filled') ? index : insertIndex;
+      if (slot.classList.contains('filled')) {
+        const ids = buildIds();
+        const id = ids[index];
+        if (id) {
+          pickerCat = 'all';
+          pickerSearch = '';
+          searchInput.value = '';
+          renderBuildSlots();
+          renderItemPicker();
+          const tile = itemGrid.querySelector('[data-picker-item="' + id + '"]');
+          if (tile) {
+            tile.scrollIntoView({ block: 'nearest' });
+            tile.focus({ preventScroll: true });
+          }
+          return;
+        }
+      }
+      renderBuildSlots();
+      toast('이 칸에 넣을 아이템을 아래 목록에서 고르세요.');
+    }
+  });
+
+  buildSlots.addEventListener('dragstart', function (event) {
+    const slot = event.target.closest('.sim-slot.filled');
+    if (!slot || event.target.closest('[data-set-remove]')) return;
+    const id = buildIds()[Number(slot.dataset.setSlot)];
+    if (!id) return;
+    event.dataTransfer.setData('text/plain', id);
+    event.dataTransfer.effectAllowed = 'copyMove';
+    slot.classList.add('is-dragging');
+  });
+  buildSlots.addEventListener('dragend', function (event) {
+    if (event.target.closest) {
+      const slot = event.target.closest('.sim-slot');
+      if (slot) slot.classList.remove('is-dragging');
+    }
+    buildSlots.querySelectorAll('.is-drag-over').forEach(function (node) { node.classList.remove('is-drag-over'); });
+  });
+  buildSlots.addEventListener('dragover', function (event) {
+    const slot = event.target.closest('.sim-slot');
+    if (!slot) return;
+    event.preventDefault();
+    event.dataTransfer.dropEffect = 'copy';
+    buildSlots.querySelectorAll('.is-drag-over').forEach(function (node) {
+      if (node !== slot) node.classList.remove('is-drag-over');
+    });
+    slot.classList.add('is-drag-over');
+  });
+  buildSlots.addEventListener('dragleave', function (event) {
+    const slot = event.target.closest('.sim-slot');
+    if (!slot) return;
+    if (event.relatedTarget && slot.contains(event.relatedTarget)) return;
+    slot.classList.remove('is-drag-over');
+  });
+  buildSlots.addEventListener('drop', function (event) {
+    const slot = event.target.closest('.sim-slot');
+    if (!slot) return;
+    event.preventDefault();
+    slot.classList.remove('is-drag-over');
+    const id = event.dataTransfer.getData('text/plain');
+    if (!/^\d+$/.test(id)) return;
+    addItem(id, Number(slot.dataset.setSlot), true);
+  });
+
+  settingClear.addEventListener('click', function () {
+    state.build = [];
+    selectedSlot = null;
+    persist();
+    renderAll();
+    toast('빌드를 비웠습니다.');
+  });
+
+  searchInput.addEventListener('input', function () {
+    pickerSearch = searchInput.value;
+    itemGrid.scrollTop = 0;
+    renderItemPicker();
+  });
+
+  catTabs.addEventListener('click', function (event) {
+    const tab = event.target.closest('[data-picker-cat]');
+    if (!tab) return;
+    pickerCat = tab.dataset.pickerCat;
+    itemGrid.scrollTop = 0;
+    renderItemPicker();
+  });
+
+  itemGrid.addEventListener('click', function (event) {
+    const tile = event.target.closest('[data-picker-item]');
+    if (!tile) return;
+    event.preventDefault();
+    const id = tile.dataset.pickerItem;
+    if (buildIds().indexOf(id) !== -1) {
+      removeItem(id);
+    } else if (selectedSlot !== null) {
+      addItem(id, selectedSlot, true);
+    } else if (buildIds().length >= 6) {
+      addItem(id, 5, true);
+      toast('가득 찬 빌드의 마지막 칸을 교체했습니다. 바꿀 칸을 먼저 누르면 그 칸이 교체됩니다.');
+    } else {
+      addItem(id, null, false);
+    }
+  });
+  itemGrid.addEventListener('dragstart', function (event) {
+    const tile = event.target.closest('[data-picker-item]');
+    if (!tile) return;
+    event.dataTransfer.setData('text/plain', tile.dataset.pickerItem);
+    event.dataTransfer.effectAllowed = 'copy';
+    tile.classList.add('is-dragging');
+  });
+  itemGrid.addEventListener('dragend', function (event) {
+    const tile = event.target.closest('[data-picker-item]');
+    if (tile) tile.classList.remove('is-dragging');
+    document.querySelectorAll('.sim-slot.is-drag-over').forEach(function (node) { node.classList.remove('is-drag-over'); });
+  });
+
+  flowGrid.addEventListener('click', function (event) {
+    const card = event.target.closest('[data-flow]');
+    if (!card) return;
+    state.flow = card.dataset.flow;
+    persist();
+    renderFlow();
+    renderSummary();
+  });
+
+  function selectSpell(name) {
+    state.summoner = Y.normalizeSummoner(name);
+    persist();
+    renderSpells();
+    renderSummary();
+  }
+
+  spellRow.addEventListener('click', function (event) {
+    const button = event.target.closest('[data-spell]');
+    if (!button) return;
+    selectSpell(button.dataset.spell);
+  });
+
+  if (settingSpellTableBody) {
+    settingSpellTableBody.addEventListener('click', function (event) {
+      const row = event.target.closest('[data-setting-spell]');
+      if (!row) return;
+      selectSpell(row.dataset.settingSpell);
+    });
+  }
+
+  settingLevel.addEventListener('input', function () {
+    state.level = Math.max(1, Math.min(15, Number(settingLevel.value) || 1));
+    persist();
+    renderSummary();
+  });
+
+  [
+    { el: settingEnemyPhysPen, key: 'enemyPhysPen' },
+    { el: settingEnemyMagicPen, key: 'enemyMagicPen' },
+    { el: settingEnemyTrue, key: 'enemyTruePct' }
+  ].forEach(function (entry) {
+    if (!entry.el) return;
+    entry.el.addEventListener('change', function () {
+      state[entry.key] = Number(entry.el.value) || 0;
+      persist();
+      renderSummary();
+    });
+  });
+
+  settingTableBody.addEventListener('click', function (event) {
+    const row = event.target.closest('[data-setting-level]');
+    if (!row) return;
+    state.level = Number(row.dataset.settingLevel);
+    persist();
+    renderSummary();
+  });
+
+  settingReset.addEventListener('click', function () {
+    const savedBuilds = (state.savedBuilds || []).slice();
+    state = Y.defaultState();
+    state.savedBuilds = savedBuilds;
+    selectedSlot = null;
+    selectedRune.red = 'red-suming';
+    selectedRune.blue = 'blue-tiaohe';
+    selectedRune.green = 'green-xukong';
+    persist();
+    renderAll();
+    toast('모든 세팅을 초기화했습니다. 저장된 빌드는 유지됩니다.');
+  });
+
+  window.addEventListener('storage', function (event) {
+    if (event.key !== Y.STORAGE_KEY) return;
+    state = Y.loadState();
+    selectedSlot = null;
+    syncSelectedRunes();
+    renderAll();
+  });
+
+  syncSelectedRunes();
+  renderAll();
+})();
+</script>
+</body>
+</html>
